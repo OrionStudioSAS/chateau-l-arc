@@ -1,11 +1,11 @@
 {
   "actif": true,
-  "titre": "Devenez Membrd",
+  "titre": "Devenez Membre",
   "texte": "5% de remise pour tout paiement comptant",
   "boutonLibelle": "Devenez membre",
   "boutonLien": "/tarifs",
   "debut": "2026-07-01",
   "fin": "2026-12-15",
   "afficheUrl": null,
-  "version": "2026-12-02T10:29:14.711Z"
+  "version": "2026-12-02T10:30:20.810Z"
 }

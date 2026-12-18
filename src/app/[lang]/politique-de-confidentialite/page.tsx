@@ -15,7 +15,7 @@ import { metadonnees } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   return metadonnees({
     titre: "Politique de confidentialité",
-    description: "Comment le Château l'Arc Golf Club utilise, conserve et protège vos données personnelles, et comment exercer vos droits d'accès, de rectification et de suppression.",
+    description: "Comment le Château l'Arc Golf Club utilise et protège vos données personnelles, et comment exercer vos droits d'accès, de rectification et de suppression.",
     chemin: "/politique-de-confidentialite",
   });
 }

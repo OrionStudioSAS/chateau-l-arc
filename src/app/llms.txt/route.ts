@@ -5,7 +5,12 @@ import { estPagePubliqueVisible } from "@/config/visibilite";
 import { getCompetitions, getGrilleTarifs, tags } from "@/lib/api/content";
 import { cheminLocal } from "@/lib/i18n/chemins";
 import { infoLangue } from "@/lib/i18n/langues";
+import { formulesJuniors, formulesPrestige, noteJuniors, notePrestige } from "@/lib/academie";
+import { themesFaq } from "@/lib/faq";
+import { constantes } from "@/lib/i18n/dictionnaires";
+import { valeursDe } from "@/lib/i18n/serveur";
 import { euros, saisonsDe } from "@/lib/tarifs";
+import { avecValeurs } from "@/lib/valeurs";
 
 /**
  * llms.txt (https://llmstxt.org) : présentation du club et de ses pages pour
@@ -64,12 +69,16 @@ async function contenu() {
   cacheTag(tags.tarifs, tags.competitions);
   cacheLife("hours");
 
-  const [grille, competitions] = await Promise.all([getGrilleTarifs(), getCompetitions()]);
+  const [grille, competitions, valeurs] = await Promise.all([getGrilleTarifs(), getCompetitions(), valeursDe("fr")]);
+  // Questions fréquentes du site (back-office › Pages › FAQ), prix à jour.
+  const themes = themesFaq(avecValeurs(constantes("fr"), valeurs));
   const saisons = saisonsDe(grille);
   const aVenir = competitions.filter((competition) => competition.etat.cle !== "terminee");
 
+  // Espaces doublés des intitulés saisis au back-office (« Actif  −40 ans »).
+  const net = (texte: string) => texte.replace(/\s+/g, " ").trim();
   const ligne = (libelle: string, detail: string | null, prix: string) =>
-    `- ${libelle}${detail ? ` (${detail.replace(/\.$/, "")})` : ""} : ${prix}`;
+    `- ${net(libelle)}${detail ? ` (${net(detail).replace(/\.$/, "")})` : ""} : ${prix}`;
 
   return [
     `# ${site.nomMarque}`,
@@ -119,6 +128,33 @@ async function contenu() {
     ...grille.abonnements.map((abonnement) => ligne(abonnement.libelle, abonnement.detail, `${euros(abonnement.prix)} par an`)),
     `- Remise de ${Math.round(grille.remiseComptant.taux * 100)} % en paiement comptant jusqu'au ${grille.remiseComptant.jusquau}.`,
     "",
+    ...(estPagePubliqueVisible("/academie")
+      ? [
+          "## Académie (cours de golf)",
+          "",
+          "École de golf juniors (à l'année, mercredi et samedi, 8 élèves maximum, prêt de club inclus, 30 séances par an) :",
+          ...formulesJuniors.map((f) => `- ${f.titre} : ${euros(f.prix)} par an (${f.rythme}). ${f.description}`),
+          `- ${noteJuniors}`,
+          "",
+          "Cours adultes Prestige (cours collectifs de 6 personnes maximum, 1 heure par jour, lundi, mardi, jeudi et vendredi, −10 % pour les membres) :",
+          ...formulesPrestige.map(
+            (f) => `- ${f.titre} : ${euros(f.prix)} par mois. ${f.description}${f.points ? ` ${f.points.join(", ")}.` : ""}`,
+          ),
+          `- ${notePrestige}`,
+          "",
+        ]
+      : []),
+    ...(estPagePubliqueVisible("/faq")
+      ? [
+          "## Questions fréquentes",
+          "",
+          ...themes.flatMap((theme) => [
+            `### ${net(theme.titre)}`,
+            "",
+            ...theme.questions.flatMap((item) => [`**${net(item.question)}**`, net(item.reponse), ""]),
+          ]),
+        ]
+      : []),
     ...(aVenir.length > 0 && estPagePubliqueVisible("/competitions")
       ? [
           "## Prochaines compétitions",

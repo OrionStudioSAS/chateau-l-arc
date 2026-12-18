@@ -22,6 +22,7 @@ export async function Banniere({
   imageAlt = "",
   accroche,
   titre,
+  complementTitre,
   /**
    * Taille du titre : 11 % de la largeur, réduite si le titre est long pour
    * qu'il tienne toujours sur sa ligne (le texte est modifiable dans le
@@ -50,6 +51,11 @@ export async function Banniere({
   /** Ligne au-dessus du titre (facultative). */
   accroche?: string;
   titre: string;
+  /**
+   * Suite du titre lue par les moteurs et les lecteurs d'écran, mais non
+   * affichée (le grand titre reste le nom seul) : « … golf 18 trous près d'Aix ».
+   */
+  complementTitre?: string;
   tailleTitre?: string;
   interligneTitre?: string;
   retourLigne?: boolean;
@@ -162,6 +168,7 @@ export async function Banniere({
           }}
         >
           {titre}
+          {complementTitre ? <span className="sr-only"> — {complementTitre}</span> : null}
         </Editable>
 
         {texte ? (

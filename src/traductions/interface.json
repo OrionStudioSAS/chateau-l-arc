@@ -1504,6 +1504,10 @@
     "origine": "src/app/[lang]/mentions-legales/page.tsx"
    },
    {
+    "texte": "Golf 18 trous à Fuveau, près d'Aix-en-Provence",
+    "origine": "src/app/[lang]/page.tsx"
+   },
+   {
     "texte": "Découvrir le parcours",
     "origine": "src/app/[lang]/page.tsx"
    },
@@ -1630,7 +1634,7 @@
     "origine": "src/app/[lang]/politique-de-confidentialite/page.tsx"
    },
    {
-    "texte": "Comment le Château l'Arc Golf Club utilise, conserve et protège vos données personnelles, et comment exercer vos droits d'accès, de rectification et de suppression.",
+    "texte": "Comment le Château l'Arc Golf Club utilise et protège vos données personnelles, et comment exercer vos droits d'accès, de rectification et de suppression.",
     "origine": "src/app/[lang]/politique-de-confidentialite/page.tsx"
    },
    {
@@ -2164,6 +2168,18 @@
    },
    {
     "texte": "Golf 18 trous par 70 (5 817 m) dessiné par Robert Trent Jones II en 1985, entre pins et garrigue, face à la montagne Sainte-Victoire, à 15 minutes d'Aix-en-Provence.",
+    "origine": "src/lib/seo.tsx"
+   },
+   {
+    "texte": "membres",
+    "origine": "src/lib/seo.tsx"
+   },
+   {
+    "texte": "L'Académie",
+    "origine": "src/lib/seo.tsx"
+   },
+   {
+    "texte": "École de golf juniors",
     "origine": "src/lib/seo.tsx"
    },
    {

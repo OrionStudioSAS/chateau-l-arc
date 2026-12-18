@@ -609,7 +609,6 @@
       "Club": "Club",
       "Club-house": "Club house",
       "Cochez la case d'accord pour que le club puisse vous répondre.": "Tick the consent box so that the club can reply to you.",
-      "Comment le Château l'Arc Golf Club utilise, conserve et protège vos données personnelles, et comment exercer vos droits d'accès, de rectification et de suppression.": "How Château l'Arc Golf Club uses, stores and protects your personal data, and how to exercise your rights of access, rectification and deletion.",
       "Comptant": "In full",
       "Compétition en stableford ouverte à tous. Départ shotgun, remise des prix en terrasse suivie d'un cocktail.": "Stableford competition open to all. Shotgun start, prize-giving on the terrace followed by drinks.",
       "Compétition introuvable": "Competition not found",
@@ -693,12 +692,12 @@
       "Formulaire sur le site + à l'accueil": "Form on the website + at reception",
       "Formule": "Programme",
       "Golf 18 trous par 70 (5 817 m) dessiné par Robert Trent Jones II en 1985, entre pins et garrigue, face à la montagne Sainte-Victoire, à 15 minutes d'Aix-en-Provence.": "18-hole par 70 golf course (5,817 m) designed by Robert Trent Jones II in 1985, among pines and garrigue, facing the Sainte-Victoire mountain, 15 minutes from Aix-en-Provence.",
-      "Golf 18 trous par 70 signé Robert Trent Jones II, face à la Sainte-Victoire, à 15 min d'Aix-en-Provence. Green fees, abonnements, école de golf et restaurant.": "18-hole par 70 golf course designed by Robert Trent Jones II, facing the Sainte-Victoire, 15 minutes from Aix-en-Provence. Green fees, memberships, golf school and restaurant.",
+      "Golf 18 trous par 70 signé Robert Trent Jones II, face à la Sainte-Victoire, à 15 min d'Aix-en-Provence. Green fees, abonnements, école de golf et restaurant.": "18-hole par 70 course by Robert Trent Jones II, facing the Sainte-Victoire, 15 minutes from Aix-en-Provence. Green fees, memberships, golf school, restaurant.",
       "Golf d'Aix-en-Provence — Set Club": "Golf d'Aix-en-Provence — Set Club",
       "Golf des Marques": "Golf des Marques",
       "Golfeurs réunis lors d'une compétition au Château l'Arc": "Golfers gathered for a competition at Château l'Arc",
       "Grand Prix du Château": "Château Grand Prix",
-      "Green fee 18 trous, 9 trous haute et basse saison, carnets, voiturettes, practice et abonnements annuels du golf de Château l'Arc, près d'Aix-en-Provence.": "18-hole green fee, 9 holes in high and low season, green fee books, buggies, driving range and annual memberships at Château l'Arc golf course, near Aix-en-Provence.",
+      "Green fee 18 trous, 9 trous haute et basse saison, carnets, voiturettes, practice et abonnements annuels du golf de Château l'Arc, près d'Aix-en-Provence.": "18 and 9-hole green fees in high and low season, green fee books, buggies, driving range and annual memberships at Château l'Arc, near Aix-en-Provence.",
       "Green fees": "Green fees",
       "Green fees, abonnements et services sur place.": "Green fees, memberships and on-site services.",
       "Greens d'hiver": "Winter greens",
@@ -1024,7 +1023,12 @@
       "éclaircies": "sunny spells",
       "−10 % pour les membres du club": "10% off for club members",
       "−15 ans": "Under 15",
-      "−25 ans & étudiants": "Under 25 & students"
+      "−25 ans & étudiants": "Under 25 & students",
+      "Comment le Château l'Arc Golf Club utilise et protège vos données personnelles, et comment exercer vos droits d'accès, de rectification et de suppression.": "How Château l'Arc Golf Club uses, stores and protects your personal data, and how to exercise your rights of access, rectification and deletion.",
+      "membres": "members",
+      "Locations et practice": "Hire and driving range",
+      "École de golf juniors": "Junior golf school",
+      "Golf 18 trous à Fuveau, près d'Aix-en-Provence": "18-hole golf course in Fuveau, near Aix-en-Provence"
     }
   },
   "de": {

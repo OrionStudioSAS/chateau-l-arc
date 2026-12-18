@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 import { reseaux, site, urlItineraire } from "@/config/site";
+import { formulesJuniors, formulesPrestige } from "@/lib/academie";
 import type { CompetitionAvecEtat } from "@/lib/api/types";
+import { anneeAbonnements, type GrilleTarifs, type LigneTarif } from "@/lib/tarifs";
 import { infoLangue, LANGUE_PRINCIPALE, languesPubliees } from "@/lib/i18n/langues";
 import { cheminLocal } from "@/lib/i18n/chemins";
 import { i18n } from "@/lib/i18n/serveur";
@@ -117,6 +119,16 @@ export async function jsonLdGolf() {
     areaServed: ["Aix-en-Provence", "Marseille", "Fuveau", "Bouches-du-Rhône"],
     priceRange: "€€",
     currenciesAccepted: "EUR",
+    foundingDate: "1985",
+    knowsLanguage: ["fr", "en"],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: "+33442298341",
+      email: site.contact.email,
+      availableLanguage: ["French", "English"],
+      areaServed: "FR",
+    },
     amenityFeature: ["Practice", "Putting-green", "Club-house", "Restaurant", "Proshop", "École de golf"].map(
       (nom) => ({ "@type": "LocationFeatureSpecification", name: tr(nom), value: true }),
     ),
@@ -187,6 +199,95 @@ export async function jsonLdCompetition(competition: CompetitionAvecEtat, descri
           },
         }
       : {}),
+  };
+}
+
+/** Le golf, réduit à son identifiant : les pages Tarifs et Académie y rattachent leurs offres. */
+const golf = () => ({
+  "@context": "https://schema.org",
+  "@type": ["GolfCourse", "SportsActivityLocation"],
+  "@id": `${site.url}/#golf`,
+  name: site.nomMarque,
+  url: site.url,
+});
+
+/** Espaces doublés des intitulés saisis au back-office (« Actif  −40 ans »). */
+const net = (texte: string) => texte.replace(/\s+/g, " ").trim();
+
+/**
+ * Grille tarifaire (OfferCatalog) : green fees, carnets, locations et
+ * abonnements, tirés de la même grille que la page, donc toujours à jour.
+ */
+export async function jsonLdTarifs(grille: GrilleTarifs) {
+  const { tr, lien } = await i18n();
+  const url = absolu(lien("/tarifs"));
+  const offre = (ligne: LigneTarif, nom = tr(net(ligne.libelle)), extra: object = {}) => ({
+    "@type": "Offer",
+    name: nom,
+    ...(ligne.detail ? { description: tr(net(ligne.detail)) } : {}),
+    price: ligne.prix,
+    priceCurrency: "EUR",
+    url,
+    ...extra,
+  });
+  const catalogue = (nom: string, offres: object[]) => ({ "@type": "OfferCatalog", name: tr(nom), itemListElement: offres });
+  const parAn = (prix: number) => ({
+    priceSpecification: { "@type": "UnitPriceSpecification", price: prix, priceCurrency: "EUR", unitCode: "ANN" },
+  });
+
+  return {
+    ...golf(),
+    hasOfferCatalog: catalogue("Tarifs", [
+      catalogue("Green fees", grille.greenFees.map((fee) => offre(fee))),
+      catalogue("Carnets", grille.carnets.map((carnet) => offre(carnet))),
+      catalogue(
+        "Locations et practice",
+        grille.locations.flatMap((location) => [
+          offre(location),
+          ...(location.membres !== null
+            ? [offre({ ...location, prix: location.membres }, `${tr(net(location.libelle))} (${tr("membres")})`)]
+            : []),
+        ]),
+      ),
+      catalogue(
+        `${tr("Abonnements")} ${anneeAbonnements(grille)}`,
+        grille.abonnements.map((abonnement) => offre(abonnement, undefined, parAn(abonnement.prix))),
+      ),
+    ]),
+  };
+}
+
+/** Cours de l'académie (Course) : école de golf juniors à l'année, formules Prestige au mois. */
+export async function jsonLdAcademie() {
+  const { tr, lien } = await i18n();
+  const url = absolu(lien("/academie"));
+  const cours = (nom: string, description: string, prix: number, unite: "ANN" | "MON") => ({
+    "@type": "Offer",
+    price: prix,
+    priceCurrency: "EUR",
+    priceSpecification: { "@type": "UnitPriceSpecification", price: prix, priceCurrency: "EUR", unitCode: unite },
+    url,
+    itemOffered: {
+      "@type": "Course",
+      name: nom,
+      description,
+      inLanguage: "fr",
+      provider: { "@id": `${site.url}/#golf` },
+    },
+  });
+
+  return {
+    ...golf(),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: tr("L'Académie"),
+      itemListElement: [
+        ...formulesJuniors.map((f) =>
+          cours(`${tr("École de golf juniors")} ${tr(f.titre)}`, `${tr(f.description)} ${tr(f.rythme)}.`, f.prix, "ANN"),
+        ),
+        ...formulesPrestige.map((f) => cours(tr(f.titre), tr(f.description), f.prix, "MON")),
+      ],
+    },
   };
 }
 

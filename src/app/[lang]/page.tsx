@@ -40,6 +40,7 @@ export default async function Page() {
         imageAlt="Le Château l'Arc entre les pins, face à la montagne Sainte-Victoire"
         accroche={BANNER_ACCROCHE}
         titre={BANNER_TITRE}
+        complementTitre={tr("Golf 18 trous à Fuveau, près d'Aix-en-Provence")}
         texte={BANNER_TEXTE}
         hauteur="min-h-[calc(100svh-2.5rem)]"
         cmsPaths={{

@@ -7,7 +7,7 @@ import { AcademieJuniors } from "@/components/sections/academie-juniors";
 import { AcademiePrestige } from "@/components/sections/academie-prestige";
 import { AcademieStages } from "@/components/sections/academie-stages";
 import { AppelAdhesion } from "@/components/sections/appel-adhesion";
-import { metadonnees } from "@/lib/seo";
+import { JsonLd, jsonLdAcademie, metadonnees } from "@/lib/seo";
 import { i18n } from "@/lib/i18n/serveur";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,6 +24,7 @@ export default async function Page() {
   const { ACADEMIE_BANNIERE_IMAGE, ACADEMIE_BANNIERE_TEXTE, ACADEMIE_BANNIERE_TITRE } = T;
   return (
     <>
+      <JsonLd donnees={await jsonLdAcademie()} />
       <Banniere
         image={ACADEMIE_BANNIERE_IMAGE}
         imageAlt="Fairway du golf du Château l'Arc face à la montagne Sainte-Victoire"

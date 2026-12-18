@@ -8,7 +8,7 @@ import { TarifsGreenFees } from "@/components/sections/tarifs-green-fees";
 import { TarifsNavigation } from "@/components/sections/tarifs-navigation";
 import { getGrilleTarifs } from "@/lib/api/content";
 import { anneeAbonnements, saisonsDe } from "@/lib/tarifs";
-import { metadonnees } from "@/lib/seo";
+import { JsonLd, jsonLdTarifs, metadonnees } from "@/lib/seo";
 import { i18n } from "@/lib/i18n/serveur";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +26,7 @@ export default async function Page() {
   const { TARIFS_PAGE_BANNIERE_IMAGE, TARIFS_PAGE_BANNIERE_TEXTE, TARIFS_PAGE_BANNIERE_TITRE } = T;
   return (
     <>
+      <JsonLd donnees={await jsonLdTarifs(grille)} />
       <Banniere
         image={TARIFS_PAGE_BANNIERE_IMAGE}
         imageAlt="Le grand salon du château, accueil du golf"

@@ -74,6 +74,24 @@ export function saisonsDe(
 
 export type Saisons = ReturnType<typeof saisonsDe>;
 
+/**
+ * Prix du green fee standard (« 9 trous », « 18 trous », pas « fin de
+ * journée » ni « moins de 26 ans ») pour une saison : la ligne rattachée à
+ * cette saison dans le back-office, sinon celle qui n'en a pas.
+ */
+export function prixGreenFee(grille: GrilleTarifs, trous: 9 | 18, saison: CleSaison): number | null {
+  const standard = grille.greenFees.filter((g) =>
+    new RegExp(`^${trous}\\s*trous(\\s*·\\s*(haute|basse)\\s+saison)?$`, "i").test(g.libelle.trim()),
+  );
+  return (standard.find((g) => g.saison === saison) ?? standard.find((g) => g.saison === null))?.prix ?? null;
+}
+
+/** « Haute saison du 1er avril au 15 novembre · basse saison du 16 novembre au 31 mars. » */
+export function phraseSaisons(saisons: Saisons): string {
+  const enMinuscule = (texte: string) => texte.charAt(0).toLowerCase() + texte.slice(1);
+  return `${saisons.haute.libelle} ${enMinuscule(saisons.haute.detail.replace(/\.$/, ""))} · ${enMinuscule(saisons.basse.libelle)} ${enMinuscule(saisons.basse.detail)}`;
+}
+
 /** Saison d'une date (heure de Paris). */
 export function saisonDu(date: Date, saisons: GrilleTarifs["saisons"]): CleSaison {
   const mmjj = new Intl.DateTimeFormat("fr-CA", { month: "2-digit", day: "2-digit", timeZone: "Europe/Paris" })
@@ -101,10 +119,11 @@ export const questionsTarifs = [
     reponse:
       "Une carte verte ou un index est demandé pour jouer le parcours. En cas de doute, l'accueil vous renseigne avant votre venue.",
   },
+  // {periode} : dates de la basse saison, tirées de la grille (cf. QuestionsTarifs).
   {
     question: "Les tarifs basse saison s'appliquent-ils automatiquement ?",
     reponse:
-      "Le tarif 9 trous basse saison (45 €) correspond aux départs entre le 15 novembre et le 15 avril. L'accueil vous confirme le tarif lors de votre réservation.",
+      "Oui : les tarifs basse saison s'appliquent aux départs {periode}. L'accueil vous confirme le tarif lors de votre réservation.",
   },
   {
     question: "Peut-on offrir un green fee ou un carnet ?",

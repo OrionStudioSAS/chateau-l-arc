@@ -1,7 +1,7 @@
 "use client";
 
 import { Lien as Link } from "@/components/ui/lien";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Editable } from "@/components/cms/editable";
 import { Container } from "@/components/ui/container";
@@ -10,7 +10,7 @@ import { Surtitre } from "@/components/ui/surtitre";
 import { headerActions } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { proprietesLien } from "@/lib/liens";
-import { parPartie, type GrilleTarifs } from "@/lib/tarifs";
+import { parPartie, phraseSaisons, prixGreenFee, saisonDu, saisonsDe, type GrilleTarifs } from "@/lib/tarifs";
 import type { Traducteur } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/client";
 
@@ -18,7 +18,7 @@ type Saison = "haute" | "basse";
 
 type Formule = {
   libelle: string;
-  /** Prix par saison : seul le 9 trous change d'une saison à l'autre. */
+  /** Prix affiché selon la saison choisie. */
   prix: Record<Saison, string>;
   unite: string;
   texte: string;
@@ -31,11 +31,20 @@ type Formule = {
 function formulesDe(grille: GrilleTarifs, tr: Traducteur, euros: (montant: number) => string): Formule[] {
   const prix = (id: string, repli: number) =>
     [...grille.greenFees, ...grille.carnets, ...grille.locations].find((l) => l.id === id)?.prix ?? repli;
-  const neufHaute = grille.greenFees.find((g) => g.saison === "haute")?.prix ?? prix("gf-9-haute", 55);
-  const neufBasse = grille.greenFees.find((g) => g.saison === "basse")?.prix ?? prix("gf-9-basse", 45);
-  const dixHuit = grille.greenFees.find((g) => g.saison === null)?.prix ?? prix("gf-18", 85);
+  // Lignes « 9 trous » et « 18 trous » de la grille, pour chaque saison.
+  const neufHaute = prixGreenFee(grille, 9, "haute") ?? prix("gf-9-haute", 55);
+  const neufBasse = prixGreenFee(grille, 9, "basse") ?? neufHaute;
+  const dixHuitHaute = prixGreenFee(grille, 18, "haute") ?? prix("gf-18", 85);
+  const dixHuitBasse = prixGreenFee(grille, 18, "basse") ?? dixHuitHaute;
   const voiturette = prix("voiturette-18", 40);
   const [carnet, grandCarnet] = grille.carnets;
+  /** Rappel du prix de l'autre saison, ou « même tarif » s'il ne change pas. */
+  const autreSaison = (haute: number, basse: number) =>
+    haute === basse
+      ? { haute: tr("Même tarif toute l'année"), basse: tr("Même tarif toute l'année") }
+      : { haute: `${tr("Basse saison")} : ${euros(basse)}`, basse: `${tr("Haute saison")} : ${euros(haute)}` };
+  const neuf = autreSaison(neufHaute, neufBasse);
+  const dixHuit = autreSaison(dixHuitHaute, dixHuitBasse);
 
   const formules: Formule[] = [
     {
@@ -44,19 +53,19 @@ function formulesDe(grille: GrilleTarifs, tr: Traducteur, euros: (montant: numbe
       unite: tr("/ joueur"),
       texte: tr("Idéal pour une partie après le travail ou une découverte du parcours."),
       points: {
-        haute: [tr("7 j/7, toute la journée"), `${tr("Basse saison")} : ${euros(neufBasse)}`],
-        basse: [tr("7 j/7, toute la journée"), `${tr("Haute saison")} : ${euros(neufHaute)}`],
+        haute: [tr("7 j/7, toute la journée"), neuf.haute],
+        basse: [tr("7 j/7, toute la journée"), neuf.basse],
       },
       action: { label: tr("Réserver"), href: headerActions.reservation.href },
     },
     {
       libelle: tr("18 trous"),
-      prix: { haute: euros(dixHuit), basse: euros(dixHuit) },
+      prix: { haute: euros(dixHuitHaute), basse: euros(dixHuitBasse) },
       unite: tr("/ joueur"),
       texte: tr("Le parcours complet, à jouer à votre rythme sur la journée."),
       points: {
-        haute: [tr("Même tarif toute l'année"), tr("Réservation en ligne"), `${tr("Voiturette")} ${euros(voiturette)} ${tr("en option")}`],
-        basse: [tr("Même tarif toute l'année"), tr("Réservation en ligne"), `${tr("Voiturette")} ${euros(voiturette)} ${tr("en option")}`],
+        haute: [dixHuit.haute, tr("Réservation en ligne"), `${tr("Voiturette")} ${euros(voiturette)} ${tr("en option")}`],
+        basse: [dixHuit.basse, tr("Réservation en ligne"), `${tr("Voiturette")} ${euros(voiturette)} ${tr("en option")}`],
       },
       action: { label: tr("Réserver un départ"), href: headerActions.reservation.href },
       miseEnAvant: tr("Le plus joué"),
@@ -87,9 +96,17 @@ const saisons: { cle: Saison; libelle: string }[] = [
 
 /** Bloc tarifs de l'accueil : trois formules et bascule haute / basse saison. */
 export function TarifsApercu({ grille }: { grille: GrilleTarifs }) {
-  const { T, tr, euros } = useI18n();
-  const { TARIFS_TITRE, TARIFS_DESCRIPTION } = T;
+  const { T, tr, euros, locale } = useI18n();
+  const { TARIFS_TITRE } = T;
   const [saison, setSaison] = useState<Saison>("haute");
+  // Dates des saisons : celles de la grille du back-office, jamais écrites en dur.
+  const descriptionSaisons = phraseSaisons(saisonsDe(grille, tr, locale));
+
+  // Saison du jour sélectionnée après le chargement (la page est prérendue).
+  useEffect(() => {
+    const minuteur = window.setTimeout(() => setSaison(saisonDu(new Date(), grille.saisons)), 0);
+    return () => window.clearTimeout(minuteur);
+  }, [grille.saisons]);
   const formules = formulesDe(grille, tr, euros);
   const prixLocation = (id: string) => grille.locations.find((l) => l.id === id);
   const extras = [
@@ -108,9 +125,7 @@ export function TarifsApercu({ grille }: { grille: GrilleTarifs }) {
             {TARIFS_TITRE}
           </Editable>
 
-          <Editable path="Accueil · Tarifs.TARIFS_DESCRIPTION" as="p" className="mx-auto mt-4 max-w-2xl text-[14px] text-encre/55">
-            {TARIFS_DESCRIPTION}
-          </Editable>
+          <p className="mx-auto mt-4 max-w-2xl text-[14px] text-encre/55">{descriptionSaisons}</p>
 
           <div
             role="group"

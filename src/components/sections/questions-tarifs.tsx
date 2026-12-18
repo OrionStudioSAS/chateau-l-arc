@@ -1,7 +1,8 @@
 import { ContainerEtroit } from "@/components/ui/container";
 import { Surtitre } from "@/components/ui/surtitre";
 import { Editable } from "@/components/cms/editable";
-import { questionsTarifs } from "@/lib/tarifs";
+import { getGrilleTarifs } from "@/lib/api/content";
+import { questionsTarifs, saisonsDe } from "@/lib/tarifs";
 import { i18n } from "@/lib/i18n/serveur";
 
 /**
@@ -10,7 +11,10 @@ import { i18n } from "@/lib/i18n/serveur";
  * ouverte à la fois. La première est dépliée, comme sur la maquette.
  */
 export async function QuestionsTarifs() {
-  const { T, tr } = await i18n();
+  const { T, tr, locale } = await i18n();
+  const saisons = saisonsDe(await getGrilleTarifs(), tr, locale);
+  // « du 16 novembre au 31 mars » : dates de la grille, jamais écrites en dur.
+  const periode = saisons.basse.detail.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase());
   const { TARIFS_QUESTIONS_SURTITRE, TARIFS_QUESTIONS_TITRE } = T;
   return (
     <section id="questions" className="scroll-mt-28 bg-white py-14 lg:py-20">
@@ -38,7 +42,7 @@ export async function QuestionsTarifs() {
                 </span>
               </summary>
               <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-encre/65">
-                {tr(item.reponse)}
+                {tr(item.reponse).replace("{periode}", periode)}
               </p>
             </details>
           ))}

@@ -95,9 +95,6 @@ export const PARCOURS_ATOUTS = [
 /** Titre */
 export const TARIFS_TITRE = "Des tarifs simples, toute l'année";
 
-/** Texte */
-export const TARIFS_DESCRIPTION = "Haute saison du 16 avril au 14 novembre · basse saison du 15 novembre au 15 avril.";
-
 // ─── Accueil · Compétitions ───
 
 /** Surtitre */
@@ -641,7 +638,7 @@ export const FAQ_TARIFS_TITRE = "Tarifs & paiement";
 export const FAQ_TARIFS_QUESTIONS = [
   {
     question: "Quels sont les tarifs des green fees ?",
-    reponse: "18 trous : 90 € en haute saison, 80 € en basse saison. 9 trous : 55 € en haute saison (du 1er avril au 15 novembre) et 45 € en basse saison (du 15 novembre au 15 avril).",
+    reponse: "18 trous : 90 € en haute saison, 80 € en basse saison. 9 trous : 55 € en haute saison (du 1er avril au 15 novembre) et 45 € en basse saison (du 16 novembre au 31 mars).",
     lien: "/tarifs",
     texteLien: "Tous les tarifs",
   },

@@ -92,7 +92,7 @@
     "origine": "contenu/tarifs.json"
    },
    {
-    "texte": "10parcours 9 trous",
+    "texte": "10 parcours 9 trous",
     "origine": "contenu/tarifs.json"
    },
    {
@@ -232,15 +232,15 @@
     "origine": "contenu/statut.json"
    },
    {
-    "texte": "Stages d'été : dernières places",
+    "texte": "Devenez Membre",
     "origine": "contenu/popup.json"
    },
    {
-    "texte": "Stages enfants & adultes en juillet-août. Réservez avant le 15 juillet.",
+    "texte": "5% de remise pour tout paiement comptant",
     "origine": "contenu/popup.json"
    },
    {
-    "texte": "Réserver un stage",
+    "texte": "Devenez membre",
     "origine": "contenu/popup.json"
    },
    {
@@ -2007,6 +2007,18 @@
     "origine": "src/components/sections/tarifs-abonnements.tsx"
    },
    {
+    "texte": "Même tarif toute l'année",
+    "origine": "src/components/sections/tarifs-apercu.tsx"
+   },
+   {
+    "texte": "Basse saison",
+    "origine": "src/components/sections/tarifs-apercu.tsx"
+   },
+   {
+    "texte": "Haute saison",
+    "origine": "src/components/sections/tarifs-apercu.tsx"
+   },
+   {
     "texte": "9 trous",
     "origine": "src/components/sections/tarifs-apercu.tsx"
    },
@@ -2019,14 +2031,6 @@
     "origine": "src/components/sections/tarifs-apercu.tsx"
    },
    {
-    "texte": "Basse saison",
-    "origine": "src/components/sections/tarifs-apercu.tsx"
-   },
-   {
-    "texte": "Haute saison",
-    "origine": "src/components/sections/tarifs-apercu.tsx"
-   },
-   {
     "texte": "Réserver",
     "origine": "src/components/sections/tarifs-apercu.tsx"
    },
@@ -2036,10 +2040,6 @@
    },
    {
     "texte": "Le parcours complet, à jouer à votre rythme sur la journée.",
-    "origine": "src/components/sections/tarifs-apercu.tsx"
-   },
-   {
-    "texte": "Même tarif toute l'année",
     "origine": "src/components/sections/tarifs-apercu.tsx"
    },
    {
@@ -2244,7 +2244,7 @@
     "origine": "src/lib/tarifs.ts"
    },
    {
-    "texte": "Le tarif 9 trous basse saison (45 €) correspond aux départs entre le 15 novembre et le 15 avril. L'accueil vous confirme le tarif lors de votre réservation.",
+    "texte": "Oui : les tarifs basse saison s'appliquent aux départs {periode}. L'accueil vous confirme le tarif lors de votre réservation.",
     "origine": "src/lib/tarifs.ts"
    },
    {

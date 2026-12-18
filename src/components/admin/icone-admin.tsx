@@ -182,7 +182,14 @@ const traces = {
     </>
   ),
   retour: <path d="M15 6l-6 6 6 6" />,
-  swingcall: <path d="M4 4l16 16M4 12l8 8M12 4l8 8" />,
+  // Logo Swing Call (marque pleine, à ses couleurs), dans le cadre 24 × 24 des autres icônes.
+  swingcall: (
+    <svg x="2" y="2" width="20" height="20" viewBox="13.13 12.41 29.82 29.09" fill="#002259" stroke="none">
+      <path d="M20.35 12.41H23.45L40.97 29.98A6.75 6.75 0 0 1 36.2 41.5H33.28L15.61 23.85A6.7 6.7 0 0 1 20.35 12.41Z" />
+      <path d="M30.45 12.41H42.75V24.71Z" />
+      <path d="M13.13 28.14V41.46H26.45Z" />
+    </svg>
+  ),
   fidzly: (
     <>
       <circle cx="12" cy="12" r="9" />

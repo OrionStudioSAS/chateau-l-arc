@@ -133,11 +133,11 @@ async function contenu() {
           "## Académie (cours de golf)",
           "",
           "École de golf juniors (à l'année, mercredi et samedi, 8 élèves maximum, prêt de club inclus, 30 séances par an) :",
-          ...formulesJuniors.map((f) => `- ${f.titre} : ${euros(f.prix)} par an (${f.rythme}). ${f.description}`),
-          `- ${noteJuniors}`,
+          ...formulesJuniors(grille).map((f) => `- ${f.titre} : ${euros(f.prix)} par an (${f.rythme}). ${f.description}`),
+          `- ${noteJuniors(grille, euros)}`,
           "",
-          "Cours adultes Prestige (cours collectifs de 6 personnes maximum, 1 heure par jour, lundi, mardi, jeudi et vendredi, −10 % pour les membres) :",
-          ...formulesPrestige.map(
+          `Cours adultes Prestige (cours collectifs de 6 personnes maximum, 1 heure par jour, lundi, mardi, jeudi et vendredi${grille.academie.remiseMembres > 0 ? `, −${Math.round(grille.academie.remiseMembres * 100)} % pour les membres` : ""}) :`,
+          ...formulesPrestige(grille).map(
             (f) => `- ${f.titre} : ${euros(f.prix)} par mois. ${f.description}${f.points ? ` ${f.points.join(", ")}.` : ""}`,
           ),
           `- ${notePrestige}`,

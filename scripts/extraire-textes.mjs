@@ -110,7 +110,12 @@ for (const etat of ["Ouvert", "Fermé", "Autorisé", "Interdit"]) {
 const lire = (nom) => JSON.parse(readFileSync(join(racine, "contenu", `${nom}.json`), "utf8"));
 const contenus = "Contenus du back-office";
 const tarifs = lire("tarifs");
-for (const ligne of [...tarifs.greenFees, ...tarifs.carnets, ...tarifs.locations, ...tarifs.abonnements]) {
+const academie = [...(tarifs.academieJuniors ?? []), ...(tarifs.academiePrestige ?? [])];
+for (const ligne of academie) {
+  ajouter(contenus, ligne.description, "contenu/tarifs.json");
+  for (const point of ligne.points ?? []) ajouter(contenus, point, "contenu/tarifs.json");
+}
+for (const ligne of [...tarifs.greenFees, ...tarifs.carnets, ...tarifs.locations, ...tarifs.abonnements, ...academie]) {
   ajouter(contenus, ligne.libelle, "contenu/tarifs.json");
   ajouter(contenus, ligne.detail, "contenu/tarifs.json");
 }

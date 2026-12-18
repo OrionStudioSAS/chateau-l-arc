@@ -213,5 +213,63 @@
       "prix": 3468,
       "miseEnAvant": false
     }
-  ]
+  ],
+  "academieJuniors": [
+    {
+      "id": "juniors-4-7",
+      "libelle": "4 – 7 ans",
+      "detail": "1h30 par semaine",
+      "prix": 310,
+      "description": "Éveil golfique par le jeu, en petits groupes."
+    },
+    {
+      "id": "juniors-7-plus",
+      "libelle": "7 ans et +",
+      "detail": "2h00 par semaine",
+      "prix": 410,
+      "description": "Technique, parcours et premières compétitions jeunes."
+    }
+  ],
+  "academiePrestige": [
+    {
+      "id": "prestige-1",
+      "libelle": "Prestige · 1 mois",
+      "detail": "Pour essayer le rythme des cours collectifs.",
+      "prix": 140,
+      "points": [],
+      "miseEnAvant": false
+    },
+    {
+      "id": "prestige-3",
+      "libelle": "Prestige · 3 mois",
+      "detail": "Le bon tempo pour installer les fondamentaux.",
+      "prix": 110,
+      "points": [],
+      "miseEnAvant": false
+    },
+    {
+      "id": "prestige-6",
+      "libelle": "Prestige · 6 mois",
+      "detail": "La progression sur la durée, au meilleur tarif.",
+      "prix": 90,
+      "points": [],
+      "miseEnAvant": false
+    },
+    {
+      "id": "prestige-plus-6",
+      "libelle": "Prestige + · 6 mois",
+      "detail": "Idéal pour les nouveaux joueurs.",
+      "prix": 200,
+      "points": [
+        "Cours à volonté",
+        "Parcours 9 trous à volonté*"
+      ],
+      "miseEnAvant": true
+    }
+  ],
+  "academie": {
+    "licenceMoins13": 21,
+    "licence13a18": 24,
+    "remiseMembres": 0.1
+  }
 }

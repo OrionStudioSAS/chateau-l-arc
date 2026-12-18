@@ -499,6 +499,8 @@ export function EditeurVisuel({ page, sections }: { page: PageCms; sections: Sec
               <li>{"{Individuel 7/7}"} · {"{Individuel 7/7 par mois}"}</li>
               <li>{"{remise}"} · {"{remise jusqu'au}"} · {"{année des abonnements}"}</li>
               <li>{"{période haute saison}"} · {"{période basse saison}"}</li>
+              <li>{"{École de golf 4 – 7 ans}"} · {"{Prestige · 6 mois}"} · {"{Prestige dès}"}</li>
+              <li>{"{licence moins de 13 ans}"} · {"{licence 13–18 ans}"} · {"{remise membres académie}"}</li>
             </ul>
           </details>
         </header>

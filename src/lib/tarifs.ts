@@ -16,6 +16,12 @@ export type Carnet = LigneTarif & { parties: number };
 /** `prix` : visiteurs ; `membres` : prix membre, ou null s'il n'y en a pas. */
 export type Location = LigneTarif & { membres: number | null; groupe: "location" | "practice" };
 export type Abonnement = LigneTarif & { miseEnAvant: boolean };
+/** École de golf juniors, prix par an : `libelle` = public (« 4 – 7 ans »), `detail` = rythme. */
+export type FormuleJuniors = LigneTarif & { description: string };
+/** Cours adultes Prestige, prix par mois : `detail` = description, `miseEnAvant` = « Recommandé ». */
+export type FormulePrestige = LigneTarif & { points: string[]; miseEnAvant: boolean };
+/** Licence FFGolf et remise des membres sur les cours (0,1 = 10 %). */
+export type ReglagesAcademie = { licenceMoins13: number; licence13a18: number; remiseMembres: number };
 
 export type GrilleTarifs = {
   /** Bornes de la haute saison, « MM-JJ » ; la basse saison couvre le reste de l'année. */
@@ -28,7 +34,42 @@ export type GrilleTarifs = {
   carnets: Carnet[];
   locations: Location[];
   abonnements: Abonnement[];
+  academieJuniors: FormuleJuniors[];
+  academiePrestige: FormulePrestige[];
+  academie: ReglagesAcademie;
 };
+
+/** Offre de l'académie avant sa gestion au back-office (grilles enregistrées plus tôt). */
+const ACADEMIE_PAR_DEFAUT: Pick<GrilleTarifs, "academieJuniors" | "academiePrestige" | "academie"> = {
+  academieJuniors: [
+    { id: "juniors-4-7", libelle: "4 – 7 ans", detail: "1h30 par semaine", prix: 310, description: "Éveil golfique par le jeu, en petits groupes." },
+    { id: "juniors-7-plus", libelle: "7 ans et +", detail: "2h00 par semaine", prix: 410, description: "Technique, parcours et premières compétitions jeunes." },
+  ],
+  academiePrestige: [
+    { id: "prestige-1", libelle: "Prestige · 1 mois", detail: "Pour essayer le rythme des cours collectifs.", prix: 140, points: [], miseEnAvant: false },
+    { id: "prestige-3", libelle: "Prestige · 3 mois", detail: "Le bon tempo pour installer les fondamentaux.", prix: 110, points: [], miseEnAvant: false },
+    { id: "prestige-6", libelle: "Prestige · 6 mois", detail: "La progression sur la durée, au meilleur tarif.", prix: 90, points: [], miseEnAvant: false },
+    {
+      id: "prestige-plus-6",
+      libelle: "Prestige + · 6 mois",
+      detail: "Idéal pour les nouveaux joueurs.",
+      prix: 200,
+      points: ["Cours à volonté", "Parcours 9 trous à volonté*"],
+      miseEnAvant: true,
+    },
+  ],
+  academie: { licenceMoins13: 21, licence13a18: 24, remiseMembres: 0.1 },
+};
+
+/** Grille lue du dépôt, complétée des rubriques ajoutées depuis son enregistrement. */
+export function completerGrille(grille: Omit<GrilleTarifs, keyof typeof ACADEMIE_PAR_DEFAUT> & Partial<GrilleTarifs>): GrilleTarifs {
+  return {
+    ...grille,
+    academieJuniors: grille.academieJuniors ?? ACADEMIE_PAR_DEFAUT.academieJuniors,
+    academiePrestige: grille.academiePrestige ?? ACADEMIE_PAR_DEFAUT.academiePrestige,
+    academie: { ...ACADEMIE_PAR_DEFAUT.academie, ...grille.academie },
+  };
+}
 
 const versJJMM = (mmjj: string) => mmjj.split("-").reverse().join("/");
 
@@ -121,8 +162,16 @@ export function valeursTarifs(
   }
   for (const ligne of grille.locations) if (ligne.membres !== null) poser(`${ligne.libelle} membres`, euros(ligne.membres));
   for (const ligne of grille.abonnements) poser(`${ligne.libelle} par mois`, euros(Math.round(ligne.prix / 12)));
+  // Académie : {École de golf 4 – 7 ans}, {Prestige · 6 mois}, {licence moins de 13 ans}…
+  for (const ligne of grille.academieJuniors) poser(`École de golf ${ligne.libelle}`, euros(ligne.prix));
+  for (const ligne of grille.academiePrestige) poser(ligne.libelle, euros(ligne.prix));
+  if (grille.academiePrestige.length) poser("Prestige dès", euros(Math.min(...grille.academiePrestige.map((l) => l.prix))));
+  poser("licence moins de 13 ans", euros(grille.academie.licenceMoins13));
+  poser("licence 13 18 ans", euros(grille.academie.licence13a18));
+  const pourcent = (taux: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(taux);
+  poser("remise membres académie", pourcent(grille.academie.remiseMembres));
 
-  poser("remise", new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(grille.remiseComptant.taux));
+  poser("remise", pourcent(grille.remiseComptant.taux));
   const [jour, mois] = grille.remiseComptant.jusquau.split("/");
   poser("remise jusqu'au", enLettres(`${mois}-${jour}`, locale));
   const saisons = saisonsDe(grille, tr, locale);

@@ -716,13 +716,13 @@ export const FAQ_ACADEMIE_TITRE = "L'Académie : cours & stages";
 export const FAQ_ACADEMIE_QUESTIONS = [
   {
     question: "À partir de quel âge peut-on apprendre ?",
-    reponse: "Dès 4 ans, à l'école de golf juniors : 4 – 7 ans 310 € par an (1h30 par semaine), 7 ans et + 410 € par an (2h00 par semaine), le mercredi et le samedi.",
+    reponse: "Dès 4 ans, à l'école de golf juniors : 4 – 7 ans {École de golf 4 – 7 ans} par an (1h30 par semaine), 7 ans et + {École de golf 7 ans et +} par an (2h00 par semaine), le mercredi et le samedi.",
     lien: "/academie",
     texteLien: "École juniors",
   },
   {
     question: "Proposez-vous des cours pour adultes ?",
-    reponse: "Oui, les formules Prestige : cours collectifs de 6 personnes maximum, une heure par jour, lundi, mardi, jeudi et vendredi, dès 90 € par mois.",
+    reponse: "Oui, les formules Prestige : cours collectifs de 6 personnes maximum, une heure par jour, lundi, mardi, jeudi et vendredi, dès {Prestige dès} par mois.",
     lien: "",
     texteLien: "",
   },
@@ -975,7 +975,7 @@ export const CONTACT_COURS_SUR_DEMANDE = [
 ];
 
 /** Note sous les formules adultes */
-export const CONTACT_COURS_NOTE = "Cours collectifs de 6 personnes maximum · 1 h par jour · −10 % pour les membres";
+export const CONTACT_COURS_NOTE = "Cours collectifs de 6 personnes maximum · 1 h par jour · −{remise membres académie} pour les membres";
 
 /** Étape 3 */
 export const CONTACT_COURS_ETAPE_3 = "Votre niveau & vos disponibilités";

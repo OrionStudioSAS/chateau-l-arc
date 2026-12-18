@@ -8,7 +8,7 @@ import tarifsEmbarques from "@contenu/tarifs.json";
 
 import type { CategorieCompetition, Installation, StatutCompetition } from "@/lib/api/types";
 import type { EvenementCalendrier } from "@/lib/evenements";
-import type { GrilleTarifs } from "@/lib/tarifs";
+import { completerGrille, type GrilleTarifs } from "@/lib/tarifs";
 import { depotConfigure, lireTexte } from "@/lib/contenu/depot";
 
 /**
@@ -98,8 +98,12 @@ const embarques: Fichiers = {
   popup: popupEmbarquee as FichierPopup,
   competitions: competitionsEmbarquees as FicheCompetition[],
   evenements: evenementsEmbarques as EvenementCalendrier[],
-  tarifs: tarifsEmbarques as GrilleTarifs,
+  tarifs: completerGrille(tarifsEmbarques as GrilleTarifs),
 };
+
+/** Mise à niveau d'un fichier lu : rubriques ajoutées depuis son enregistrement. */
+const completer = <C extends CleContenu>(cle: C, valeur: Fichiers[C]): Fichiers[C] =>
+  cle === "tarifs" ? (completerGrille(valeur as GrilleTarifs) as Fichiers[C]) : valeur;
 
 /**
  * Dernière version publiée d'un fichier de contenu, lue sur GitHub. Sans jeton
@@ -111,7 +115,7 @@ export async function lireContenu<C extends CleContenu>(cle: C): Promise<Fichier
 
   try {
     const texte = await lireTexte(cheminsContenu[cle]);
-    if (texte !== null) return JSON.parse(texte) as Fichiers[C];
+    if (texte !== null) return completer(cle, JSON.parse(texte) as Fichiers[C]);
     console.error(`Contenu « ${cle} » absent du dépôt : copie embarquée utilisée.`);
   } catch (erreur) {
     console.error(`Lecture du contenu « ${cle} » sur GitHub impossible`, erreur);
@@ -125,7 +129,7 @@ export async function lireDans<C extends CleContenu>(
   cle: C,
 ): Promise<Fichiers[C]> {
   const texte = await lire(cheminsContenu[cle]);
-  return texte === null ? embarques[cle] : (JSON.parse(texte) as Fichiers[C]);
+  return texte === null ? embarques[cle] : completer(cle, JSON.parse(texte) as Fichiers[C]);
 }
 
 /** Sérialisation stable, lisible dans les diffs GitHub. */

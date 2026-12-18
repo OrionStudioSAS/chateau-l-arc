@@ -8,6 +8,8 @@ import { commiter } from "@/lib/contenu/depot";
 import { cheminsContenu, versJson } from "@/lib/contenu/stockage";
 import { analyser, CHEMIN_CONSTANTES } from "@/lib/cms/constantes";
 import { anneeAbonnements, euros, valeursTarifs, type GrilleTarifs, type LigneTarif } from "@/lib/tarifs";
+
+const texteCourt = (t: unknown, max: number) => typeof t === "string" && t.length <= max;
 import { avertissementValeurs, valeursInconnues } from "@/lib/valeurs";
 
 const MMJJ = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
@@ -38,6 +40,8 @@ function verifier(g: GrilleTarifs): string | null {
     ["Carnets", g.carnets],
     ["Locations & practice", g.locations],
     ["Abonnements", g.abonnements],
+    ["École de golf juniors", g.academieJuniors],
+    ["Cours Prestige", g.academiePrestige],
   ];
   const ids = new Set<string>();
   for (const [nom, lignes] of rubriques) {
@@ -56,6 +60,13 @@ function verifier(g: GrilleTarifs): string | null {
   if (g.locations.some((l) => (l.membres !== null && !prixValide(l.membres)) || !["location", "practice"].includes(l.groupe))) {
     return "Locations : tarif membre invalide.";
   }
+  if (g.academieJuniors.some((l) => !texteCourt(l.description, 200))) return "École de golf juniors : description trop longue.";
+  if (g.academiePrestige.some((l) => !Array.isArray(l.points) || l.points.length > 6 || !l.points.every((p) => texteCourt(p, 60)))) {
+    return "Cours Prestige : avantages invalides (6 au plus, 60 caractères chacun).";
+  }
+  const a = g.academie;
+  if (!a || !prixValide(a.licenceMoins13) || !prixValide(a.licence13a18)) return "Académie : prix de licence invalide.";
+  if (!(a.remiseMembres >= 0 && a.remiseMembres <= 0.5)) return "Académie : remise des membres invalide (0 à 50 %).";
   return null;
 }
 
@@ -79,6 +90,17 @@ function nettoyer(g: GrilleTarifs): GrilleTarifs {
       groupe: l.groupe,
     })),
     abonnements: g.abonnements.map((l) => ({ ...base(l), miseEnAvant: Boolean(l.miseEnAvant) })),
+    academieJuniors: g.academieJuniors.map((l) => ({ ...base(l), description: l.description.trim() })),
+    academiePrestige: g.academiePrestige.map((l) => ({
+      ...base(l),
+      points: l.points.map((p) => p.trim()).filter(Boolean),
+      miseEnAvant: Boolean(l.miseEnAvant),
+    })),
+    academie: {
+      licenceMoins13: Math.round(g.academie.licenceMoins13 * 100) / 100,
+      licence13a18: Math.round(g.academie.licence13a18 * 100) / 100,
+      remiseMembres: g.academie.remiseMembres,
+    },
   };
 }
 

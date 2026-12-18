@@ -1,8 +1,10 @@
 /**
- * Offre de l'académie.
- * TODO : relevée sur la maquette — à faire valider par le club, en même temps
- * que la grille tarifaire (src/lib/tarifs.ts).
+ * Offre de l'académie. Les formules et leurs prix vivent dans la grille
+ * tarifaire (contenu/tarifs.json), modifiés depuis le back-office (Tarifs ›
+ * Académie) ; ici, les textes fixes des pages et leur mise en forme.
  */
+
+import type { GrilleTarifs } from "@/lib/tarifs";
 
 export const atoutsJuniors = [
   { libelle: "Mercredi & samedi", picto: "calendrier" },
@@ -11,49 +13,40 @@ export const atoutsJuniors = [
   { libelle: "30 séances par an", picto: "repetition" },
 ] as const;
 
-export const formulesJuniors = [
-  {
-    titre: "4 – 7 ans",
-    prix: 310,
-    rythme: "1h30 par semaine",
-    description: "Éveil golfique par le jeu, en petits groupes.",
-  },
-  {
-    titre: "7 ans et +",
-    prix: 410,
-    rythme: "2h00 par semaine",
-    description: "Technique, parcours et premières compétitions jeunes.",
-  },
-];
+/** École de golf juniors (prix par an). */
+export const formulesJuniors = (grille: GrilleTarifs) =>
+  grille.academieJuniors.map((f) => ({ id: f.id, titre: f.libelle, prix: f.prix, rythme: f.detail ?? "", description: f.description }));
 
-export const noteJuniors =
-  "Stages pendant les vacances scolaires · Licence FFGolf : 21 € (−13 ans) / 24 € (13–18 ans)";
+/** Cours adultes Prestige (prix par mois). */
+export const formulesPrestige = (grille: GrilleTarifs) =>
+  grille.academiePrestige.map((f) => ({
+    id: f.id,
+    titre: f.libelle,
+    prix: f.prix,
+    description: f.detail ?? "",
+    points: f.points.length ? f.points : undefined,
+    etiquette: f.miseEnAvant ? "Recommandé" : undefined,
+  }));
 
-export const atoutsPrestige = [
-  { libelle: "Cours collectifs · 6 personnes maximum", picto: "groupe" },
-  { libelle: "1 heure par jour", picto: "horloge" },
-  { libelle: "Lundi, mardi, jeudi et vendredi", picto: "calendrier" },
-  { libelle: "−10 % pour les membres du club", picto: "remise" },
-] as const;
+/** « Stages pendant les vacances scolaires · Licence FFGolf : 21 € (−13 ans) / 24 € (13–18 ans) » */
+export const noteJuniors = (grille: GrilleTarifs, euros: (montant: number) => string, tr: (francais: string) => string = (x) => x) =>
+  tr("Stages pendant les vacances scolaires · Licence FFGolf : {moins13} (−13 ans) / {de13a18} (13–18 ans)")
+    .replace("{moins13}", euros(grille.academie.licenceMoins13))
+    .replace("{de13a18}", euros(grille.academie.licence13a18));
 
-export const formulesPrestige: {
-  titre: string;
-  prix: number;
-  description: string;
-  points?: string[];
-  etiquette?: string;
-}[] = [
-  { titre: "Prestige · 1 mois", prix: 140, description: "Pour essayer le rythme des cours collectifs." },
-  { titre: "Prestige · 3 mois", prix: 110, description: "Le bon tempo pour installer les fondamentaux." },
-  { titre: "Prestige · 6 mois", prix: 90, description: "La progression sur la durée, au meilleur tarif." },
-  {
-    titre: "Prestige + · 6 mois",
-    prix: 200,
-    description: "Idéal pour les nouveaux joueurs.",
-    points: ["Cours à volonté", "Parcours 9 trous à volonté*"],
-    etiquette: "Recommandé",
-  },
-];
+/** Atouts des formules Prestige, dont la remise des membres du club. */
+export const atoutsPrestige = (
+  grille: GrilleTarifs,
+  pourcent: (taux: number) => string,
+  tr: (francais: string) => string = (x) => x,
+): { libelle: string; picto: "groupe" | "horloge" | "calendrier" | "remise" }[] => [
+    { libelle: tr("Cours collectifs · 6 personnes maximum"), picto: "groupe" as const },
+    { libelle: tr("1 heure par jour"), picto: "horloge" as const },
+    { libelle: tr("Lundi, mardi, jeudi et vendredi"), picto: "calendrier" as const },
+    ...(grille.academie.remiseMembres > 0
+      ? [{ libelle: tr("{remise} pour les membres du club").replace("{remise}", `−${pourcent(grille.academie.remiseMembres)}`), picto: "remise" as const }]
+      : []),
+  ];
 
 export const notePrestige = "*Parcours accessible à partir de 13h l'hiver, 14h l'été.";
 

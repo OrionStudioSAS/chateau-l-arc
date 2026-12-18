@@ -7,7 +7,7 @@ import { IconeAdmin, type NomIconeAdmin } from "@/components/admin/icone-admin";
 import { cn } from "@/lib/cn";
 import { anneeAbonnements, euros, saisonsDe, type GrilleTarifs, type LigneTarif } from "@/lib/tarifs";
 
-type CleListe = "greenFees" | "carnets" | "locations" | "abonnements";
+type CleListe = "greenFees" | "carnets" | "locations" | "abonnements" | "academieJuniors" | "academiePrestige";
 type Rubrique = { id: string; titre: string; sousTitre: string };
 
 const RUBRIQUES: Rubrique[] = [
@@ -17,6 +17,8 @@ const RUBRIQUES: Rubrique[] = [
   { id: "abonnements", titre: "Abonnements annuels", sousTitre: "Prix par an, remise en paiement comptant comprise" },
   { id: "membres", titre: "Tarifs membres", sousTitre: "Locations et practice, au prix membre" },
   { id: "saisons", titre: "Basse saison", sousTitre: "Dates des saisons : le tarif de saison s'applique automatiquement" },
+  { id: "academie-juniors", titre: "Académie · juniors", sousTitre: "École de golf, prix par an · rythme en précision, licence FFGolf" },
+  { id: "academie-prestige", titre: "Académie · adultes", sousTitre: "Cours Prestige, prix par mois · description en précision" },
 ];
 
 const LISTE_DE: Record<string, CleListe> = {
@@ -25,6 +27,8 @@ const LISTE_DE: Record<string, CleListe> = {
   locations: "locations",
   abonnements: "abonnements",
   membres: "locations",
+  "academie-juniors": "academieJuniors",
+  "academie-prestige": "academiePrestige",
 };
 
 const LIGNES_VISIBLES = 5;
@@ -35,6 +39,8 @@ function nouvelleLigne(liste: CleListe): LigneTarif & Record<string, unknown> {
   if (liste === "greenFees") return { ...base, saison: null, miseEnAvant: false };
   if (liste === "carnets") return { ...base, parties: 6 };
   if (liste === "locations") return { ...base, membres: null, groupe: "location" };
+  if (liste === "academieJuniors") return { ...base, libelle: "Nouvelle formule", description: "" };
+  if (liste === "academiePrestige") return { ...base, libelle: "Nouvelle formule", points: [], miseEnAvant: false };
   return { ...base, miseEnAvant: false };
 }
 
@@ -46,6 +52,8 @@ function changements(avant: GrilleTarifs, apres: GrilleTarifs): { rubrique: stri
     carnets: "carnets",
     locations: "locations",
     abonnements: "abonnements",
+    academieJuniors: "academie-juniors",
+    academiePrestige: "academie-prestige",
   };
 
   for (const cle of Object.keys(noms) as CleListe[]) {
@@ -70,7 +78,17 @@ function changements(avant: GrilleTarifs, apres: GrilleTarifs): { rubrique: stri
       if (ancienne.libelle !== ligne.libelle) liste.push({ rubrique: noms[cle], texte: `« ${ancienne.libelle} » renommé « ${ligne.libelle} »` });
       if ((ancienne.detail ?? "") !== (ligne.detail ?? "")) liste.push({ rubrique: noms[cle], texte: `${ligne.libelle} : précision modifiée` });
       if (ancienne.miseEnAvant !== ligne.miseEnAvant) {
-        liste.push({ rubrique: noms[cle], texte: `${ligne.libelle} : ${ligne.miseEnAvant ? "mis en avant" : "n'est plus mis en avant"}` });
+        liste.push({
+          rubrique: noms[cle],
+          texte:
+            cle === "academiePrestige"
+              ? `${ligne.libelle} : ${ligne.miseEnAvant ? "marqué « Recommandé »" : "n'est plus « Recommandé »"}`
+              : `${ligne.libelle} : ${ligne.miseEnAvant ? "mis en avant" : "n'est plus mis en avant"}`,
+        });
+      }
+      if (ancienne.description !== ligne.description) liste.push({ rubrique: noms[cle], texte: `${ligne.libelle} : description modifiée` });
+      if (JSON.stringify(ancienne.points) !== JSON.stringify(ligne.points)) {
+        liste.push({ rubrique: noms[cle], texte: `${ligne.libelle} : avantages modifiés` });
       }
       if (ancienne.parties !== ligne.parties) liste.push({ rubrique: noms[cle], texte: `${ligne.libelle} : ${ligne.parties} parties` });
     }
@@ -87,6 +105,16 @@ function changements(avant: GrilleTarifs, apres: GrilleTarifs): { rubrique: stri
   }
   if (anneeAbonnements(avant) !== anneeAbonnements(apres)) {
     liste.push({ rubrique: "abonnements", texte: `Abonnements ${anneeAbonnements(apres)}` });
+  }
+  if (avant.academie.licenceMoins13 !== apres.academie.licenceMoins13 || avant.academie.licence13a18 !== apres.academie.licence13a18) {
+    liste.push({
+      rubrique: "academie-juniors",
+      texte: `Licence FFGolf : ${euros(apres.academie.licenceMoins13)} (−13 ans) / ${euros(apres.academie.licence13a18)} (13–18 ans)`,
+      prix: true,
+    });
+  }
+  if (avant.academie.remiseMembres !== apres.academie.remiseMembres) {
+    liste.push({ rubrique: "academie-prestige", texte: `Remise membres sur les cours : ${Math.round(apres.academie.remiseMembres * 100)} %`, prix: true });
   }
   if (JSON.stringify(avant.remiseComptant) !== JSON.stringify(apres.remiseComptant)) {
     liste.push({
@@ -191,6 +219,39 @@ function Menu({ actions }: { actions: { libelle: string; icone: NomIconeAdmin; o
   );
 }
 
+/** Petit champ numérique des réglages (licence, remise), validé à la sortie du champ. */
+function ChampReglage({
+  libelle,
+  valeur,
+  suffixe,
+  max = 100_000,
+  onChange,
+}: {
+  libelle: string;
+  valeur: number;
+  suffixe: string;
+  max?: number;
+  onChange: (valeur: number) => void;
+}) {
+  return (
+    <span className="flex items-center gap-1">
+      <input
+        key={`${libelle}-${valeur}`}
+        aria-label={libelle}
+        inputMode="decimal"
+        defaultValue={valeur}
+        onBlur={(e) => {
+          const nombre = Number(e.target.value.replace(",", "."));
+          if (e.target.value.trim() !== "" && Number.isFinite(nombre) && nombre >= 0 && nombre <= max) onChange(nombre);
+          else e.target.value = String(valeur);
+        }}
+        className="w-16 rounded-lg border border-neutral-200 px-2 py-1 text-center font-mono text-[14px] outline-none focus:border-club-600"
+      />
+      <span className="text-neutral-500">{suffixe}</span>
+    </span>
+  );
+}
+
 const versJJMM = (mmjj: string) => mmjj.split("-").reverse().join("/");
 const depuisJJMM = (jjmm: string) => {
   const m = jjmm.match(/^(\d{1,2})\/(\d{1,2})$/);
@@ -216,7 +277,7 @@ export function TarifsAdmin({ grille }: { grille: GrilleTarifs }) {
   const nombre = liste.length;
   const rubriquesModifiees = new Set(liste.map((c) => c.rubrique));
   const anciennes = useMemo(
-    () => new Map([...publiee.greenFees, ...publiee.carnets, ...publiee.locations, ...publiee.abonnements].map((l) => [l.id, l as LigneTarif & Record<string, unknown>])),
+    () => new Map([...publiee.greenFees, ...publiee.carnets, ...publiee.locations, ...publiee.abonnements, ...publiee.academieJuniors, ...publiee.academiePrestige].map((l) => [l.id, l as LigneTarif & Record<string, unknown>])),
     [publiee],
   );
 
@@ -323,6 +384,40 @@ export function TarifsAdmin({ grille }: { grille: GrilleTarifs }) {
       ...(cle === "greenFees" || cle === "abonnements"
         ? [{ libelle: ligne.miseEnAvant ? "Retirer la mise en avant" : "Mettre en avant", icone: "etoile" as const, onClick: () => majLigne(cle, ligne.id, { miseEnAvant: !ligne.miseEnAvant }) }]
         : []),
+      ...(cle === "academieJuniors"
+        ? [
+            {
+              libelle: "Modifier la description…",
+              icone: "liste" as const,
+              onClick: () => {
+                const valeur = window.prompt("Description affichée sous le prix (200 caractères au plus)", String(ligne.description ?? ""));
+                if (valeur !== null) majLigne(cle, ligne.id, { description: valeur.slice(0, 200) });
+              },
+            },
+          ]
+        : []),
+      ...(cle === "academiePrestige"
+        ? [
+            {
+              libelle: ligne.miseEnAvant ? "Retirer « Recommandé »" : "Marquer « Recommandé »",
+              icone: "etoile" as const,
+              onClick: () => majLigne(cle, ligne.id, { miseEnAvant: !ligne.miseEnAvant }),
+            },
+            {
+              libelle: "Avantages inclus…",
+              icone: "liste" as const,
+              onClick: () => {
+                const valeur = window.prompt(
+                  "Avantages listés sur la carte, séparés par des points-virgules (vide : aucun)",
+                  ((ligne.points as string[]) ?? []).join(" ; "),
+                );
+                if (valeur !== null) {
+                  majLigne(cle, ligne.id, { points: valeur.split(";").map((p) => p.trim().slice(0, 60)).filter(Boolean).slice(0, 6) });
+                }
+              },
+            },
+          ]
+        : []),
       ...(cle === "greenFees"
         ? [
             {
@@ -425,7 +520,7 @@ export function TarifsAdmin({ grille }: { grille: GrilleTarifs }) {
       <div>
         <h1 className="text-[24px] font-semibold tracking-tight text-neutral-900">Tarifs</h1>
         <p className="mt-1 text-[14px] text-neutral-500">
-          Un prix modifié ici est mis à jour partout sur le site : accueil, page Tarifs et réservations.
+          Un prix modifié ici est mis à jour partout sur le site : accueil, pages Tarifs et Académie, FAQ et formulaire de contact.
         </p>
       </div>
 
@@ -531,6 +626,38 @@ export function TarifsAdmin({ grille }: { grille: GrilleTarifs }) {
                         {deplies[r.id] ? "Afficher moins" : `Afficher ${lignes.length - LIGNES_VISIBLES} tarifs de plus`}
                         <IconeAdmin nom="chevronHaut" className={cn("size-4", !deplies[r.id] && "rotate-180")} />
                       </button>
+                    ) : null}
+                    {r.id === "academie-juniors" ? (
+                      <div className="flex flex-wrap items-center gap-2 border-t border-neutral-200 px-4 py-3 text-[14px] text-neutral-700 sm:px-5">
+                        Licence FFGolf : moins de 13 ans
+                        <ChampReglage
+                          libelle="Licence moins de 13 ans"
+                          valeur={b.academie.licenceMoins13}
+                          suffixe="€"
+                          onChange={(v) => setB((g) => ({ ...g, academie: { ...g.academie, licenceMoins13: v } }))}
+                        />
+                        <span aria-hidden="true" className="mx-1 text-neutral-300">·</span>
+                        13–18 ans
+                        <ChampReglage
+                          libelle="Licence 13–18 ans"
+                          valeur={b.academie.licence13a18}
+                          suffixe="€"
+                          onChange={(v) => setB((g) => ({ ...g, academie: { ...g.academie, licence13a18: v } }))}
+                        />
+                      </div>
+                    ) : null}
+                    {r.id === "academie-prestige" ? (
+                      <div className="flex flex-wrap items-center gap-2 border-t border-neutral-200 px-4 py-3 text-[14px] text-neutral-700 sm:px-5">
+                        Remise des membres du club sur les cours :
+                        <ChampReglage
+                          libelle="Remise des membres en pourcentage"
+                          valeur={Math.round(b.academie.remiseMembres * 100)}
+                          suffixe="%"
+                          max={50}
+                          onChange={(v) => setB((g) => ({ ...g, academie: { ...g.academie, remiseMembres: v / 100 } }))}
+                        />
+                        <span className="text-[12px] text-neutral-500">0 pour ne pas l&apos;afficher</span>
+                      </div>
                     ) : null}
                     {r.id === "abonnements" ? (
                       <div className="flex flex-wrap items-center gap-2 border-t border-neutral-200 px-4 py-3 text-[14px] text-neutral-700 sm:px-5">

@@ -56,6 +56,22 @@
   "groupe": "Contenus du back-office",
   "textes": [
    {
+    "texte": "Éveil golfique par le jeu, en petits groupes.",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Technique, parcours et premières compétitions jeunes.",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Cours à volonté",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Parcours 9 trous à volonté*",
+    "origine": "contenu/tarifs.json"
+   },
+   {
     "texte": "18 trous",
     "origine": "contenu/tarifs.json"
    },
@@ -157,6 +173,54 @@
    },
    {
     "texte": "Duo +80 ans",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "4 – 7 ans",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "1h30 par semaine",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "7 ans et +",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "2h00 par semaine",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Prestige · 1 mois",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Pour essayer le rythme des cours collectifs.",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Prestige · 3 mois",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Le bon tempo pour installer les fondamentaux.",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Prestige · 6 mois",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "La progression sur la durée, au meilleur tarif.",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Prestige + · 6 mois",
+    "origine": "contenu/tarifs.json"
+   },
+   {
+    "texte": "Idéal pour les nouveaux joueurs.",
     "origine": "contenu/tarifs.json"
    },
    {
@@ -671,86 +735,6 @@
     "origine": "src/lib/academie.ts"
    },
    {
-    "texte": "4 – 7 ans",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "1h30 par semaine",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Éveil golfique par le jeu, en petits groupes.",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "7 ans et +",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "2h00 par semaine",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Technique, parcours et premières compétitions jeunes.",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Stages pendant les vacances scolaires · Licence FFGolf : 21 € (−13 ans) / 24 € (13–18 ans)",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Cours collectifs · 6 personnes maximum",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "1 heure par jour",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Lundi, mardi, jeudi et vendredi",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "−10 % pour les membres du club",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Prestige · 1 mois",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Pour essayer le rythme des cours collectifs.",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Prestige · 3 mois",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Le bon tempo pour installer les fondamentaux.",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Prestige · 6 mois",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "La progression sur la durée, au meilleur tarif.",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Prestige + · 6 mois",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Idéal pour les nouveaux joueurs.",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Recommandé",
-    "origine": "src/lib/academie.ts"
-   },
-   {
     "texte": "*Parcours accessible à partir de 13h l'hiver, 14h l'été.",
     "origine": "src/lib/academie.ts"
    },
@@ -776,14 +760,6 @@
    },
    {
     "texte": "Pendant les vacances scolaires et toute l'année.",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Cours à volonté",
-    "origine": "src/lib/academie.ts"
-   },
-   {
-    "texte": "Parcours 9 trous à volonté*",
     "origine": "src/lib/academie.ts"
    }
   ]
@@ -2161,6 +2137,26 @@
    {
     "texte": "Vidéo de la zone d'entraînement du Golf Château l'Arc",
     "origine": "src/components/sections/zone-entrainement.tsx"
+   },
+   {
+    "texte": "Stages pendant les vacances scolaires · Licence FFGolf : {moins13} (−13 ans) / {de13a18} (13–18 ans)",
+    "origine": "src/lib/academie.ts"
+   },
+   {
+    "texte": "Cours collectifs · 6 personnes maximum",
+    "origine": "src/lib/academie.ts"
+   },
+   {
+    "texte": "1 heure par jour",
+    "origine": "src/lib/academie.ts"
+   },
+   {
+    "texte": "Lundi, mardi, jeudi et vendredi",
+    "origine": "src/lib/academie.ts"
+   },
+   {
+    "texte": "{remise} pour les membres du club",
+    "origine": "src/lib/academie.ts"
    },
    {
     "texte": "Ouverture le",

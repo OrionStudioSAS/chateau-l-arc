@@ -6,11 +6,13 @@ import { Surtitre } from "@/components/ui/surtitre";
 import { Editable } from "@/components/cms/editable";
 import { atoutsPrestige, formulesPrestige, notePrestige } from "@/lib/academie";
 import { cn } from "@/lib/cn";
+import { getGrilleTarifs } from "@/lib/api/content";
 import { i18n } from "@/lib/i18n/serveur";
 
 
 export async function AcademiePrestige() {
-  const { T, tr, euros } = await i18n();
+  const [{ T, tr, euros, locale }, grille] = await Promise.all([i18n(), getGrilleTarifs()]);
+  const pourcent = (taux: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(taux);
   const { ACADEMIE_PRESTIGE_IMAGE, ACADEMIE_PRESTIGE_SURTITRE, ACADEMIE_PRESTIGE_TEXTE, ACADEMIE_PRESTIGE_TITRE } = T;
   return (
     <section id="prestige" className="scroll-mt-28 bg-white py-14 lg:py-20">
@@ -39,12 +41,12 @@ export async function AcademiePrestige() {
               {ACADEMIE_PRESTIGE_TEXTE}
             </Editable>
             <ul className="mt-6 space-y-3">
-              {atoutsPrestige.map((atout) => (
+              {atoutsPrestige(grille, pourcent, tr).map((atout) => (
                 <li key={atout.libelle} className="flex items-center gap-3 text-[14px] text-encre/80">
                   <span className="flex size-8 items-center justify-center rounded-full bg-sable-100 text-encre/60">
                     <PictoAcademie nom={atout.picto} />
                   </span>
-                  {tr(atout.libelle)}
+                  {atout.libelle}
                 </li>
               ))}
             </ul>
@@ -52,11 +54,11 @@ export async function AcademiePrestige() {
         </div>
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {formulesPrestige.map((formule) => {
+          {formulesPrestige(grille).map((formule) => {
             const fonce = Boolean(formule.etiquette);
             return (
               <li
-                key={formule.titre}
+                key={formule.id}
                 className={cn(
                   "flex flex-col rounded-sm p-6 lg:p-7",
                   fonce ? "bg-club-950 text-sable-50" : "border border-encre/10 bg-white",
@@ -80,7 +82,7 @@ export async function AcademiePrestige() {
                     {euros(formule.prix)}
                   </span>
                   <span className={cn("text-[13px]", fonce ? "text-sable-50/60" : "text-encre/50")}>
-                    / mois
+                    {tr("/ mois")}
                   </span>
                 </p>
                 <p className={cn("mt-3 text-[14px] leading-relaxed", fonce ? "text-sable-50/80" : "text-encre/60")}>

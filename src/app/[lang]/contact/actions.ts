@@ -91,14 +91,16 @@ async function construire(
 
   if (type === "cours") {
     const enfant = c.public === "enfant";
+    const grille = await getGrilleTarifs();
+    const offre = enfant ? formulesJuniors(grille) : formulesPrestige(grille);
     const formules = [
-      ...(enfant ? formulesJuniors : formulesPrestige).map((f) => f.titre),
+      ...offre.map((f) => f.titre),
       ...(enfant ? [] : ["Initiation découverte", "Cours individuel"]),
     ];
     const formule = texte(c.formule, 60);
     if (!formule) return tr("Choisissez une formule.");
     const prix =
-      (enfant ? formulesJuniors : formulesPrestige).find((f) => f.titre === formule)?.prix ?? null;
+      offre.find((f) => f.titre === formule)?.prix ?? null;
     const jours = liste(c.jours);
     const debut = /^\d{4}-\d{2}$/.test(String(c.debut)) ? moisAnnee.format(new Date(`${c.debut}-01T12:00:00Z`)) : "";
     const details = [

@@ -42,8 +42,8 @@ export default async function Page() {
         offres={{
           abonnements: grille.abonnements.map(({ id, libelle, prix }) => ({ id, libelle, prix })),
           remise: grille.remiseComptant.taux,
-          prestige: formulesPrestige.map(({ titre, prix, description }) => ({ titre, prix, description })),
-          juniors: formulesJuniors,
+          prestige: formulesPrestige(grille).map(({ titre, prix, description }) => ({ titre, prix, description })),
+          juniors: formulesJuniors(grille),
           enseignants: ACADEMIE_ENSEIGNANTS.map((e) => e.nom).filter(Boolean),
         }}
       />

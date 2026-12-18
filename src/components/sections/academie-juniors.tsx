@@ -7,10 +7,11 @@ import { Editable } from "@/components/cms/editable";
 import { atoutsJuniors, formulesJuniors, noteJuniors } from "@/lib/academie";
 
 import { PictoAcademie } from "@/components/sections/academie-pictos";
+import { getGrilleTarifs } from "@/lib/api/content";
 import { i18n } from "@/lib/i18n/serveur";
 
 export async function AcademieJuniors() {
-  const { T, tr, euros } = await i18n();
+  const [{ T, tr, euros }, grille] = await Promise.all([i18n(), getGrilleTarifs()]);
   const { ACADEMIE_JUNIORS_IMAGE, ACADEMIE_JUNIORS_SURTITRE, ACADEMIE_JUNIORS_TITRE } = T;
   return (
     <section id="juniors" className="scroll-mt-28 bg-sable-100 py-14 lg:py-20">
@@ -38,8 +39,8 @@ export async function AcademieJuniors() {
           </ul>
 
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {formulesJuniors.map((formule) => (
-              <li key={formule.titre} className="flex flex-col rounded-sm bg-white p-6 lg:p-7">
+            {formulesJuniors(grille).map((formule) => (
+              <li key={formule.id} className="flex flex-col rounded-sm bg-white p-6 lg:p-7">
                 <h3 className="font-butler text-[24px] font-medium text-club-950">{tr(formule.titre)}</h3>
                 <p className="mt-3 flex items-baseline gap-2">
                   <span className="font-butler text-[40px] font-medium leading-none text-club-950">
@@ -66,7 +67,7 @@ export async function AcademieJuniors() {
 
           <p className="mt-5 flex items-start gap-2 text-[12px] text-encre/55">
             <PictoAcademie nom="info" className="mt-px size-3.5 text-or-600" />
-            {tr(noteJuniors)}
+            {noteJuniors(grille, euros, tr)}
           </p>
         </div>
 

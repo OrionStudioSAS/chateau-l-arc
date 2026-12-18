@@ -258,7 +258,7 @@ export async function jsonLdTarifs(grille: GrilleTarifs) {
 }
 
 /** Cours de l'académie (Course) : école de golf juniors à l'année, formules Prestige au mois. */
-export async function jsonLdAcademie() {
+export async function jsonLdAcademie(grille: GrilleTarifs) {
   const { tr, lien } = await i18n();
   const url = absolu(lien("/academie"));
   const cours = (nom: string, description: string, prix: number, unite: "ANN" | "MON") => ({
@@ -282,10 +282,10 @@ export async function jsonLdAcademie() {
       "@type": "OfferCatalog",
       name: tr("L'Académie"),
       itemListElement: [
-        ...formulesJuniors.map((f) =>
+        ...formulesJuniors(grille).map((f) =>
           cours(`${tr("École de golf juniors")} ${tr(f.titre)}`, `${tr(f.description)} ${tr(f.rythme)}.`, f.prix, "ANN"),
         ),
-        ...formulesPrestige.map((f) => cours(tr(f.titre), tr(f.description), f.prix, "MON")),
+        ...formulesPrestige(grille).map((f) => cours(tr(f.titre), tr(f.description), f.prix, "MON")),
       ],
     },
   };

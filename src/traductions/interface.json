@@ -2228,7 +2228,7 @@
     "origine": "src/lib/tarifs.ts"
    },
    {
-    "texte": "Contactez l'accueil pour connaître les modalités de paiement. Une remise de 5 % s'applique en paiement comptant jusqu'au 31 décembre.",
+    "texte": "Contactez l'accueil pour connaître les modalités de paiement. Une remise de {remise} s'applique en paiement comptant jusqu'au {remise jusqu'au}.",
     "origine": "src/lib/tarifs.ts"
    },
    {
@@ -2244,7 +2244,7 @@
     "origine": "src/lib/tarifs.ts"
    },
    {
-    "texte": "Oui : les tarifs basse saison s'appliquent aux départs {periode}. L'accueil vous confirme le tarif lors de votre réservation.",
+    "texte": "Oui : les tarifs basse saison s'appliquent aux départs {période basse saison}. L'accueil vous confirme le tarif lors de votre réservation.",
     "origine": "src/lib/tarifs.ts"
    },
    {

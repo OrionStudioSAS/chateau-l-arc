@@ -486,6 +486,21 @@ export function EditeurVisuel({ page, sections }: { page: PageCms; sections: Sec
         <header className="border-b border-neutral-200 px-5 py-3.5">
           <h1 className="text-[15px] font-semibold text-neutral-900">Contenus de la page</h1>
           <p className="mt-0.5 text-[13px] text-neutral-500">Cliquez sur un texte ou une image dans l&apos;aperçu.</p>
+          {/* Prix automatiques (lib/valeurs) : jamais de prix recopié à la main. */}
+          <details className="mt-2 text-[12px] text-neutral-600">
+            <summary className="cursor-pointer font-medium text-neutral-700">Prix et dates automatiques</summary>
+            <p className="mt-1.5 leading-relaxed">
+              Pour afficher un prix de la rubrique Tarifs, écrivez son intitulé entre accolades : il restera toujours à jour.
+              L&apos;aperçu montre les accolades pendant la saisie ; le prix s&apos;affiche une fois publié.
+            </p>
+            <ul className="mt-1.5 space-y-0.5 font-mono text-[11px] text-neutral-700">
+              <li>{"{Voiturette 18 trous}"} · {"{1 seau de balles membres}"}</li>
+              <li>{"{9 trous basse saison}"} · {"{18 trous haute saison}"}</li>
+              <li>{"{Individuel 7/7}"} · {"{Individuel 7/7 par mois}"}</li>
+              <li>{"{remise}"} · {"{remise jusqu'au}"} · {"{année des abonnements}"}</li>
+              <li>{"{période haute saison}"} · {"{période basse saison}"}</li>
+            </ul>
+          </details>
         </header>
         <div className="flex-1 space-y-6 overflow-y-auto px-5 py-4 pb-28">
           {presents === null ? (

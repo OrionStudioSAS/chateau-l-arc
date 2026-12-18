@@ -12,6 +12,9 @@ import {
   type Langue,
 } from "@/lib/i18n";
 import { cheminLocal } from "@/lib/i18n/chemins";
+import { getGrilleTarifs } from "@/lib/api/content";
+import { valeursTarifs } from "@/lib/tarifs";
+import { avecValeurs, type Valeurs } from "@/lib/valeurs";
 
 /** Langue de la page en cours de rendu (segment racine `[lang]`). */
 export async function langue(): Promise<Langue> {
@@ -32,12 +35,21 @@ export async function langue(): Promise<Langue> {
  */
 export async function i18n() {
   const code = await langue();
+  const valeurs = await valeursDe(code);
   return {
     langue: code,
-    T: constantes(code),
+    /** Textes de constants.ts, prix automatiques ({Voiturette 18 trous}…) remplacés. */
+    T: avecValeurs(constantes(code), valeurs),
+    valeurs,
     tr: traducteur(dictionnaire(code)),
     lien: (chemin: string) => cheminLocal(chemin, code),
     locale: localeIntl(code),
     euros: formateurEuros(code),
   };
+}
+
+/** Prix automatiques de la grille Tarifs, dans la langue de la page (cf. lib/valeurs). */
+export async function valeursDe(code: Langue): Promise<Valeurs> {
+  const grille = await getGrilleTarifs();
+  return valeursTarifs(grille, formateurEuros(code), localeIntl(code), traducteur(dictionnaire(code)));
 }

@@ -7,6 +7,7 @@
     "taux": 0.05,
     "jusquau": "31/12"
   },
+  "anneeAbonnements": 2027,
   "greenFees": [
     {
       "id": "gf-18",

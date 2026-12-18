@@ -4,6 +4,8 @@
  * (lib/api/content) : un prix changé est à jour partout sur le site.
  */
 
+import { cleValeur, type Valeurs } from "@/lib/valeurs";
+
 export type CleSaison = "haute" | "basse";
 
 /** Une ligne de prix (TTC, en euros). */
@@ -20,6 +22,8 @@ export type GrilleTarifs = {
   saisons: { hauteDebut: string; hauteFin: string };
   /** Remise en paiement comptant (0,05 = 5 %) et sa date limite, « JJ/MM ». */
   remiseComptant: { taux: number; jusquau: string };
+  /** Année des abonnements en vente (« Abonnements 2027 »). */
+  anneeAbonnements?: number;
   greenFees: GreenFee[];
   carnets: Carnet[];
   locations: Location[];
@@ -86,6 +90,49 @@ export function prixGreenFee(grille: GrilleTarifs, trous: 9 | 18, saison: CleSai
   return (standard.find((g) => g.saison === saison) ?? standard.find((g) => g.saison === null))?.prix ?? null;
 }
 
+/** Année des abonnements en vente ; 2027 pour une grille enregistrée avant ce réglage. */
+export const anneeAbonnements = (grille: GrilleTarifs) => grille.anneeAbonnements ?? 2027;
+
+/**
+ * Prix automatiques (cf. lib/valeurs) : chaque tarif sous son intitulé du
+ * back-office, plus quelques noms calculés. Exemples : {Voiturette 18 trous},
+ * {1 seau de balles membres}, {9 trous basse saison}, {Individuel 7/7 par mois},
+ * {remise}, {remise jusqu'au}, {période basse saison}, {année des abonnements}.
+ */
+export function valeursTarifs(
+  grille: GrilleTarifs,
+  euros: (montant: number) => string,
+  locale = "fr-FR",
+  tr: (francais: string) => string = (x) => x,
+): Valeurs {
+  const valeurs: Valeurs = {};
+  const poser = (nom: string, valeur: string) => {
+    const cle = cleValeur(nom);
+    if (!(cle in valeurs)) valeurs[cle] = valeur;
+  };
+  for (const trous of [9, 18] as const) {
+    for (const saison of ["haute", "basse"] as const) {
+      const prix = prixGreenFee(grille, trous, saison);
+      if (prix !== null) poser(`${trous} trous ${saison} saison`, euros(prix));
+    }
+  }
+  for (const ligne of [...grille.greenFees, ...grille.carnets, ...grille.locations, ...grille.abonnements]) {
+    poser(ligne.libelle, euros(ligne.prix));
+  }
+  for (const ligne of grille.locations) if (ligne.membres !== null) poser(`${ligne.libelle} membres`, euros(ligne.membres));
+  for (const ligne of grille.abonnements) poser(`${ligne.libelle} par mois`, euros(Math.round(ligne.prix / 12)));
+
+  poser("remise", new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(grille.remiseComptant.taux));
+  const [jour, mois] = grille.remiseComptant.jusquau.split("/");
+  poser("remise jusqu'au", enLettres(`${mois}-${jour}`, locale));
+  const saisons = saisonsDe(grille, tr, locale);
+  const periode = (detail: string) => detail.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase());
+  poser("période haute saison", periode(saisons.haute.detail));
+  poser("période basse saison", periode(saisons.basse.detail));
+  poser("année des abonnements", String(anneeAbonnements(grille)));
+  return valeurs;
+}
+
 /** « Haute saison du 1er avril au 15 novembre · basse saison du 16 novembre au 31 mars. » */
 export function phraseSaisons(saisons: Saisons): string {
   const enMinuscule = (texte: string) => texte.charAt(0).toLowerCase() + texte.slice(1);
@@ -106,24 +153,24 @@ export const parPartie = (carnet: Carnet) => Math.round(carnet.prix / Math.max(1
 /** TODO : liste reprise de la maquette, à valider avec le club. */
 /**
  * TODO : questions de la maquette ; réponses provisoires, rédigées pour ne
- * rien promettre, à remplacer par celles du club.
+ * rien promettre, à remplacer par celles du club. Les prix et dates entre
+ * accolades viennent de la grille (cf. valeursTarifs).
  */
 export const questionsTarifs = [
   {
     question: "Peut-on régler l'abonnement en plusieurs fois ?",
     reponse:
-      "Contactez l'accueil pour connaître les modalités de paiement. Une remise de 5 % s'applique en paiement comptant jusqu'au 31 décembre.",
+      "Contactez l'accueil pour connaître les modalités de paiement. Une remise de {remise} s'applique en paiement comptant jusqu'au {remise jusqu'au}.",
   },
   {
     question: "Faut-il un index ou une carte verte pour jouer ?",
     reponse:
       "Une carte verte ou un index est demandé pour jouer le parcours. En cas de doute, l'accueil vous renseigne avant votre venue.",
   },
-  // {periode} : dates de la basse saison, tirées de la grille (cf. QuestionsTarifs).
   {
     question: "Les tarifs basse saison s'appliquent-ils automatiquement ?",
     reponse:
-      "Oui : les tarifs basse saison s'appliquent aux départs {periode}. L'accueil vous confirme le tarif lors de votre réservation.",
+      "Oui : les tarifs basse saison s'appliquent aux départs {période basse saison}. L'accueil vous confirme le tarif lors de votre réservation.",
   },
   {
     question: "Peut-on offrir un green fee ou un carnet ?",

@@ -5,10 +5,12 @@ import { exigerUtilisateur } from "@/lib/admin/session";
 import { analyser, appliquer, CHEMIN_CONSTANTES, verifierConstantes, type MiseAJourCms } from "@/lib/cms/constantes";
 import { commiter, type Changement } from "@/lib/contenu/depot";
 import { slugifier } from "@/lib/admin/formulaire-competition";
-import { versJson } from "@/lib/contenu/stockage";
+import { lireDans, versJson } from "@/lib/contenu/stockage";
 import type { FichierTraductions } from "@/lib/i18n";
 import { CHEMINS_TRADUCTIONS } from "@/lib/traductions/depot";
 import { reindexerTraductions } from "@/lib/traductions/reindexer";
+import { euros, valeursTarifs } from "@/lib/tarifs";
+import { avertissementValeurs, valeursInconnues } from "@/lib/valeurs";
 
 /** Trie les clés d'un objet (diffs GitHub stables). */
 const trier = <T,>(objet: Record<string, T>) =>
@@ -68,6 +70,7 @@ export async function publierPage(
 
   let inconnu = null as string | null;
   let invalide = null as string | null;
+  let inconnues: string[] = [];
   try {
     const resultat = await commiter(`Back-office : textes de la page ${titrePage}`, async (lire) => {
       const contenu = await lire(CHEMIN_CONSTANTES);
@@ -110,6 +113,8 @@ export async function publierPage(
         console.error("Publication refusée : constants.ts invalide", invalide);
         return null;
       }
+      // Prix automatiques saisis ({Voiturette 18 trous}…) : signalés s'ils ne trouvent pas leur tarif.
+      inconnues = valeursInconnues(finales.map((m) => m.valeur), valeursTarifs(await lireDans(lire, "tarifs"), euros));
       const changements: Changement[] = [{ chemin: CHEMIN_CONSTANTES, contenu: nouveau }];
       for (const image of images.values()) changements.push(image);
 
@@ -144,6 +149,6 @@ export async function publierPage(
 
   return {
     ok: true,
-    message: "Publié : la page sera à jour en ligne d'ici une à deux minutes (reconstruction du site).",
+    message: `Publié : la page sera à jour en ligne d'ici une à deux minutes (reconstruction du site).${avertissementValeurs(inconnues)}`,
   };
 }

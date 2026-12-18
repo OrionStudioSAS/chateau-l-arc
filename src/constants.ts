@@ -64,8 +64,8 @@ export const PROFITER_DESCRIPTION = "Joueur de passage, futur membre ou débutan
 
 /** Cartes */
 export const PROFITER_CARTES = [
-  { titre: "Jouer une partie", texte: "18 trous ou 9 trous, réservation en ligne en deux minutes. Voiturette sur demande.", prix: "Dès 55 €", lien: "Réserver un départ", image: "/images/cms-1934-094-1794839082333-0.jpg" },
-  { titre: "Rejoindre le club", texte: "Accès illimité au parcours, compétitions, practice et vie du club toute l'année.", prix: "Dès 200 € / mois", lien: "Voir les abonnements", image: "/images/hp-join.png" },
+  { titre: "Jouer une partie", texte: "18 trous ou 9 trous, réservation en ligne en deux minutes. Voiturette sur demande.", prix: "Dès {9 trous haute saison}", lien: "Réserver un départ", image: "/images/cms-1934-094-1794839082333-0.jpg" },
+  { titre: "Rejoindre le club", texte: "Accès illimité au parcours, compétitions, practice et vie du club toute l'année.", prix: "Dès {Individuel 7/7 par mois} / mois", lien: "Voir les abonnements", image: "/images/hp-join.png" },
   { titre: "L'Académie", texte: "Cours individuels, stages enfants et adultes, préparation à la carte verte.", prix: "Cours & stages toute l'année", lien: "Découvrir l'Académie", image: "/images/cms-1934-093-1794839082334-1.jpg" },
 ];
 
@@ -139,13 +139,13 @@ export const ACCUEIL_AVIS_TITRE = "Ce qu'en disent les joueurs";
 // ─── Commun · Appel à l'adhésion ───
 
 /** Surtitre */
-export const ADHESION_SAISON = "Saison 2027";
+export const ADHESION_SAISON = "Saison {année des abonnements}";
 
 /** Titre */
 export const ADHESION_TITRE = "Rejoignez le club et jouez toute l'année face à la Sainte-Victoire.";
 
 /** Texte */
-export const ADHESION_DESCRIPTION = "Abonnements individuels, couple, famille et jeunes · −5 % en paiement comptant jusqu'au 31 décembre.";
+export const ADHESION_DESCRIPTION = "Abonnements individuels, couple, famille et jeunes · −{remise} en paiement comptant jusqu'au {remise jusqu'au}.";
 
 /** Image de fond */
 export const ADHESION_IMAGE = "/images/hp-join.png";
@@ -299,7 +299,7 @@ export const ENTRAINEMENT_TITRE = "Zone d'Entraînement";
 /** Paragraphes */
 export const ENTRAINEMENT_PARAGRAPHES = [
   "Situé au cœur du domaine, à quelques pas du club-house, le practice du Château l'Arc vous accueille tous les jours pour l'échauffement avant votre départ ou une vraie séance d'entraînement, avec vue sur la montagne Sainte-Victoire.",
-  "Ses [XX] postes de jeu, dont [XX] couverts pour jouer par tous les temps, vous permettent de travailler votre long jeu sur des tapis ou sur herbe [à confirmer]. Le seau de balles est à 4 € — et à 3 € avec un green fee ou pour les membres.",
+  "Ses [XX] postes de jeu, dont [XX] couverts pour jouer par tous les temps, vous permettent de travailler votre long jeu sur des tapis ou sur herbe [à confirmer]. Le seau de balles est à {1 seau de balles} — et à {1 seau de balles membres} avec un green fee ou pour les membres.",
   "À proximité, un green d'approche entouré de bunkers vous aide à perfectionner votre petit jeu : sorties de bunker, chips et approches roulées. Un putting-green complète les installations pour régler votre dosage avant d'attaquer le par 70 dessiné par Robert Trent Jones II.",
   "C'est également ici que s'entraînent l'école de golf de l'Académie et les équipes du club, encadrées par nos enseignants diplômés d'État.",
 ];
@@ -319,7 +319,7 @@ export const INFOS_TITRE = "Infos pratiques";
 export const INFOS_CARTES = [
   { titre: "Niveau requis", texte: "Carte verte ou index à présenter à l'accueil." },
   { titre: "Horaires", texte: "Horaires d'été et d'hiver : renseignez-vous auprès de l'accueil avant votre venue." },
-  { titre: "Voiturettes", texte: "40 € les 18 trous, sur réservation. Circulation selon l'état du terrain." },
+  { titre: "Voiturettes", texte: "{Voiturette 18 trous} les 18 trous, sur réservation. Circulation selon l'état du terrain." },
   { titre: "Tenue", texte: "Tenue de golf correcte exigée sur le parcours et au practice." },
 ];
 
@@ -638,19 +638,19 @@ export const FAQ_TARIFS_TITRE = "Tarifs & paiement";
 export const FAQ_TARIFS_QUESTIONS = [
   {
     question: "Quels sont les tarifs des green fees ?",
-    reponse: "18 trous : 90 € en haute saison, 80 € en basse saison. 9 trous : 55 € en haute saison (du 1er avril au 15 novembre) et 45 € en basse saison (du 16 novembre au 31 mars).",
+    reponse: "18 trous : {18 trous haute saison} en haute saison, {18 trous basse saison} en basse saison. 9 trous : {9 trous haute saison} en haute saison ({période haute saison}) et {9 trous basse saison} en basse saison ({période basse saison}).",
     lien: "/tarifs",
     texteLien: "Tous les tarifs",
   },
   {
     question: "Existe-t-il des carnets de green fees ?",
-    reponse: "Oui, valables 12 mois : 10 parcours 18 trous à 700 €",
+    reponse: "Oui, valables 12 mois : 10 parcours 18 trous à {10 parcours 18 trous}, 10 parcours 9 trous à {10 parcours 9 trous}.",
     lien: "",
     texteLien: "",
   },
   {
     question: "Combien coûte la location d'une voiturette ?",
-    reponse: "Voiturette 18 trous : 42 € (30 € pour les membres) ; voiturette 9 trous : 36 € (27 € pour les membres).",
+    reponse: "Voiturette 18 trous : {Voiturette 18 trous} ({Voiturette 18 trous membres} pour les membres) ; voiturette 9 trous : {Voiturette 9 trous} ({Voiturette 9 trous membres} pour les membres).",
     lien: "",
     texteLien: "",
   },
@@ -677,13 +677,13 @@ export const FAQ_ABONNEMENTS_TITRE = "Abonnements & vie de club";
 export const FAQ_ABONNEMENTS_QUESTIONS = [
   {
     question: "Quelles formules d'abonnement proposez-vous ?",
-    reponse: "Individuel 2 400 €, Duo  3 924 €, Individuel −40 ans 1 644 €, Couple −40 ans 2 880 €, −25 ans & étudiants 1032 €, −15 ans 564 €, Individuel +80 ans 2 160 €, Couple +80 ans 3 468 €, par an.",
+    reponse: "Individuel {Individuel 7/7}, Duo {Duo 7/7}, Individuel −40 ans {Actif −40 ans}, Couple −40 ans {Duo actif −40 ans}, −25 ans & étudiants {−25 ans & étudiants}, −15 ans {−15 ans}, Individuel +80 ans {Individuel +80 ans}, Couple +80 ans {Duo +80 ans}, par an.",
     lien: "/tarifs",
     texteLien: "Voir les abonnements",
   },
   {
     question: "Y a-t-il une réduction en payant comptant ?",
-    reponse: "Oui : −5 % en paiement comptant jusqu'au 31/12.",
+    reponse: "Oui : −{remise} en paiement comptant jusqu'au {remise jusqu'au}.",
     lien: "",
     texteLien: "",
   },
@@ -782,13 +782,13 @@ export const FAQ_PRACTICE_TITRE = "Practice & matériel";
 export const FAQ_PRACTICE_QUESTIONS = [
   {
     question: "Combien coûte un seau de balles ?",
-    reponse: "1 seau de balles : 4 € (3 € pour les membres) ; 5 seaux : 18 € (12 € pour les membres) ; 10 seaux : 34 € (22 € pour les membres) ; 25 seaux : 75 € (50 € pour les membres).",
+    reponse: "1 seau de balles : {1 seau de balles} ({1 seau de balles membres} pour les membres) ; 5 seaux : {5 seaux} ({5 seaux membres} pour les membres) ; 10 seaux : {10 seaux} ({10 seaux membres} pour les membres) ; 25 seaux : {25 seaux} ({25 seaux membres} pour les membres).",
     lien: "",
     texteLien: "",
   },
   {
     question: "Peut-on louer du matériel ?",
-    reponse: "Oui : chariot manuel : 5 € ; série complète (location) : 40 €.",
+    reponse: "Oui : chariot manuel : {Chariot manuel} ; série complète (location) : {Série complète (location)}.",
     lien: "",
     texteLien: "",
   },
@@ -914,7 +914,7 @@ export const CONTACT_CHOIX = [
 export const CONTACT_ADHESION_ETAPE_1 = "Votre formule";
 
 /** Étape 1 · précision */
-export const CONTACT_ADHESION_ETAPE_1_TEXTE = "Tarifs 2027 · −5 % en paiement comptant";
+export const CONTACT_ADHESION_ETAPE_1_TEXTE = "Tarifs {année des abonnements} · −{remise} en paiement comptant";
 
 /** Mode de règlement */
 export const CONTACT_ADHESION_REGLEMENT = "Mode de règlement souhaité";

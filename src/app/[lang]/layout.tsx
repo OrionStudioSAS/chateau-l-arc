@@ -32,7 +32,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!estLangue(lang)) notFound();
 
-  const [popup, { tr }] = await Promise.all([getPopupActive(), i18n()]);
+  const [popup, { tr, valeurs }] = await Promise.all([getPopupActive(), i18n()]);
 
   return (
     // suppressHydrationWarning : des extensions de navigateur ajoutent des
@@ -40,7 +40,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
     // avant l'hydratation. Ne masque que les attributs de ces deux éléments.
     <html lang={lang} className={`${bricolage.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full font-sans" suppressHydrationWarning>
-        <LangueProvider langue={lang} dico={dictionnaire(lang)}>
+        <LangueProvider langue={lang} dico={dictionnaire(lang)} valeurs={valeurs}>
           <div className="flex min-h-full flex-col bg-sable-50 text-encre">
             <a
               href="#contenu"

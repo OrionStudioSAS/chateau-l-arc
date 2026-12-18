@@ -7,7 +7,7 @@ import { TarifsAbonnements } from "@/components/sections/tarifs-abonnements";
 import { TarifsGreenFees } from "@/components/sections/tarifs-green-fees";
 import { TarifsNavigation } from "@/components/sections/tarifs-navigation";
 import { getGrilleTarifs } from "@/lib/api/content";
-import { saisonsDe } from "@/lib/tarifs";
+import { anneeAbonnements, saisonsDe } from "@/lib/tarifs";
 import { metadonnees } from "@/lib/seo";
 import { i18n } from "@/lib/i18n/serveur";
 
@@ -19,9 +19,6 @@ export async function generateMetadata(): Promise<Metadata> {
     image: "/og/tarifs.jpg",
   });
 }
-
-/** TODO : année des abonnements, à faire suivre chaque saison. */
-const ANNEE_ABONNEMENTS = 2027;
 
 export default async function Page() {
   const { T, tr, locale } = await i18n();
@@ -47,7 +44,7 @@ export default async function Page() {
 
       <TarifsGreenFees />
 
-      <TarifsAbonnements annee={ANNEE_ABONNEMENTS} />
+      <TarifsAbonnements annee={anneeAbonnements(grille)} />
 
       <AvantagesMembres />
 

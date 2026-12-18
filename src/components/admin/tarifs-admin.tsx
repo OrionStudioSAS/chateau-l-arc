@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { publierTarifs } from "@/app/(admin)/admin/(tableau-de-bord)/tarifs/actions";
 import { IconeAdmin, type NomIconeAdmin } from "@/components/admin/icone-admin";
 import { cn } from "@/lib/cn";
-import { euros, saisonsDe, type GrilleTarifs, type LigneTarif } from "@/lib/tarifs";
+import { anneeAbonnements, euros, saisonsDe, type GrilleTarifs, type LigneTarif } from "@/lib/tarifs";
 
 type CleListe = "greenFees" | "carnets" | "locations" | "abonnements";
 type Rubrique = { id: string; titre: string; sousTitre: string };
@@ -84,6 +84,9 @@ function changements(avant: GrilleTarifs, apres: GrilleTarifs): { rubrique: stri
 
   if (JSON.stringify(avant.saisons) !== JSON.stringify(apres.saisons)) {
     liste.push({ rubrique: "saisons", texte: `Haute saison : ${saisonsDe(apres).haute.periode}` });
+  }
+  if (anneeAbonnements(avant) !== anneeAbonnements(apres)) {
+    liste.push({ rubrique: "abonnements", texte: `Abonnements ${anneeAbonnements(apres)}` });
   }
   if (JSON.stringify(avant.remiseComptant) !== JSON.stringify(apres.remiseComptant)) {
     liste.push({
@@ -531,6 +534,20 @@ export function TarifsAdmin({ grille }: { grille: GrilleTarifs }) {
                     ) : null}
                     {r.id === "abonnements" ? (
                       <div className="flex flex-wrap items-center gap-2 border-t border-neutral-200 px-4 py-3 text-[14px] text-neutral-700 sm:px-5">
+                        Abonnements
+                        <input
+                          key={`annee-${anneeAbonnements(b)}`}
+                          aria-label="Année des abonnements"
+                          inputMode="numeric"
+                          defaultValue={anneeAbonnements(b)}
+                          onBlur={(e) => {
+                            const annee = Number(e.target.value);
+                            if (Number.isInteger(annee) && annee >= 2020 && annee <= 2100) setB((g) => ({ ...g, anneeAbonnements: annee }));
+                            else e.target.value = String(anneeAbonnements(b));
+                          }}
+                          className="w-20 rounded-lg border border-neutral-200 px-2 py-1 text-center font-mono text-[14px] outline-none focus:border-club-600"
+                        />
+                        <span aria-hidden="true" className="mx-1 text-neutral-300">·</span>
                         Remise en paiement comptant :
                         <input
                           key={`taux-${b.remiseComptant.taux}`}

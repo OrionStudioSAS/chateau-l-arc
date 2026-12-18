@@ -6,7 +6,9 @@ import { tags } from "@/lib/api/content";
 import { exigerUtilisateur } from "@/lib/admin/session";
 import { commiter } from "@/lib/contenu/depot";
 import { cheminsContenu, versJson } from "@/lib/contenu/stockage";
-import type { GrilleTarifs, LigneTarif } from "@/lib/tarifs";
+import { analyser, CHEMIN_CONSTANTES } from "@/lib/cms/constantes";
+import { anneeAbonnements, euros, valeursTarifs, type GrilleTarifs, type LigneTarif } from "@/lib/tarifs";
+import { avertissementValeurs, valeursInconnues } from "@/lib/valeurs";
 
 const MMJJ = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const JJMM = /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])$/;
@@ -27,6 +29,9 @@ function verifier(g: GrilleTarifs): string | null {
   if (g.saisons.hauteDebut >= g.saisons.hauteFin) return "La haute saison doit commencer avant de finir.";
   if (!(g.remiseComptant?.taux >= 0 && g.remiseComptant.taux <= 0.5)) return "Remise en paiement comptant invalide (0 à 50 %).";
   if (!JJMM.test(g.remiseComptant.jusquau)) return "Date limite de la remise invalide (JJ/MM).";
+  if (g.anneeAbonnements !== undefined && !(Number.isInteger(g.anneeAbonnements) && g.anneeAbonnements >= 2020 && g.anneeAbonnements <= 2100)) {
+    return "Année des abonnements invalide.";
+  }
 
   const rubriques: [string, LigneTarif[]][] = [
     ["Green fees", g.greenFees],
@@ -65,6 +70,7 @@ function nettoyer(g: GrilleTarifs): GrilleTarifs {
   return {
     saisons: { hauteDebut: g.saisons.hauteDebut, hauteFin: g.saisons.hauteFin },
     remiseComptant: { taux: g.remiseComptant.taux, jusquau: g.remiseComptant.jusquau },
+    anneeAbonnements: anneeAbonnements(g),
     greenFees: g.greenFees.map((l) => ({ ...base(l), saison: l.saison, miseEnAvant: Boolean(l.miseEnAvant) })),
     carnets: g.carnets.map((l) => ({ ...base(l), parties: l.parties })),
     locations: g.locations.map((l) => ({
@@ -83,15 +89,19 @@ export async function publierTarifs(grille: GrilleTarifs): Promise<{ ok: boolean
   const erreur = verifier(grille);
   if (erreur) return { ok: false, message: erreur };
 
+  let inconnues: string[] = [];
   try {
-    await commiter("Back-office : tarifs", async () => [
-      { chemin: cheminsContenu.tarifs, contenu: versJson(nettoyer(grille)) },
-    ]);
+    await commiter("Back-office : tarifs", async (lire) => {
+      // Prix automatiques des textes ({Voiturette 18 trous}…) qu'un intitulé renommé laisserait orphelins.
+      const textes = analyser((await lire(CHEMIN_CONSTANTES)) ?? "").flatMap((s) => s.champs.map((c) => c.valeur));
+      inconnues = valeursInconnues(textes, valeursTarifs(nettoyer(grille), euros));
+      return [{ chemin: cheminsContenu.tarifs, contenu: versJson(nettoyer(grille)) }];
+    });
   } catch (e) {
     console.error("Publication des tarifs impossible", e);
     return { ok: false, message: "La publication a échoué. Réessayez dans un instant." };
   }
 
   updateTag(tags.tarifs);
-  return { ok: true, message: "Tarifs publiés : le site est à jour." };
+  return { ok: true, message: `Tarifs publiés : le site est à jour.${avertissementValeurs(inconnues)}` };
 }

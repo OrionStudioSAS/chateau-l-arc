@@ -44,12 +44,18 @@ const dateLongue = (iso: string, locale: string) =>
 /** Description : celle du club, sinon une phrase composée à partir de la fiche. */
 async function descriptionCompetition(competition: CompetitionAvecEtat): Promise<string> {
   const { tr, locale } = await i18n();
-  if (competition.description) return texteBrut(tr(competition.description)).slice(0, 158);
   const details = [competition.formule, competition.trous, competition.categories]
     .filter((v): v is string => Boolean(v))
     .map(tr)
     .join(", ");
-  return `${tr(competition.nom)}, ${tr("compétition de golf au Château l'Arc (Fuveau) le")} ${dateLongue(competition.dateDebut, locale)}${details ? ` : ${details}` : ""}. ${tr("Inscriptions et résultats en ligne.")}`;
+  const phrase = `${tr(competition.nom)}, ${tr("compétition de golf au Château l'Arc (Fuveau) le")} ${dateLongue(competition.dateDebut, locale)}`;
+  if (competition.description) {
+    // Texte du club, complété par la date et le lieu s'il est court : coupé entre deux mots.
+    const texte = texteBrut(tr(competition.description));
+    const complet = texte.length < 90 ? `${texte} ${phrase}.` : texte;
+    return complet.length <= 158 ? complet : `${complet.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+  }
+  return `${phrase}${details ? ` : ${details}` : ""}. ${tr("Inscriptions et résultats en ligne.")}`;
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/competitions/[slug]">) {

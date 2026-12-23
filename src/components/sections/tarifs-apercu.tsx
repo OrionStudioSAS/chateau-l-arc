@@ -13,6 +13,7 @@ import { proprietesLien } from "@/lib/liens";
 import { parPartie, phraseSaisons, prixGreenFee, saisonDu, saisonsDe, type GrilleTarifs } from "@/lib/tarifs";
 import type { Traducteur } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/client";
+import { typographie } from "@/lib/i18n/typographie";
 
 type Saison = "haute" | "basse";
 
@@ -28,7 +29,12 @@ type Formule = {
 };
 
 /** Les trois formules de l'accueil, tirées de la grille publiée (back-office, « Tarifs »). */
-function formulesDe(grille: GrilleTarifs, tr: Traducteur, euros: (montant: number) => string): Formule[] {
+function formulesDe(
+  grille: GrilleTarifs,
+  tr: Traducteur,
+  euros: (montant: number) => string,
+  deuxPoints: string,
+): Formule[] {
   const prix = (id: string, repli: number) =>
     [...grille.greenFees, ...grille.carnets, ...grille.locations].find((l) => l.id === id)?.prix ?? repli;
   // Lignes « 9 trous » et « 18 trous » de la grille, pour chaque saison.
@@ -42,7 +48,7 @@ function formulesDe(grille: GrilleTarifs, tr: Traducteur, euros: (montant: numbe
   const autreSaison = (haute: number, basse: number) =>
     haute === basse
       ? { haute: tr("Même tarif toute l'année"), basse: tr("Même tarif toute l'année") }
-      : { haute: `${tr("Basse saison")} : ${euros(basse)}`, basse: `${tr("Haute saison")} : ${euros(haute)}` };
+      : { haute: `${tr("Basse saison")}${deuxPoints}${euros(basse)}`, basse: `${tr("Haute saison")}${deuxPoints}${euros(haute)}` };
   const neuf = autreSaison(neufHaute, neufBasse);
   const dixHuit = autreSaison(dixHuitHaute, dixHuitBasse);
 
@@ -75,7 +81,7 @@ function formulesDe(grille: GrilleTarifs, tr: Traducteur, euros: (montant: numbe
   if (carnet) {
     const points = [
       `${tr("Soit")} ${euros(parPartie(carnet))} ${tr("le green fee")}`,
-      ...(grandCarnet ? [`${tr(grandCarnet.libelle)} : ${euros(grandCarnet.prix)}`] : []),
+      ...(grandCarnet ? [`${tr(grandCarnet.libelle)}${deuxPoints}${euros(grandCarnet.prix)}`] : []),
     ];
     formules.push({
       libelle: tr(carnet.libelle),
@@ -96,7 +102,7 @@ const saisons: { cle: Saison; libelle: string }[] = [
 
 /** Bloc tarifs de l'accueil : trois formules et bascule haute / basse saison. */
 export function TarifsApercu({ grille }: { grille: GrilleTarifs }) {
-  const { T, tr, euros, locale } = useI18n();
+  const { T, tr, euros, locale, langue } = useI18n();
   const { TARIFS_TITRE } = T;
   const [saison, setSaison] = useState<Saison>("haute");
   // Dates des saisons : celles de la grille du back-office, jamais écrites en dur.
@@ -107,7 +113,7 @@ export function TarifsApercu({ grille }: { grille: GrilleTarifs }) {
     const minuteur = window.setTimeout(() => setSaison(saisonDu(new Date(), grille.saisons)), 0);
     return () => window.clearTimeout(minuteur);
   }, [grille.saisons]);
-  const formules = formulesDe(grille, tr, euros);
+  const formules = formulesDe(grille, tr, euros, typographie(langue).deuxPoints);
   const prixLocation = (id: string) => grille.locations.find((l) => l.id === id);
   const extras = [
     prixLocation("voiturette-18") && `${tr("Voiturette")} ${euros(prixLocation("voiturette-18")!.prix)}`,

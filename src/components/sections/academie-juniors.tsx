@@ -59,7 +59,7 @@ export async function AcademieJuniors() {
                   href="/contact"
                   className="mt-6 flex items-center justify-center gap-2 rounded-sm bg-club-950 px-5 py-3 text-[13px] font-semibold text-sable-50 transition-colors hover:bg-club-800"
                 >
-                  Inscrire mon enfant <span aria-hidden="true">→</span>
+                  {tr("Inscrire mon enfant")} <span aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}

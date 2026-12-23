@@ -10,6 +10,7 @@ import { typesDemande, type TypeDemande } from "@/lib/demandes";
 import { cn } from "@/lib/cn";
 import * as FR from "@/constants";
 import { useI18n } from "@/lib/i18n/client";
+import { typographie } from "@/lib/i18n/typographie";
 
 /** Données chiffrées, issues des mêmes sources que les pages Tarifs et Académie. */
 export type OffresContact = {
@@ -550,7 +551,7 @@ export function FormulaireContact({ offres }: { offres: OffresContact }) {
                   </Editable>
                   <Segment
                     label={T.CONTACT_ADHESION_REGLEMENT}
-                    options={[`${tr("Comptant")} · −${Math.round(offres.remise * 100)} %`, tr("En plusieurs fois")]}
+                    options={[`${tr("Comptant")} · −${Math.round(offres.remise * 100)}${typographie(langue).pourCent}`, tr("En plusieurs fois")]}
                     valeur={reglement}
                     onChange={setReglement}
                   />
@@ -559,7 +560,7 @@ export function FormulaireContact({ offres }: { offres: OffresContact }) {
                 <Etape numero={numero()} titre={T.CONTACT_ADHESION_ETAPE_2} chemin={`${sectionType}.CONTACT_ADHESION_ETAPE_2`}>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Champ id="index" label={tr("Index")} aide={<Editable path={`${sectionType}.CONTACT_ADHESION_INDEX_AIDE`}>{T.CONTACT_ADHESION_INDEX_AIDE}</Editable>}>
-                      <input id="index" value={index} onChange={(e) => setIndex(e.target.value)} inputMode="decimal" maxLength={20} placeholder="ex. 24,5" className={classeChamp} />
+                      <input id="index" value={index} onChange={(e) => setIndex(e.target.value)} inputMode="decimal" maxLength={20} placeholder={tr("ex. 24,5")} className={classeChamp} />
                     </Champ>
                     <Champ id="licence" label={tr("N° de licence FFGolf")}>
                       <input id="licence" value={licence} onChange={(e) => setLicence(e.target.value)} maxLength={30} placeholder={tr("Facultatif")} className={classeChamp} />

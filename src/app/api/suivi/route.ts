@@ -46,7 +46,7 @@ function visiteur(requete: Request, jour: string): string {
   return createHash("sha256").update(sel).update(ip).update(navigateur).digest("hex").slice(0, 16);
 }
 
-type Charge = { t?: unknown; p?: unknown; r?: unknown; e?: unknown; n?: unknown; v?: unknown };
+type Charge = { t?: unknown; p?: unknown; r?: unknown; e?: unknown; n?: unknown; v?: unknown; a?: unknown };
 
 /**
  * Collecte du suivi d'audience (navigator.sendBeacon depuis le site public).
@@ -89,7 +89,7 @@ export async function POST(requete: Request) {
       commandes.push(
         ["HINCRBY", cleJour(jour), "visites", 1],
         ["HINCRBY", cleJour(jour), `h${heure}`, 1],
-        ["HINCRBY", cleJour(jour), `src:${famille(referent, hote)}`, 1],
+        ["HINCRBY", cleJour(jour), `src:${charge.a === 1 ? "annonces" : famille(referent, hote)}`, 1],
       );
     }
   } else if (charge.t === "evt" && typeof charge.n === "string" && NOMS.has(charge.n)) {

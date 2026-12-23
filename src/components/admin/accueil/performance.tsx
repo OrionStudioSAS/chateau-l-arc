@@ -8,7 +8,7 @@ const titresPages = new Map<string, string>([
   ...routesPubliques.map((route) => [route.href, route.label] as [string, string]),
 ]);
 
-const COULEURS_SOURCES = ["bg-club-800", "bg-or-500", "bg-[#7f9a88]", "bg-neutral-300"];
+const COULEURS_SOURCES = ["bg-club-800", "bg-or-500", "bg-or-400", "bg-[#7f9a88]", "bg-neutral-300"];
 
 function Chiffre({
   libelle,

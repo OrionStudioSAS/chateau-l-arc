@@ -41,13 +41,13 @@ export default async function Page({ params }: PageProps<"/[lang]/actualites/[sl
   const article = await getActualite(slug);
 
   if (!article) notFound();
-  const { tr } = await i18n();
+  const { tr, locale } = await i18n();
 
   return (
     <article className="py-16">
       <ContainerEtroit>
         <p className="text-xs uppercase tracking-[0.15em] text-club-600">
-          {formatDate(article.publieLe)}
+          {formatDate(article.publieLe, locale)}
           {article.categorie ? ` · ${article.categorie}` : ""}
         </p>
         <h1 className="mt-4 font-display text-4xl leading-tight text-club-950 sm:text-5xl">

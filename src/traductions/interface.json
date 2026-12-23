@@ -453,6 +453,14 @@
   "groupe": "En-tête, pied de page et bandeau",
   "textes": [
    {
+    "texte": "Inscriptions ouvertes",
+    "origine": "src/components/layout/announcement-bar.tsx"
+   },
+   {
+    "texte": "jusqu'au",
+    "origine": "src/components/layout/announcement-bar.tsx"
+   },
+   {
     "texte": "Information du club",
     "origine": "src/components/layout/announcement-bar.tsx"
    },
@@ -1159,6 +1167,10 @@
     "origine": "src/components/sections/contact/formulaire-contact.tsx"
    },
    {
+    "texte": "ex. 24,5",
+    "origine": "src/components/sections/contact/formulaire-contact.tsx"
+   },
+   {
     "texte": "N° de licence FFGolf",
     "origine": "src/components/sections/contact/formulaire-contact.tsx"
    },
@@ -1635,6 +1647,10 @@
     "origine": "src/components/sections/academie-enseignants.tsx"
    },
    {
+    "texte": "Inscrire mon enfant",
+    "origine": "src/components/sections/academie-juniors.tsx"
+   },
+   {
     "texte": "Seau de balles au practice, face à la Sainte-Victoire",
     "origine": "src/components/sections/academie-juniors.tsx"
    },
@@ -1652,6 +1668,10 @@
    },
    {
     "texte": "Voir les abonnements",
+    "origine": "src/components/sections/appel-adhesion.tsx"
+   },
+   {
+    "texte": "Appeler l'accueil",
     "origine": "src/components/sections/appel-adhesion.tsx"
    },
    {
@@ -1929,6 +1949,10 @@
    {
     "texte": "Sommaire",
     "origine": "src/components/sections/legal/sommaire-legal.tsx"
+   },
+   {
+    "texte": "Le parcours de golf du Château l'Arc, entre pins et garrigue",
+    "origine": "src/components/sections/parcours-description.tsx"
    },
    {
     "texte": "Le parcours entre pins et garrigue, la Sainte-Victoire en toile de fond",

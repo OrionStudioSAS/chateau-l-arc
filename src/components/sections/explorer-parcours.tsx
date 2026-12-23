@@ -11,9 +11,11 @@ import { Surtitre } from "@/components/ui/surtitre";
 import { TROUS } from "@/lib/parcours";
 import { REPERES } from "@/lib/reperes";
 import { useI18n } from "@/lib/i18n/client";
+import { typographie } from "@/lib/i18n/typographie";
 
 export function ExplorerParcours() {
-  const { T, tr } = useI18n();
+  const { T, tr, langue } = useI18n();
+  const { citer, deuxPoints } = typographie(langue);
   const { EXPLORER_SURTITRE, EXPLORER_TEXTE, EXPLORER_TITRE } = T;
   const [numero, setNumero] = useState(1);
   const trou = TROUS.find((candidat) => candidat.numero === numero) ?? TROUS[0];
@@ -144,9 +146,9 @@ export function ExplorerParcours() {
                   </span>
                 </div>
 
-                <p className="mt-4 text-[16px] leading-relaxed text-encre/80">
-                  {tr(trou.description)}
-                </p>
+                {trou.description ? (
+                  <p className="mt-4 text-[16px] leading-relaxed text-encre/80">{tr(trou.description)}</p>
+                ) : null}
 
                 <ul className="mt-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3">
                   {REPERES.map((repere) => (
@@ -162,7 +164,7 @@ export function ExplorerParcours() {
                         style={{ backgroundColor: repere.couleur }}
                       />
                       <span className="text-[14px] font-semibold text-club-950">
-                        <span className="sr-only">{tr("Départ")} {tr(repere.nom)} : </span>
+                        <span className="sr-only">{tr("Départ")} {tr(repere.nom)}{deuxPoints}</span>
                         {trou.distances[repere.cle]}&nbsp;m
                       </span>
                     </li>
@@ -175,7 +177,7 @@ export function ExplorerParcours() {
                       <span aria-hidden="true">🏌️</span> {tr("Le conseil du pro")}
                     </figcaption>
                     <blockquote className="mt-2 text-[15px] leading-relaxed text-encre/80">
-                      «&nbsp;{tr(trou.conseilDuPro)}&nbsp;»
+                      {citer(tr(trou.conseilDuPro))}
                     </blockquote>
                   </figure>
                 ) : null}

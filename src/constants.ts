@@ -64,7 +64,7 @@ export const PROFITER_DESCRIPTION = "Joueur de passage, futur membre ou débutan
 
 /** Cartes */
 export const PROFITER_CARTES = [
-  { titre: "Jouer une partie", texte: "18 trous ou 9 trous, réservation en ligne en deux minutes. Voiturette sur demande.", prix: "Dès {9 trous haute saison}", lien: "Réserver un départ", image: "/images/cms-1934-094-1794839082333-0.jpg" },
+  { titre: "Jouer une partie", texte: "18 trous ou 9 trous, réservation en ligne en deux minutes. Voiturette sur demande.", prix: "Dès {9 trous basse saison}", lien: "Réserver un départ", image: "/images/cms-1934-094-1794839082333-0.jpg" },
   { titre: "Rejoindre le club", texte: "Accès illimité au parcours, compétitions, practice et vie du club toute l'année.", prix: "Dès {Individuel 7/7 par mois} / mois", lien: "Voir les abonnements", image: "/images/hp-join.png" },
   { titre: "L'Académie", texte: "Cours individuels, stages enfants et adultes, préparation à la carte verte.", prix: "Cours & stages toute l'année", lien: "Découvrir l'Académie", image: "/images/cms-1934-093-1794839082334-1.jpg" },
 ];
@@ -310,7 +310,7 @@ export const ENTRAINEMENT_TITRE = "Zone d'Entraînement";
 /** Paragraphes */
 export const ENTRAINEMENT_PARAGRAPHES = [
   "Situé au cœur du domaine, à quelques pas du club-house, le practice du Château l'Arc vous accueille tous les jours pour l'échauffement avant votre départ ou une vraie séance d'entraînement, avec vue sur la montagne Sainte-Victoire.",
-  "Ses [XX] postes de jeu, dont [XX] couverts pour jouer par tous les temps, vous permettent de travailler votre long jeu sur des tapis ou sur herbe [à confirmer]. Le seau de balles est à {1 seau de balles} — et à {1 seau de balles membres} avec un green fee ou pour les membres.",
+  "Ses postes de jeu vous permettent de travailler votre long jeu. Le seau de balles est à {1 seau de balles} — et à {1 seau de balles membres} avec un green fee ou pour les membres.",
   "À proximité, un green d'approche entouré de bunkers vous aide à perfectionner votre petit jeu : sorties de bunker, chips et approches roulées. Un putting-green complète les installations pour régler votre dosage avant d'attaquer le par 70 dessiné par Robert Trent Jones II.",
   "C'est également ici que s'entraînent l'école de golf de l'Académie et les équipes du club, encadrées par nos enseignants diplômés d'État.",
 ];
@@ -688,7 +688,7 @@ export const FAQ_ABONNEMENTS_TITRE = "Abonnements & vie de club";
 export const FAQ_ABONNEMENTS_QUESTIONS = [
   {
     question: "Quelles formules d'abonnement proposez-vous ?",
-    reponse: "Individuel {Individuel 7/7}, Duo {Duo 7/7}, Individuel −40 ans {Actif −40 ans}, Couple −40 ans {Duo actif −40 ans}, −25 ans & étudiants {−25 ans & étudiants}, −15 ans {−15 ans}, Individuel +80 ans {Individuel +80 ans}, Couple +80 ans {Duo +80 ans}, par an.",
+    reponse: "Individuel {Individuel 7/7}, Duo {Duo 7/7}, Actif −40 ans {Actif −40 ans}, Duo actif −40 ans {Duo actif −40 ans}, −25 ans & étudiants {−25 ans & étudiants}, −15 ans {−15 ans}, Individuel +80 ans {Individuel +80 ans}, Duo +80 ans {Duo +80 ans}, par an.",
     lien: "/tarifs",
     texteLien: "Voir les abonnements",
   },
@@ -1186,7 +1186,7 @@ export const CONTACT_VENIR_SURTITRE = "Nous trouver";
 export const CONTACT_VENIR_TITRE = "Venir au domaine";
 
 /** Horaires */
-export const CONTACT_VENIR_HORAIRES = "Tous les jours · horaires à confirmer par le club";
+export const CONTACT_VENIR_HORAIRES = "Tous les jours · horaires auprès de l'accueil";
 
 /** Bouton */
 export const CONTACT_VENIR_BOUTON = "Itinéraire";

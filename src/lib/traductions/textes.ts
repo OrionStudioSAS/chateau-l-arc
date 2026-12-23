@@ -42,7 +42,7 @@ const CLES_IGNOREES = new Set(["href", "url", "image", "photo", "video", "nom", 
 
 /** Vrai pour un texte lisible (ni image, ni adresse, ni nombre seul). */
 export const aTraduire = (valeur: string) =>
-  /[A-Za-zÀ-ÿ]/.test(valeur) && !estImage(valeur) && !/^(\/|https?:|tel:|mailto:|#)/.test(valeur.trim());
+  /[A-Za-zÀ-ÿ]/.test(valeur) && !estImage(valeur) && !/^(\/(?!\s)|https?:|tel:|mailto:|#)/.test(valeur.trim());
 
 const pageDeSection = (section: string) => {
   const titre = section.split(" · ")[0];

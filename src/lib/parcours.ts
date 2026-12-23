@@ -18,11 +18,10 @@ export type Trou = {
  * TODO : seul le trou n°1 provient de la maquette du club. Les autres portent
  * des pars, index et distances cohérents (total 5 817 m, par 70) mais
  * provisoires, en attendant la carte de score officielle. Leur description est
- * à rédiger et aucun conseil du pro n'est renseigné : le bloc correspondant
- * ne s'affiche donc pas, ce qui rend le manque visible.
+ * à rédiger et aucun conseil du pro n'est renseigné : tant qu'ils sont vides,
+ * les blocs correspondants ne s'affichent pas.
  */
-const DESCRIPTION_A_COMPLETER =
-  "Description à compléter à partir de la fiche du club.";
+const DESCRIPTION_A_COMPLETER = "";
 
 /** Distances des autres repères, dérivées du départ blanc. */
 function distancesDepuisBlanc(blanc: number): Trou["distances"] {

@@ -119,6 +119,7 @@ export async function jsonLdGolf() {
     areaServed: ["Aix-en-Provence", "Marseille", "Fuveau", "Bouches-du-Rhône"],
     priceRange: "€€",
     currenciesAccepted: "EUR",
+    paymentAccepted: "Cash, Credit Card",
     foundingDate: "1985",
     knowsLanguage: ["fr", "en"],
     contactPoint: {

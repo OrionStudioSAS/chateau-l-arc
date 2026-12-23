@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { cheminLocal } from "@/lib/i18n/chemins";
 import { useI18n } from "@/lib/i18n/client";
+import { typographie } from "@/lib/i18n/typographie";
 import { languesPubliees, type Langue } from "@/lib/i18n/langues";
 
 /** Bandes des drapeaux simples (verticales ou horizontales), de gauche à droite / haut en bas. */
@@ -91,7 +92,7 @@ export function SelecteurLangue({ chemin, transparent }: { chemin: string; trans
         type="button"
         aria-expanded={ouvert}
         aria-controls="choix-langue"
-        aria-label={`${tr("Langue")} : ${courante.natif}`}
+        aria-label={`${tr("Langue")}${typographie(langue).deuxPoints}${courante.natif}`}
         onClick={() => setOuvert((v) => !v)}
         className={cn(
           "flex size-9 items-center justify-center rounded-full border transition-colors",

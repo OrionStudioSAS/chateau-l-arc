@@ -9,12 +9,12 @@ const cadrages = ["50% 50%", "50% 50%", "50% 50%", "50% 50%", "50% 50%"];
 
 
 export async function ParcoursDescription() {
-  const { T } = await i18n();
+  const { T, tr } = await i18n();
   const { PARCOURS_PRESENTATION_PARAGRAPHES, PARCOURS_PRESENTATION_PHOTOS, PARCOURS_PRESENTATION_SURTITRE, PARCOURS_PRESENTATION_TITRE } = T;
   const photos: PhotoGalerie[] = PARCOURS_PRESENTATION_PHOTOS.map((src, index) => ({
     src,
     cadrage: cadrages[index] ?? "50% 50%",
-    alt: `Le parcours de golf du Château l'Arc, entre pins et garrigue (photo ${index + 1})`,
+    alt: `${tr("Le parcours de golf du Château l'Arc, entre pins et garrigue")} (photo ${index + 1})`,
   }));
   return (
     <TexteEtGalerie

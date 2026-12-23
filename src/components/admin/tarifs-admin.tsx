@@ -473,7 +473,11 @@ export function TarifsAdmin({ grille }: { grille: GrilleTarifs }) {
                 aria-label="Intitulé"
                 value={ligne.libelle}
                 maxLength={80}
-                onChange={(e) => majLigne(cle, ligne.id, { libelle: e.target.value })}
+                onChange={(e) => {
+                  // « 10 parcours 18 trous » : le prix par partie affiché sur le site suit le nombre écrit.
+                  const parties = cle === "carnets" ? Number(e.target.value.match(/^\s*(\d{1,2})\s+(?:parcours|parties)\b/i)?.[1] ?? 0) : 0;
+                  majLigne(cle, ligne.id, { libelle: e.target.value, ...(parties > 0 ? { parties } : {}) });
+                }}
                 className="-mx-1 w-full min-w-0 rounded px-1 text-[14px] font-medium text-neutral-900 outline-none hover:bg-neutral-100 focus:bg-neutral-100"
               />
             )}

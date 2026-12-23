@@ -9,6 +9,15 @@ import { urlReservation } from "@/config/site";
 const NOMS = new Set<string>(Object.values(evenements));
 const HOTE_RESERVATION = new URL(urlReservation).host;
 
+/** Arrivée depuis une annonce payante : identifiant de clic Google / Microsoft Ads, ou utm_medium=cpc. */
+function vientDUneAnnonce(): boolean {
+  const parametres = new URLSearchParams(window.location.search);
+  return (
+    ["gclid", "gbraid", "wbraid", "msclkid"].some((nom) => parametres.has(nom)) ||
+    /^(cpc|ppc|paid|paid[-_]?(search|social))$/i.test(parametres.get("utm_medium") ?? "")
+  );
+}
+
 /**
  * Mesure d'audience maison, sans cookie ni stockage dans le navigateur : une
  * page vue est envoyée à chaque changement de page, et les clics sont comptés
@@ -32,7 +41,13 @@ export function SuiviAnalytics() {
       } catch {
         // Pas de référent : accès direct.
       }
-      envoyerSuivi({ t: "vue", p: chemin, e: interne ? 0 : 1, r: interne ? "" : document.referrer });
+      envoyerSuivi({
+        t: "vue",
+        p: chemin,
+        e: interne ? 0 : 1,
+        r: interne ? "" : document.referrer,
+        ...(!interne && vientDUneAnnonce() ? { a: 1 } : {}),
+      });
     } else {
       envoyerSuivi({ t: "vue", p: chemin, e: 0 });
     }

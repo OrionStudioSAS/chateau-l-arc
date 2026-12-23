@@ -102,6 +102,8 @@ export type Trou = {
  */
 export type Bandeau = {
   actif: boolean;
+  /** Compétition annoncée pendant ses inscriptions : la phrase est composée dans la langue de la page. */
+  annonce?: { nom: string; limite: string };
   message: string;
   lien?: { label: string; href: string };
   publieLe?: string; // ISO 8601

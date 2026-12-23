@@ -6,6 +6,7 @@ import { Surtitre } from "@/components/ui/surtitre";
 import { Editable } from "@/components/cms/editable";
 import { getCompetitionsAvecResultats } from "@/lib/api/content";
 import { i18n } from "@/lib/i18n/serveur";
+import { typographie } from "@/lib/i18n/typographie";
 
 /**
  * Résultats publiés depuis le back-office (PDF + vainqueurs). Sur la page
@@ -20,7 +21,7 @@ export async function DernieresCompetitions({
   /** Toute la saison, sans titre de section ni lien. */
   complet?: boolean;
 }) {
-  const { T, tr, locale } = await i18n();
+  const { T, tr, locale, langue } = await i18n();
   const { RESULTATS_SURTITRE, RESULTATS_TITRE } = T;
   const competitions = await getCompetitionsAvecResultats(complet ? 100 : 3);
 
@@ -72,7 +73,7 @@ export async function DernieresCompetitions({
                 </h3>
                 {competition.vainqueurs ? (
                   <p className="mt-1 text-[13px] text-encre/60">
-                    {tr("Vainqueurs")} : {competition.vainqueurs}
+                    {tr("Vainqueurs")}{typographie(langue).deuxPoints}{competition.vainqueurs}
                   </p>
                 ) : null}
               </div>

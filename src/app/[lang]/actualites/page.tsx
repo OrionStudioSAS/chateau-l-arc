@@ -5,6 +5,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Container } from "@/components/ui/container";
 import { getActualites } from "@/lib/api/content";
 import { formatDate } from "@/lib/format";
+import { i18n } from "@/lib/i18n/serveur";
 import { metadonnees } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const actualites = await getActualites();
+  const [actualites, { locale }] = await Promise.all([getActualites(), i18n()]);
 
   return (
     <>
@@ -35,7 +36,7 @@ export default async function Page() {
                 className="group flex flex-col gap-2 py-8 sm:flex-row sm:gap-10"
               >
                 <p className="shrink-0 text-xs uppercase tracking-[0.15em] text-club-600 sm:w-40 sm:pt-1">
-                  {formatDate(article.publieLe)}
+                  {formatDate(article.publieLe, locale)}
                 </p>
                 <div>
                   <h2 className="font-display text-2xl text-club-950 group-hover:underline">

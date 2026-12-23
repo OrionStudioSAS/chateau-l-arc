@@ -61,6 +61,7 @@ const somme = (liste: Compteurs[], champ: string) =>
 
 const FAMILLES: [string, string][] = [
   ["recherche", "Moteurs de recherche"],
+  ["annonces", "Annonces payantes"],
   ["direct", "Accès direct"],
   ["social", "Réseaux sociaux"],
   ["autres", "Autres sites"],

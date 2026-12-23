@@ -136,12 +136,6 @@ export async function getGrilleTarifs(): Promise<GrilleTarifs> {
   return lireContenu("tarifs");
 }
 
-const jourMoisBandeau = new Intl.DateTimeFormat("fr-FR", {
-  day: "numeric",
-  month: "long",
-  timeZone: "Europe/Paris",
-});
-
 /**
  * Bandeau d'information. Une compétition « annoncée dans le bandeau » le prend
  * pendant ses inscriptions (de l'ouverture à la clôture) ; sinon, le message
@@ -162,7 +156,8 @@ export async function getBandeau(): Promise<Bandeau> {
     const limite = annoncee.inscriptionCloture ?? `${annoncee.dateDebut}T12:00:00Z`;
     return {
       actif: true,
-      message: `Inscriptions ouvertes : ${annoncee.nom}, jusqu'au ${jourMoisBandeau.format(new Date(limite))}`,
+      message: "",
+      annonce: { nom: annoncee.nom, limite },
       lien: { label: "S'inscrire", href: `/competitions/${annoncee.slug}` },
       publieLe: bandeau.publieLe ?? undefined,
     };

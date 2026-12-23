@@ -80,14 +80,14 @@
       "libelle": "10 parcours 18 trous",
       "detail": "Valable toute l'année à utiliser dans les 12 mois de l'achat",
       "prix": 750,
-      "parties": 12
+      "parties": 10
     },
     {
       "id": "carnet-12-9",
       "libelle": "10 parcours 9 trous",
       "detail": "Valable toute l'année à utiliser dans les 12 mois de l'achat",
       "prix": 450,
-      "parties": 12
+      "parties": 10
     }
   ],
   "locations": [

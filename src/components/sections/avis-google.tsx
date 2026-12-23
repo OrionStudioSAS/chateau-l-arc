@@ -5,6 +5,7 @@ import { CarrouselAvis } from "@/components/sections/carrousel-avis";
 import { lireAvisGoogle, type AvisGoogle as Avis } from "@/lib/avis-google";
 import { cn } from "@/lib/cn";
 import { i18n } from "@/lib/i18n/serveur";
+import { typographie } from "@/lib/i18n/typographie";
 
 const SECTION = "Accueil · Avis Google";
 
@@ -40,13 +41,13 @@ const initiales = (nom: string) =>
     .join("")
     .toUpperCase();
 
-function CarteAvis({ avis, date }: { avis: Avis; date: string }) {
+function CarteAvis({ avis, date, langue }: { avis: Avis; date: string; langue: string }) {
   return (
     // Trois cartes visibles sur grand écran, deux sur tablette, une (et l'amorce de la suivante) sur mobile.
     <li className="flex w-[85%] shrink-0 snap-start flex-col border border-sable-300/70 bg-white p-8 sm:w-[calc((100%-1.5rem)/2)] xl:w-[calc((100%-3rem)/3)]">
       <Etoiles note={avis.note} className="text-[15px] text-or-500" />
       <blockquote className="mt-6 line-clamp-[8] flex-1 font-butler text-[20px] italic leading-[1.5] text-club-950">
-        « {avis.texte} »
+        {typographie(langue).citer(avis.texte)}
       </blockquote>
       <div className="mt-8 flex items-center gap-3">
         <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-sable-100 text-[13px] font-semibold text-club-950">
@@ -131,7 +132,7 @@ export async function AvisGoogle() {
           }
         >
           {fiche.avis.map((a) => (
-            <CarteAvis key={a.id} avis={a} date={dateDe(a)} />
+            <CarteAvis langue={langue} key={a.id} avis={a} date={dateDe(a)} />
           ))}
         </CarrouselAvis>
       </Container>

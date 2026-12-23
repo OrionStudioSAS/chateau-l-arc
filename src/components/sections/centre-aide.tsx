@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 import type { PictoTheme, QuestionFaq, ThemeFaq } from "@/lib/faq";
 import { proprietesLien } from "@/lib/liens";
 import { useI18n } from "@/lib/i18n/client";
+import { typographie } from "@/lib/i18n/typographie";
 
 const BANNIERE = "FAQ · Bannière";
 const RAPIDE = "FAQ · Réponse rapide";
@@ -182,7 +183,7 @@ function Question({
  * l'écran est mis en avant), questions en accordéon.
  */
 export function CentreAide({ themes: tousLesThemes }: { themes: ThemeFaq[] }) {
-  const { T, tr } = useI18n();
+  const { T, tr, langue } = useI18n();
   const { FAQ_IMAGE, FAQ_RAPIDE_TEXTE, FAQ_RAPIDE_TITRE, FAQ_RECHERCHE_EXEMPLE, FAQ_RECHERCHES, FAQ_SURTITRE, FAQ_TITRE } = T;
   const [recherche, setRecherche] = useState("");
   const edition = useModeEdition();
@@ -392,7 +393,7 @@ export function CentreAide({ themes: tousLesThemes }: { themes: ThemeFaq[] }) {
             {themes.length === 0 ? (
               <div className="rounded-sm bg-sable-100 p-8 text-center">
                 <p className="text-[15px] text-club-950">
-                  {tr("Aucune question ne correspond à")} « {recherche} ».
+                  {tr("Aucune question ne correspond à")} {typographie(langue).citer(recherche)}.
                 </p>
                 <p className="mt-2 text-[14px] text-encre/60">
                   {tr("L'accueil vous répond au")}{" "}

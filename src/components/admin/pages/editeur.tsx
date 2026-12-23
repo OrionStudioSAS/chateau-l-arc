@@ -20,7 +20,13 @@ async function reduire(fichier: File): Promise<File> {
   const toile = document.createElement("canvas");
   toile.width = Math.round(image.width * echelle);
   toile.height = Math.round(image.height * echelle);
-  toile.getContext("2d")?.drawImage(image, 0, 0, toile.width, toile.height);
+  const dessin = toile.getContext("2d");
+  if (dessin) {
+    // Le JPEG n'a pas de transparence : sans ce fond blanc, un logo PNG détouré sortirait sur du noir.
+    dessin.fillStyle = "#fff";
+    dessin.fillRect(0, 0, toile.width, toile.height);
+    dessin.drawImage(image, 0, 0, toile.width, toile.height);
+  }
   const blob = await new Promise<Blob | null>((ok) => toile.toBlob(ok, "image/jpeg", 0.85));
   if (!blob) throw new Error("Image illisible");
   return new File([blob], fichier.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
@@ -37,26 +43,29 @@ function ChampImage({
   apercu,
   onChoisir,
   onRetirer,
+  entiere,
 }: {
   valeur: string;
   apercu: string;
   onChoisir: (fichier: File) => void;
   /** Image facultative : « Retirer » la vide. */
   onRetirer?: () => void;
+  /** Logo : montré en entier plutôt que recadré. */
+  entiere?: boolean;
 }) {
   const champ = useRef<HTMLInputElement>(null);
   return (
     <div className="flex items-center gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-2">
       {valeur ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={apercu} alt="" className="h-12 w-16 rounded object-cover" />
+        <img src={apercu} alt="" className={cn("h-12 w-16 rounded", entiere ? "bg-white object-contain" : "object-cover")} />
       ) : (
         <span className="flex h-12 w-16 items-center justify-center rounded bg-neutral-200/70 text-neutral-400">
           <IconeAdmin nom="image" className="size-4" />
         </span>
       )}
       <p className="min-w-0 flex-1 truncate text-[12px] text-neutral-500">
-        {!valeur ? "Aucune photo" : valeur.startsWith(PREFIXE_FICHIER) ? "Nouvelle image" : valeur.split("/").pop()}
+        {!valeur ? "Aucune image" : valeur.startsWith(PREFIXE_FICHIER) ? "Nouvelle image" : valeur.split("/").pop()}
       </p>
       {valeur && onRetirer ? (
         <button type="button" onClick={onRetirer} className="rounded-md px-2 py-1.5 text-[13px] text-neutral-500 hover:bg-neutral-200/60 hover:text-neutral-800">
@@ -409,13 +418,14 @@ export function EditeurVisuel({ page, sections }: { page: PageCms; sections: Sec
                 const image = clesImage.includes(cle) || estImage(champ.valeur[i]?.[cle] ?? "");
                 return (
                   <div key={cle} data-champ={sousChemin}>
-                    <label htmlFor={sousChemin} className="mb-1 block text-[12px] text-neutral-500">{libelleCle(cle)}</label>
+                    <label htmlFor={sousChemin} className="mb-1 block text-[12px] text-neutral-500">{extensible?.libelles?.[cle] ?? libelleCle(cle)}</label>
                     {image ? (
                       <ChampImage
                         valeur={v}
                         apercu={apercuImage(v)}
                         onChoisir={(f) => remplacerImage(f, `${champ.nom}-${i}-${cle}-${Date.now()}`, maj)}
                         onRetirer={extensible ? () => maj("") : undefined}
+                        entiere={cle === "logo"}
                       />
                     ) : (
                       <ChampTexte id={sousChemin} valeur={v} actif={actif === sousChemin} onFocus={() => focaliser(sousChemin)} onChange={maj} />

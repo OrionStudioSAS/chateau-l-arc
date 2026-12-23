@@ -565,6 +565,10 @@
     "origine": "src/components/layout/selecteur-langue.tsx"
    },
    {
+    "texte": "Suivez-nous",
+    "origine": "src/components/layout/site-footer.tsx"
+   },
+   {
     "texte": "Devenir membre",
     "origine": "src/components/layout/site-footer.tsx"
    },
@@ -885,6 +889,10 @@
     "origine": "src/config/site.ts"
    },
    {
+    "texte": "Accueil golf",
+    "origine": "src/config/site.ts"
+   },
+   {
     "texte": "Lundi - Dimanche | 12h-1h",
     "origine": "src/config/site.ts"
    },
@@ -894,34 +902,6 @@
    },
    {
     "texte": "Pro-shop",
-    "origine": "src/config/site.ts"
-   },
-   {
-    "texte": "Les Masques",
-    "origine": "src/config/site.ts"
-   },
-   {
-    "texte": "Golf d'Aix-en-Provence — Set Club",
-    "origine": "src/config/site.ts"
-   },
-   {
-    "texte": "La Cabre d'Or Golf",
-    "origine": "src/config/site.ts"
-   },
-   {
-    "texte": "Le Club Golf",
-    "origine": "src/config/site.ts"
-   },
-   {
-    "texte": "Les Alchimistes",
-    "origine": "src/config/site.ts"
-   },
-   {
-    "texte": "Golf des Marques",
-    "origine": "src/config/site.ts"
-   },
-   {
-    "texte": "Autosprinter Toyota Aix-en-Provence",
     "origine": "src/config/site.ts"
    },
    {

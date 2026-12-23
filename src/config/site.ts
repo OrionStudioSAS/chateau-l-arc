@@ -120,7 +120,7 @@ export const headerActions = {
   reservation: { label: "Réserver un départ", href: urlReservation as Route },
 };
 
-/** Réseaux sociaux du club. TODO : URL LinkedIn, TikTok et YouTube à fournir ; sans URL, le libellé reste inerte. */
+/** Réseaux sociaux du club. TODO : URL LinkedIn, TikTok et YouTube à fournir ; sans URL, le réseau n'est pas affiché. */
 export const reseaux: { label: string; url: string }[] = [
   { label: "Linkedin", url: "" },
   { label: "Instagram", url: "https://www.instagram.com/chateaularcgolfclub/" },
@@ -147,27 +147,13 @@ export const liensLegaux: NavItem[] = [
 const TELEPHONE_INTERNATIONAL = "+33 4 42 29 83 41";
 
 export const servicesContact = [
-  { nom: "S.C.I", horaires: "Lundi - Dimanche | 12h-1h", telephone: TELEPHONE_INTERNATIONAL },
+  { nom: "Accueil golf", horaires: "Lundi - Dimanche | 12h-1h", telephone: TELEPHONE_INTERNATIONAL },
   {
     nom: "Bar / Restaurant",
     horaires: "Lundi - Dimanche | 12h-1h",
     telephone: TELEPHONE_INTERNATIONAL,
   },
   { nom: "Pro-shop", horaires: "Lundi - Dimanche | 12h-1h", telephone: TELEPHONE_INTERNATIONAL },
-];
-
-/**
- * Partenaires du club.
- * Liens repris de l'ancien site ; les autres restent vides tant que leur adresse n'est pas connue.
- */
-export const partenaires: { nom: string; logo: string; url?: string }[] = [
-  { nom: "Les Masques", logo: "/images/logo1.png" },
-  { nom: "Golf d'Aix-en-Provence — Set Club", logo: "/images/logo2.png" },
-  { nom: "La Cabre d'Or Golf", logo: "/images/logo3.png" },
-  { nom: "Le Club Golf", logo: "/images/logo4.png" },
-  { nom: "Les Alchimistes", logo: "/images/logo5.png", url: "https://lesalchimistes-joaillerie.com/" },
-  { nom: "Golf des Marques", logo: "/images/logo6.png", url: "https://www.golfdesmarques.com/" },
-  { nom: "Autosprinter Toyota Aix-en-Provence", logo: "/images/logo7.png" },
 ];
 
 /** Pages publiques existantes (statistiques et ciblage de la pop-up dans le back-office). */

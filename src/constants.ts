@@ -128,6 +128,17 @@ export const ART_DE_VIVRE_CARTES = [
 /** Titre */
 export const PARTENAIRES_TITRE = "Ils accompagnent le club";
 
+/** Partenaires */
+export const PARTENAIRES_LISTE = [
+  { nom: "Les Masques", logo: "/images/logo1.png", url: "" },
+  { nom: "Golf d'Aix-en-Provence — Set Club", logo: "/images/logo2.png", url: "" },
+  { nom: "La Cabre d'Or Golf", logo: "/images/logo3.png", url: "" },
+  { nom: "Le Club Golf", logo: "/images/logo4.png", url: "" },
+  { nom: "Les Alchimistes", logo: "/images/logo5.png", url: "https://lesalchimistes-joaillerie.com/" },
+  { nom: "Golf des Marques", logo: "/images/logo6.png", url: "https://www.golfdesmarques.com/" },
+  { nom: "Autosprinter Toyota Aix-en-Provence", logo: "/images/logo7.png", url: "" },
+];
+
 // ─── Accueil · Avis Google ───
 
 /** Surtitre */

@@ -1,10 +1,10 @@
 import { Lien as Link } from "@/components/ui/lien";
 
 import { CarteDomaine } from "@/components/layout/carte-domaine";
+import { LiensReseaux } from "@/components/layout/liens-reseaux";
 import {
   liensInstitutionnels,
   liensLegaux,
-  reseaux,
   servicesContact,
   site,
 } from "@/config/site";
@@ -33,41 +33,16 @@ export async function SiteFooter() {
             accueils, encart.
           */}
           <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-y-3 xl:gap-x-36">
-            <div className="order-1 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3">
-              <ul className="space-y-3">
-                {reseaux.map((reseau) => (
-                  <li key={reseau.label}>
-                    {reseau.url ? (
-                      <a
-                        href={reseau.url}
-                        rel="noreferrer noopener"
-                        target="_blank"
-                        className={lienPied}
-                      >
-                        {reseau.label}
-                      </a>
-                    ) : (
-                      // TODO : lien inactif tant que l'URL du compte n'est pas fournie.
-                      <span className="text-[15px] text-sable-50/50">
-                        {reseau.label}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
+            <div className="order-1">
+              <p className="text-[19px] font-semibold">{tr("Suivez-nous")}</p>
+              <LiensReseaux
+                className="mt-3"
+                classeLien="bg-sauge-200 text-club-950 hover:bg-sable-50"
+              />
 
-              <ul className="space-y-3">
-                {liensInstitutionnels.map((lien) => (
-                  <li key={lien.label}>
-                    <Link href={lien.href} className={lienPied}>
-                      {tr(lien.label)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              <ul className="space-y-3">
-                {liensLegaux.map((lien) => (
+              {/* Deux colonnes de quatre liens, remplies de haut en bas. */}
+              <ul className="mt-6 grid grid-flow-col grid-cols-[auto_auto] grid-rows-[repeat(4,auto)] justify-start gap-x-8 gap-y-3 sm:gap-x-12 lg:gap-x-8">
+                {[...liensInstitutionnels, ...liensLegaux].map((lien) => (
                   <li key={lien.label}>
                     <Link href={lien.href} className={lienPied}>
                       {tr(lien.label)}

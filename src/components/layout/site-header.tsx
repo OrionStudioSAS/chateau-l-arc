@@ -4,6 +4,7 @@ import { Lien as Link } from "@/components/ui/lien";
 import { useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { LiensReseaux } from "@/components/layout/liens-reseaux";
 import { Logo } from "@/components/layout/logo";
 import { MenuReservation } from "@/components/layout/menu-reservation";
 import { Drapeau, SelecteurLangue } from "@/components/layout/selecteur-langue";
@@ -338,6 +339,10 @@ export function SiteHeader({
                 >
                   {tr(headerActions.reservation.label)}
                 </BoutonOr>
+                <LiensReseaux
+                  className="mt-3 justify-center"
+                  classeLien="border border-club-950/15 text-encre hover:bg-sable-50"
+                />
               </div>
             </div>
           </div>

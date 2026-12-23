@@ -23,7 +23,15 @@ export const pagesCms: PageCms[] = [
  */
 export const listesExtensibles: Record<
   string,
-  { element: string; ajout: string; min: number; max: number; modele: Record<string, string> }
+  {
+    element: string;
+    ajout: string;
+    min: number;
+    max: number;
+    modele: Record<string, string>;
+    /** Noms affichés des champs, quand ils diffèrent des libellés habituels de l'éditeur. */
+    libelles?: Record<string, string>;
+  }
 > = {
   ACADEMIE_ENSEIGNANTS: {
     element: "Enseignant",
@@ -32,7 +40,19 @@ export const listesExtensibles: Record<
     max: 12,
     modele: { nom: "", titre: "Enseignant diplômé d'État", email: "", photo: "" },
   },
+  PARTENAIRES_LISTE: {
+    element: "Partenaire",
+    ajout: "Ajouter un partenaire",
+    min: 1,
+    max: 28,
+    modele: { nom: "", logo: "", url: "" },
+    libelles: {
+      nom: "Nom du partenaire",
+      logo: "Logo (sur fond blanc ou transparent)",
+      url: "Site internet (facultatif)",
+    },
+  },
 };
 
 /** Clés d'objets qui portent une image, même vide (photo facultative). */
-export const clesImage = ["photo", "image"];
+export const clesImage = ["photo", "image", "logo"];

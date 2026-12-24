@@ -23,8 +23,8 @@ Domaine officiel : **https://www.chateaularcgolfclub.com** (avec www).
 
 ## À faire à la mise en ligne
 
-1. **Vercel → Settings → Domains** : ajouter `www.chateaularcgolfclub.com` (domaine principal) et `chateaularcgolfclub.com` en redirection permanente vers le www. Mettre à jour les DNS chez le registraire selon les indications de Vercel.
-2. **Vercel → Environment Variables** : `NEXT_PUBLIC_SITE_URL=https://www.chateaularcgolfclub.com` (Production), puis redéployer.
+1. ✅ (24/12/2026) **Vercel → Settings → Domains** : ajouter `www.chateaularcgolfclub.com` (domaine principal) et `chateaularcgolfclub.com` en redirection permanente vers le www. Mettre à jour les DNS chez le registraire selon les indications de Vercel.
+2. ✅ (24/12/2026) Adresse officielle fixée dans le code (`DOMAINE_CANONIQUE`, `src/config/site.ts`) : plus aucune variable Vercel à régler. `NEXT_PUBLIC_SITE_URL` ne sert qu'en local.
 3. **Google Search Console** : propriété de domaine `chateaularcgolfclub.com` (vérification DNS), ou balise meta via la variable `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. Soumettre `https://www.chateaularcgolfclub.com/sitemap.xml`. Même chose dans Bing Webmaster Tools (import depuis Search Console).
 4. **Fiche Google Business Profile** : vérifier que l'URL du site pointe vers `https://www.chateaularcgolfclub.com/` (sans `/fr/`), et que le nom, l'adresse et le téléphone sont identiques à ceux du site.
 5. **Contrôles** : test des résultats enrichis de Google sur l'accueil, `/competitions/<une-competition>` et `/faq` ; PageSpeed Insights sur l'accueil (mobile).

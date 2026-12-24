@@ -1,39 +1,19 @@
 import type { Route } from "next";
 
-/**
- * URL publique du site.
- *
- * `??` ne rattrape qu'une variable absente, pas une variable définie mais
- * vide — cas d'une variable créée sans valeur sur Vercel, qui faisait échouer
- * `new URL()` au build. On valide donc chaque candidat avant de le retenir, et
- * on se rabat sur le domaine fourni par Vercel quand rien n'est renseigné.
- */
 /** Domaine de production (avec www) : canonicals, sitemap, données structurées. */
 export const DOMAINE_CANONIQUE = "https://www.chateaularcgolfclub.com";
-const URL_PAR_DEFAUT = DOMAINE_CANONIQUE;
 
+/**
+ * URL publique du site : toujours le domaine officiel une fois en ligne.
+ *
+ * Les variables de Vercel ne sont volontairement pas lues : elles donnent
+ * l'adresse « *.vercel.app » (interdite d'indexation, cf. next.config.ts) ou le
+ * domaine sans www, et Google suivrait ces canonicals vers la mauvaise adresse.
+ * NEXT_PUBLIC_SITE_URL ne sert qu'à travailler en local.
+ */
 function resoudreUrlSite(): string {
-  const candidats = [
-    process.env.NEXT_PUBLIC_SITE_URL,
-    process.env.VERCEL_PROJECT_PRODUCTION_URL,
-    process.env.VERCEL_URL,
-    URL_PAR_DEFAUT,
-  ];
-
-  for (const candidat of candidats) {
-    const valeur = candidat?.trim();
-    if (!valeur) continue;
-
-    const avecProtocole = /^https?:\/\//.test(valeur) ? valeur : `https://${valeur}`;
-
-    try {
-      return new URL(avecProtocole).origin;
-    } catch {
-      // Valeur inexploitable : on essaie le candidat suivant.
-    }
-  }
-
-  return URL_PAR_DEFAUT;
+  const locale = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  return locale && /^http:\/\/localhost(:\d+)?\/?$/.test(locale) ? new URL(locale).origin : DOMAINE_CANONIQUE;
 }
 
 /**

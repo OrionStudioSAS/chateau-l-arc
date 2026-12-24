@@ -481,6 +481,10 @@
     "origine": "src/components/layout/carte-popup.tsx"
    },
    {
+    "texte": "Notre fil Instagram",
+    "origine": "src/components/layout/fil-instagram.tsx"
+   },
+   {
     "texte": "Réserver un départ",
     "origine": "src/components/layout/menu-reservation.tsx"
    },

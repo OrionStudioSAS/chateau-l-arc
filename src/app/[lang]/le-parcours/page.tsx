@@ -56,8 +56,6 @@ export default async function Page() {
 
       <InfosPratiques />
 
-      {/* Emplacement du widget Instagram (intégré par Orion). */}
-
       <AppelAdhesion />
     </>
   );

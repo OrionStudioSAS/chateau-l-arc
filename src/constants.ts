@@ -1315,7 +1315,7 @@ En conséquence, notre structure décline toute responsabilité pour toute inter
 export const MENTIONS_COOKIES_TITRE = "Utilisation des cookies";
 
 /** Texte */
-export const MENTIONS_COOKIES_TEXTE = "Ce site ne dépose aucun cookie publicitaire ni de réseau social. La fréquentation du site est mesurée de façon anonyme, sans cookie ni stockage dans votre navigateur. Seul un cookie technique, indispensable, est utilisé pour l'espace d'administration réservé à l'équipe du club.";
+export const MENTIONS_COOKIES_TEXTE = "Ce site ne dépose aucun cookie publicitaire ni de réseau social. La fréquentation du site est mesurée de façon anonyme, sans cookie ni stockage dans votre navigateur. Un cookie technique, indispensable, est utilisé pour l'espace d'administration réservé à l'équipe du club. Le fil Instagram affiché en bas de page est fourni par Elfsight : à son chargement, votre navigateur se connecte aux serveurs de ce prestataire, qui déposent des cookies techniques.";
 
 /** Encadré */
 export const MENTIONS_COOKIES_NOTE = "Aucun cookie soumis à votre consentement : il n'y a donc pas de préférences à régler.";

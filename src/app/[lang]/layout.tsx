@@ -4,6 +4,7 @@ import { AnimationsDefilement } from "@/components/layout/animations-defilement"
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { CmsBridge } from "@/components/cms/bridge";
 import { EnTeteSite } from "@/components/layout/en-tete-site";
+import { FilInstagram } from "@/components/layout/fil-instagram";
 import { PopupMarketing } from "@/components/layout/popup-marketing";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SuiviAnalytics } from "@/components/layout/suivi-analytics";
@@ -55,6 +56,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
             <main id="contenu" className="flex-1">
               {children}
             </main>
+            <FilInstagram />
             <SiteFooter />
             <PopupMarketing popup={popup} />
             <AnimationsDefilement />

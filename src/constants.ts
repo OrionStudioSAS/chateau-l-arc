@@ -195,7 +195,7 @@ export const COMPETITIONS_PAGE_BANNIERE_TITRE = "Compétitions";
 export const COMPETITIONS_PAGE_BANNIERE_TEXTE = "Du scramble convivial au Grand Prix, une saison pour tous les niveaux. Inscription en ligne, résultats publiés dès le lendemain.";
 
 /** Image de fond */
-export const COMPETITIONS_PAGE_BANNIERE_IMAGE = "/images/competitions.png";
+export const COMPETITIONS_PAGE_BANNIERE_IMAGE = "/images/cms-1934-094-1798189597945-0.jpg";
 
 // ─── Tarifs · Bannière ───
 

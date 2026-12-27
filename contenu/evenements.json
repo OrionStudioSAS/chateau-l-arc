@@ -1,5 +1,15 @@
 [
   {
+    "id": "bb2d72e7-83f7-43e8-95bd-6e5b4207d1c8",
+    "titre": "Restaurant fermé, bar ouvert",
+    "type": "fermeture",
+    "dateDebut": "2026-12-28",
+    "dateFin": "2027-01-04",
+    "horaires": null,
+    "description": null,
+    "public": true
+  },
+  {
     "id": "bf8006d3-2978-410c-a9ab-a8125fb4a52f",
     "titre": "Parcours fermé",
     "type": "fermeture",

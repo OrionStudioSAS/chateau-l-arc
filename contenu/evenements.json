@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "bf8006d3-2978-410c-a9ab-a8125fb4a52f",
+    "titre": "Parcours fermé",
+    "type": "fermeture",
+    "dateDebut": "2027-01-01",
+    "dateFin": null,
+    "horaires": null,
+    "description": null,
+    "public": true
+  }
+]

@@ -112,10 +112,10 @@
       "groupe": 3,
       "type": "ouverture",
       "feminin": false,
-      "etat": "ouvert",
-      "actif": true,
+      "etat": "ferme",
+      "actif": false,
       "precision": "Ouvert midi",
-      "majLe": "2026-10-09T11:52:19.193Z"
+      "majLe": "2026-12-27T08:05:55.655Z"
     },
     {
       "cle": "piscine",

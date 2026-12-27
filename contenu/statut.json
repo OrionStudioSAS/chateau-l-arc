@@ -52,10 +52,10 @@
       "groupe": 2,
       "type": "autorisation",
       "feminin": true,
-      "etat": "autorisees",
+      "etat": "chemins",
       "actif": true,
       "precision": null,
-      "majLe": "2026-10-09T11:52:19.193Z"
+      "majLe": "2026-12-27T08:06:22.168Z"
     },
     {
       "cle": "chariot-manuel",

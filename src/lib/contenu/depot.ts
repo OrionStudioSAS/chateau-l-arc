@@ -2,6 +2,8 @@ import "server-only";
 
 import { execFileSync } from "node:child_process";
 
+import { enPrevisualisation } from "@/lib/previsualisation";
+
 /**
  * Accès au dépôt GitHub qui tient lieu de base de données (même principe
  * qu'Orion admin) : le contenu édité dans le back-office vit dans `contenu/`,
@@ -11,10 +13,13 @@ import { execFileSync } from "node:child_process";
  * - GITHUB_TOKEN : jeton « fine-grained » limité à ce dépôt (Contents: read & write).
  *   En développement, à défaut, le jeton de la GitHub CLI (`gh auth token`) est utilisé.
  * - GITHUB_DEPOT (facultatif) : « propriétaire/dépôt ».
- * - GITHUB_BRANCHE (facultatif) : branche lue et écrite.
+ * - GITHUB_BRANCHE (facultatif) : branche lue et écrite. Sans effet sur une
+ *   version de test, qui n'utilise que sa propre branche (cf. `enPrevisualisation`).
  */
 const DEPOT = process.env.GITHUB_DEPOT || "OrionStudioSAS/chateau-l-arc";
-const BRANCHE = process.env.GITHUB_BRANCHE || "main";
+const BRANCHE = enPrevisualisation
+  ? process.env.VERCEL_GIT_COMMIT_REF || "version-de-test-sans-branche"
+  : process.env.GITHUB_BRANCHE || "main";
 const API = `https://api.github.com/repos/${DEPOT}`;
 
 let jetonCli: string | null | undefined;
@@ -100,8 +105,30 @@ export async function lireBinaire(chemin: string): Promise<ArrayBuffer | null> {
   return reponse ? reponse.arrayBuffer() : null;
 }
 
-/** Fichier à écrire (texte ou binaire) ; `null` le supprime. */
-export type Changement = { chemin: string; contenu: string | Uint8Array | null };
+/** Fichier à écrire (texte ou binaire), `null` le supprime ; ou contenu déjà déposé (cf. `deposer`). */
+export type Changement =
+  | { chemin: string; contenu: string | Uint8Array | null }
+  | { chemin: string; depose: string };
+
+/**
+ * Envoie un contenu sans rien publier : GitHub renvoie son empreinte, et le
+ * fichier n'existe sur le site qu'une fois cité dans un commit. Permet de
+ * joindre plusieurs fichiers à une même publication malgré le plafond de
+ * 4,5 Mo par requête de Vercel.
+ */
+export async function deposer(contenu: string | Uint8Array): Promise<string> {
+  const blob = await (
+    await github("/git/blobs", {
+      method: "POST",
+      body: JSON.stringify(
+        typeof contenu === "string"
+          ? { content: contenu, encoding: "utf-8" }
+          : { content: Buffer.from(contenu).toString("base64"), encoding: "base64" },
+      ),
+    })
+  ).json();
+  return blob.sha as string;
+}
 
 /**
  * Lit, modifie et commite en une seule opération atomique (un seul commit, même
@@ -116,7 +143,7 @@ export async function commiter(
   preparer: (lire: (chemin: string) => Promise<string | null>) => Promise<Changement[] | null>,
 ): Promise<{ commit: string } | null> {
   for (let essai = 1; ; essai += 1) {
-    const ref = await (await github(`/git/ref/heads/${encodeURIComponent(BRANCHE)}`)).json();
+    const ref = await (await github(`/git/ref/heads/${encoderChemin(BRANCHE)}`)).json();
     const parent: string = ref.object.sha;
 
     const changements = await preparer((chemin) => lireTexte(chemin, parent));
@@ -125,21 +152,11 @@ export async function commiter(
     const commitParent = await (await github(`/git/commits/${parent}`)).json();
 
     const entrees = await Promise.all(
-      changements.map(async ({ chemin, contenu }) => {
-        if (contenu === null) {
-          return { path: chemin, mode: "100644", type: "blob", sha: null };
-        }
-        const blob = await (
-          await github("/git/blobs", {
-            method: "POST",
-            body: JSON.stringify(
-              typeof contenu === "string"
-                ? { content: contenu, encoding: "utf-8" }
-                : { content: Buffer.from(contenu).toString("base64"), encoding: "base64" },
-            ),
-          })
-        ).json();
-        return { path: chemin, mode: "100644", type: "blob", sha: blob.sha as string };
+      changements.map(async (changement) => {
+        const commun = { path: changement.chemin, mode: "100644", type: "blob" };
+        if ("depose" in changement) return { ...commun, sha: changement.depose };
+        if (changement.contenu === null) return { ...commun, sha: null };
+        return { ...commun, sha: await deposer(changement.contenu) };
       }),
     );
 
@@ -161,7 +178,7 @@ export async function commiter(
     ).json();
 
     try {
-      await github(`/git/refs/heads/${encodeURIComponent(BRANCHE)}`, {
+      await github(`/git/refs/heads/${encoderChemin(BRANCHE)}`, {
         method: "PATCH",
         body: JSON.stringify({ sha: commit.sha, force: false }),
       });

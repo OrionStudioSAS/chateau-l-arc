@@ -1,12 +1,22 @@
 import "server-only";
 
+import actualitesEmbarquees from "@contenu/actualites.json";
+import articlesEmbarques from "@contenu/articles.json";
+import categoriesEmbarquees from "@contenu/categories.json";
 import competitionsEmbarquees from "@contenu/competitions.json";
 import evenementsEmbarques from "@contenu/evenements.json";
 import popupEmbarquee from "@contenu/popup.json";
 import statutEmbarque from "@contenu/statut.json";
 import tarifsEmbarques from "@contenu/tarifs.json";
 
-import type { CategorieCompetition, Installation, StatutCompetition } from "@/lib/api/types";
+import type {
+  Actualite,
+  Article,
+  CategorieCompetition,
+  CategorieJournal,
+  Installation,
+  StatutCompetition,
+} from "@/lib/api/types";
 import type { EvenementCalendrier } from "@/lib/evenements";
 import { completerGrille, type GrilleTarifs } from "@/lib/tarifs";
 import { depotConfigure, lireTexte } from "@/lib/contenu/depot";
@@ -70,7 +80,36 @@ export type FicheCompetition = {
   annonceBandeau?: boolean;
 };
 
+export type FicheActualite = {
+  id: string;
+  slug: string;
+  titre: string;
+  texte: string;
+  statut: "brouillon" | "publie";
+  /** Date affichée ; à venir, l'actu publiée attend cette heure pour paraître. Null : jamais publiée. */
+  publieLe: string | null;
+  modifieLe: string;
+  image: Required<NonNullable<Actualite["image"]>> | null;
+  fichier: NonNullable<Actualite["fichier"]> | null;
+  traductions: Actualite["traductions"];
+};
+
+export type FicheArticle = Omit<Article, "categorie" | "publieLe"> & {
+  /** Identifiant de la catégorie. */
+  categorie: string;
+  statut: "brouillon" | "publie";
+  /** Comme pour une actualité : à venir, l'article attend cette heure ; null, jamais publié. */
+  publieLe: string | null;
+  /** Expression visée sur Google : sert aux vérifications de l'éditeur, pas au site. */
+  motCle: string;
+};
+
 type Fichiers = {
+  actualites: FicheActualite[];
+  // ponytail: tous les articles dans un seul fichier, comme les autres contenus. À
+  // découper (un fichier par article) avant 2 Mo, soit une centaine d'articles longs.
+  articles: FicheArticle[];
+  categories: CategorieJournal[];
   statut: FichierStatut;
   popup: FichierPopup;
   competitions: FicheCompetition[];
@@ -82,6 +121,9 @@ export type CleContenu = keyof Fichiers;
 
 /** Emplacement de chaque fichier dans le dépôt. */
 export const cheminsContenu: Record<CleContenu, string> = {
+  actualites: "contenu/actualites.json",
+  articles: "contenu/articles.json",
+  categories: "contenu/categories.json",
   statut: "contenu/statut.json",
   popup: "contenu/popup.json",
   competitions: "contenu/competitions.json",
@@ -92,8 +134,15 @@ export const cheminsContenu: Record<CleContenu, string> = {
 /** Dossier des fichiers déposés (PDF, affiches), servis par /fichiers/… */
 export const DOSSIER_FICHIERS = "contenu/fichiers";
 
+/** Chemin dans le dépôt d'un fichier servi par /fichiers/…, ou null. */
+export const cheminDansDepot = (url: string | null | undefined) =>
+  url?.startsWith("/fichiers/") ? `${DOSSIER_FICHIERS}/${url.slice("/fichiers/".length)}` : null;
+
 /** Version embarquée au build : secours si GitHub est injoignable. */
 const embarques: Fichiers = {
+  actualites: actualitesEmbarquees as FicheActualite[],
+  articles: articlesEmbarques as FicheArticle[],
+  categories: categoriesEmbarquees as CategorieJournal[],
   statut: statutEmbarque as FichierStatut,
   popup: popupEmbarquee as FichierPopup,
   competitions: competitionsEmbarquees as FicheCompetition[],

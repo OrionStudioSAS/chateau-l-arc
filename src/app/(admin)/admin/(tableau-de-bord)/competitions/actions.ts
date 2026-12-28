@@ -15,9 +15,11 @@ import {
 } from "@/lib/admin/formulaire-competition";
 import { TYPES_AFFICHE } from "@/lib/admin/popup";
 import { exigerUtilisateur } from "@/lib/admin/session";
+import { isoDepuisParis } from "@/lib/format";
 import { libellesCategorie } from "@/lib/competitions";
 import { commiter, type Changement } from "@/lib/contenu/depot";
 import {
+  cheminDansDepot,
   cheminsContenu,
   DOSSIER_FICHIERS,
   lireDans,
@@ -28,25 +30,6 @@ import {
 /** Affiche (redimensionnée dans le navigateur) et règlement : 2 Mo chacun. */
 const TAILLE_MAX_PIECE = 2 * 1024 * 1024;
 
-/**
- * Un champ `datetime-local` n'a pas de fuseau : sans cela, « 18h00 » serait
- * enregistré en UTC et reviendrait à 20h00 côté client.
- */
-const isoDepuisParis = (valeurLocale: string): string => {
-  const [date, heure = "00:00"] = valeurLocale.split("T");
-  const reference = new Date(`${date}T${heure}:00Z`);
-  const decalage =
-    new Intl.DateTimeFormat("en-US", {
-      timeZone: "Europe/Paris",
-      timeZoneName: "longOffset",
-    })
-      .formatToParts(reference)
-      .find((partie) => partie.type === "timeZoneName")
-      ?.value.replace("GMT", "") || "+00:00";
-
-  return `${date}T${heure}:00${decalage}`;
-};
-
 const nombreOuNull = (valeur: string): number | null => {
   if (!valeur.trim()) return null;
   const nombre = Number(valeur);
@@ -54,10 +37,6 @@ const nombreOuNull = (valeur: string): number | null => {
 };
 
 const ouNull = (valeur: string) => valeur.trim() || null;
-
-/** Chemin dans le dépôt d'un fichier servi par /fichiers/…, ou null. */
-const cheminDansDepot = (url: string | null | undefined) =>
-  url?.startsWith("/fichiers/") ? `${DOSSIER_FICHIERS}/${url.slice("/fichiers/".length)}` : null;
 
 /** Ajoute un suffixe tant que l'identifiant d'URL est déjà pris. */
 function slugDisponible(fiches: FicheCompetition[], base: string, idActuel: string | null): string {

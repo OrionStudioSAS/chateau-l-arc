@@ -103,6 +103,14 @@ export const COMPETITIONS_SURTITRE = "Agenda du club";
 /** Titre */
 export const COMPETITIONS_TITRE = "La saison au club";
 
+// ─── Accueil · Journal ───
+
+/** Surtitre */
+export const ACCUEIL_JOURNAL_SURTITRE = "Le journal du golf";
+
+/** Titre */
+export const ACCUEIL_JOURNAL_TITRE = "À lire avant votre prochaine partie";
+
 // ─── Accueil · Art de vivre ───
 
 /** Surtitre */
@@ -197,6 +205,39 @@ export const COMPETITIONS_PAGE_BANNIERE_TEXTE = "Du scramble convivial au Grand 
 /** Image de fond */
 export const COMPETITIONS_PAGE_BANNIERE_IMAGE = "/images/cms-accueil-1-1798361338561-0.jpg";
 
+// ─── Journal · Bannière ───
+
+/** Titre */
+export const JOURNAL_BANNIERE_TITRE = "Journal";
+
+/** Texte */
+export const JOURNAL_BANNIERE_TEXTE = "Guides pour débuter, conseils de nos enseignants et coulisses du parcours, à 15 minutes d'Aix-en-Provence.";
+
+/** Image de fond */
+export const JOURNAL_BANNIERE_IMAGE = "/images/cms-accueil-1798360756594-0.jpg";
+
+// ─── Journal · Encart ───
+
+/** Titre */
+export const JOURNAL_ENCART_TITRE = "Prêt pour vos premiers swings ?";
+
+/** Texte */
+export const JOURNAL_ENCART_TEXTE = "Cours collectifs, stages et initiations avec les enseignants de l'Académie, dès 4 ans.";
+
+/** Bouton */
+export const JOURNAL_ENCART_BOUTON = "Découvrir l'Académie";
+
+// ─── Actualités · Bannière ───
+
+/** Titre */
+export const ACTUALITES_BANNIERE_TITRE = "Actualités";
+
+/** Texte */
+export const ACTUALITES_BANNIERE_TEXTE = "État du parcours, vie du club, rendez-vous à venir : les nouvelles du domaine.";
+
+/** Image de fond */
+export const ACTUALITES_BANNIERE_IMAGE = "/images/cms-14-3-1794838611831-0.jpg";
+
 // ─── Tarifs · Bannière ───
 
 /** Titre */
@@ -289,11 +330,11 @@ export const REPERES_TITRE = "Un parcours pour chaque niveau";
 /** Repères (dans l'ordre : blanc, jaune, bleu, rouge, violet, orange) */
 export const REPERES_DETAILS = [
   { distance: "5 817 m", public: "Compétition messieurs" },
-  { distance: "~5 400 m", public: "Messieurs" },
-  { distance: "~5 200 m", public: "Compétition dames" },
-  { distance: "~4 700 m", public: "Dames" },
-  { distance: "~4 700 m", public: "Seniors · loisir" },
-  { distance: "~3 500 m", public: "Débutants · jeunes" },
+  { distance: "5 287 m", public: "Messieurs" },
+  { distance: "4 993 m", public: "Compétition dames" },
+  { distance: "4 420 m", public: "Dames" },
+  { distance: "4 901 m", public: "Seniors · loisir" },
+  { distance: "1 320 m", public: "Débutants · jeunes, sur 9 trous" },
 ];
 
 /** Note */
@@ -1186,7 +1227,7 @@ export const CONTACT_VENIR_SURTITRE = "Nous trouver";
 export const CONTACT_VENIR_TITRE = "Venir au domaine";
 
 /** Horaires */
-export const CONTACT_VENIR_HORAIRES = "Tous les jours · horaires auprès de l'accueil";
+export const CONTACT_VENIR_HORAIRES = "Tous les jours · 8h-18h";
 
 /** Bouton */
 export const CONTACT_VENIR_BOUTON = "Itinéraire";

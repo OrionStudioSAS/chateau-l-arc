@@ -79,6 +79,7 @@ const donnees = [
   ["src/lib/competitions.ts", /\b(club|"grand-prix"|seniors):\s*"((?:[^"\\]|\\.)*)"/g, "Compétitions"],
   ["src/lib/admin/popup.ts", /"(Hiver|Printemps|Été|Automne)"/g, "Pop-up marketing"],
   ["src/lib/seo.tsx", /amenityFeature:\s*\[([^\]]*)\]/g, "Référencement (titres et descriptions Google)"],
+  ["src/lib/journal.ts", /\bTITRE_(ESSENTIEL|FAQ)\s*=\s*"((?:[^"\\]|\\.)*)"/g, "Sections des pages"],
   ["src/lib/evenements.ts", /\blibelle:\s*"((?:[^"\\]|\\.)*)"/g, "Compétitions"],
   ["src/lib/demandes.ts", /\bequipe:\s*"((?:[^"\\]|\\.)*)"/g, "Page Contact"],
   ["src/components/layout/panneau-statut.tsx", /\blibelle:\s*"((?:[^"\\]|\\.)*)"/g, "État du parcours"],

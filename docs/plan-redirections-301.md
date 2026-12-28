@@ -22,7 +22,7 @@ Les règles sont dans `src/config/redirections.ts` et servies par `next.config.t
 | --- | --- |
 | `/fr/parcours/*` | `/le-parcours` |
 | `/fr/competitions/list/*`, `/fr/competitions/*`, `/fr/competitions_fiche/*` | `/competitions` |
-| `/fr/actualites/*` (non listée ci-dessous) | `/competitions` |
+| `/fr/actualites/*` (non listée ci-dessous) | `/actualites` |
 | `/models/golfcompetition/*` (PDF départs et résultats) | `/competitions/resultats` |
 | `/models/gallerymedia/*` (documents de l'AS) | `/competitions` |
 | `/fr/espace-membres`, `/connexion/*`, `/account/*` | https://prima.golf/sainte-victoire/home |
@@ -160,7 +160,7 @@ Les règles sont dans `src/config/redirections.ts` et servies par `next.config.t
 
 | Ancienne URL | Titre de l'ancienne page | Nouvelle URL |
 | --- | --- | --- |
-| `/fr/actualites` | Actualités | `/competitions` |
+| `/fr/actualites` | Actualités | `/actualites` |
 | `/fr/actualites/actualites-publiques/actualites-parcours-17-avril` | Actualités - Actualités parcours 17 avril | `/le-parcours` |
 | `/fr/actualites/actualites-publiques/aeration-des-greens` | Actualités - Aération des Greens | `/le-parcours` |
 | `/fr/actualites/actualites-publiques/aeration-des-greens-et-departs` | Actualités - Aération des Greens | `/le-parcours` |

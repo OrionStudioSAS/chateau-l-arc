@@ -10,7 +10,9 @@ import {
 import { AssistantCompetition, questionSuppression } from "@/components/admin/competitions/assistant";
 import { ModaleEvenement, tonsEvenement } from "@/components/admin/competitions/evenement";
 import { ModaleResultats } from "@/components/admin/competitions/resultats";
-import { IconeAdmin, type NomIconeAdmin } from "@/components/admin/icone-admin";
+import { IconeAdmin } from "@/components/admin/icone-admin";
+import { MenuActions } from "@/components/admin/menu-actions";
+import { Pastille, type Ton } from "@/components/admin/pastille";
 import {
   brouillonVide,
   versBrouillon,
@@ -22,7 +24,6 @@ import { cn } from "@/lib/cn";
 import { couvre, finEvenement, typesEvenement, type EvenementCalendrier } from "@/lib/evenements";
 
 type Onglet = "a-venir" | "brouillons" | "terminees" | "toutes";
-type Ton = "vert" | "bleu" | "gris" | "ambre";
 
 const FUSEAU = "Europe/Paris";
 const jourMois = new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "2-digit", timeZone: FUSEAU });
@@ -67,22 +68,6 @@ function cloture(c: CompetitionAvecEtat, aujourdhui: string, maintenant: number)
   return { texte: `${jourMois.format(date)} · ${heure.format(date).replace(":00", "h").replace(":", "h")}` };
 }
 
-const tons: Record<Ton, string> = {
-  vert: "bg-emerald-50 text-emerald-700 [&>i]:bg-emerald-500",
-  bleu: "bg-blue-50 text-blue-700 [&>i]:bg-blue-500",
-  gris: "bg-neutral-100 text-neutral-600 [&>i]:bg-neutral-400",
-  ambre: "bg-amber-50 text-amber-800 [&>i]:bg-amber-500",
-};
-
-function Pastille({ libelle, ton }: { libelle: string; ton: Ton }) {
-  return (
-    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[13px] font-medium", tons[ton])}>
-      <i aria-hidden="true" className="size-1.5 rounded-full" />
-      {libelle}
-    </span>
-  );
-}
-
 function Tuile({ jour, terminee }: { jour: string; terminee: boolean }) {
   const date = midi(jour);
   return (
@@ -98,61 +83,6 @@ function Tuile({ jour, terminee }: { jour: string; terminee: boolean }) {
         {moisTuile.format(date).replace(".", "")}
       </span>
     </span>
-  );
-}
-
-/** Menu « … » d'une ligne. */
-function Menu({ actions }: { actions: { libelle: string; icone: NomIconeAdmin; onClick: () => void; danger?: boolean }[] }) {
-  const [ouvert, setOuvert] = useState(false);
-  const zone = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!ouvert) return;
-    const fermer = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !zone.current?.contains(e.target as Node)) setOuvert(false);
-    };
-    document.addEventListener("mousedown", fermer);
-    document.addEventListener("keydown", fermer);
-    return () => {
-      document.removeEventListener("mousedown", fermer);
-      document.removeEventListener("keydown", fermer);
-    };
-  }, [ouvert]);
-
-  return (
-    <div ref={zone} className="relative">
-      <button
-        type="button"
-        aria-label="Plus d'actions"
-        aria-expanded={ouvert}
-        onClick={() => setOuvert((v) => !v)}
-        className="rounded-md p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800"
-      >
-        <IconeAdmin nom="points" className="size-5" />
-      </button>
-      {ouvert ? (
-        <ul className="absolute right-0 top-full z-20 mt-1 w-56 rounded-lg border border-neutral-200 bg-white p-1 shadow-lg">
-          {actions.map((action) => (
-            <li key={action.libelle}>
-              <button
-                type="button"
-                onClick={() => {
-                  setOuvert(false);
-                  action.onClick();
-                }}
-                className={cn(
-                  "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[14px] hover:bg-neutral-100",
-                  action.danger ? "text-red-700" : "text-neutral-800",
-                )}
-              >
-                <IconeAdmin nom={action.icone} className="size-4 opacity-70" />
-                {action.libelle}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
   );
 }
 
@@ -654,7 +584,7 @@ export function CompetitionsAdmin({
                         >
                           <IconeAdmin nom="corbeille" className="size-4" />
                         </button>
-                        <Menu actions={actionsDe(c)} />
+                        <MenuActions actions={actionsDe(c)} />
                       </span>
                     </li>
                   );

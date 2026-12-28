@@ -15,7 +15,7 @@ import {
 } from "@/components/layout/panneau-statut";
 import { BoutonClair } from "@/components/ui/bouton-clair";
 import { BoutonOr } from "@/components/ui/bouton-or";
-import { headerActions, headerNav, routesHeroSombre, site } from "@/config/site";
+import { headerActions, site, type NavItem } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { languesPubliees } from "@/lib/i18n/langues";
 import { cheminLocal } from "@/lib/i18n/chemins";
@@ -37,9 +37,14 @@ const delaiLien = (rang: number) => ({ "--delai": `${80 + rang * 40}ms` }) as Re
 export function SiteHeader({
   statut,
   meteo,
+  menu,
+  routesSombres,
 }: {
   statut: Installation[];
   meteo: Meteo | null;
+  menu: NavItem[];
+  /** Pages à photo en tête : l'en-tête y est transparent. */
+  routesSombres: string[];
 }) {
   const { tr, langue } = useI18n();
   // Chemin français de la page (segments internes sous app/[lang]) : le même
@@ -118,9 +123,12 @@ export function SiteHeader({
 
   const boutonStatut = libelleBoutonStatut(statut, tr);
 
+  // Sept entrées depuis le Journal : resserrées pour que le logo garde sa place sous 1536 px.
+  const serre = menu.length > 6;
+
   // Transparent uniquement en haut d'une page à hero sombre, menu mobile fermé.
   const transparent =
-    !defile && !menuOuvert && routesHeroSombre.includes(pathname);
+    !defile && !menuOuvert && routesSombres.includes(pathname);
 
   return (
     <>
@@ -134,10 +142,15 @@ export function SiteHeader({
       >
         {/* Grille en trois colonnes : le logo reste centré sans recouvrir les
             liens, quelle que soit la largeur des blocs latéraux. */}
-        <div className="mx-auto grid h-20 w-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8 xl:px-10">
+        <div
+          className={cn(
+            "mx-auto grid h-20 w-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8 xl:px-10",
+            serre && "lg:px-5",
+          )}
+        >
           <nav aria-label={tr("Navigation principale")} className="hidden lg:block">
-            <ul className="flex items-center gap-4 xl:gap-8">
-              {headerNav.map((item) => {
+            <ul className={cn("flex items-center", serre ? "gap-3 xl:gap-4 2xl:gap-8" : "gap-4 xl:gap-8")}>
+              {menu.map((item) => {
                 const actif =
                   pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
@@ -289,7 +302,7 @@ export function SiteHeader({
           >
             <div className="mx-auto w-full max-w-[1600px] px-5 pb-8 pt-2 sm:px-8">
               <ul className="flex flex-col">
-                {headerNav.map((item, rang) => (
+                {menu.map((item, rang) => (
                   <li key={item.href} className="menu-lien" style={delaiLien(rang)}>
                     <Link
                       href={item.href}
@@ -300,7 +313,7 @@ export function SiteHeader({
                     </Link>
                   </li>
                 ))}
-                <li className="menu-lien" style={delaiLien(headerNav.length)}>
+                <li className="menu-lien" style={delaiLien(menu.length)}>
                   <a
                     href={telephone}
                     className="block border-b border-club-950/10 py-4 text-[14px] uppercase tracking-[0.14em] text-encre"
@@ -309,7 +322,7 @@ export function SiteHeader({
                   </a>
                 </li>
                 {autresLangues.map((l) => (
-                  <li key={l.code} className="menu-lien" style={delaiLien(headerNav.length + 1)}>
+                  <li key={l.code} className="menu-lien" style={delaiLien(menu.length + 1)}>
                     <a
                       href={cheminLocal(pathname, l.code)}
                       hrefLang={l.code}
@@ -324,7 +337,7 @@ export function SiteHeader({
               </ul>
               <div
                 className="menu-lien mt-6 flex flex-col gap-3"
-                style={delaiLien(headerNav.length + 1)}
+                style={delaiLien(menu.length + 1)}
               >
                 <BoutonClair
                   href={headerActions.membre.href}

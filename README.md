@@ -40,34 +40,29 @@ src/
     site.ts            Nom, coordonnées, navigation publique
     admin.ts           Sections du back-office
   lib/
-    api/               Client HTTP, contrats de types, lectures mises en cache
-    api/mock/          Jeux de données de démonstration
+    api/               Contrats de types, lectures mises en cache
+    contenu/           Lecture et écriture des fichiers de contenu dans le dépôt
     format.ts          Dates et prix en fr-FR
 ```
 
 ## Contenu et API
 
-La source de contenu n'est pas encore arrêtée. Tout passe par `src/lib/api/content.ts` :
-
-- si `API_BASE_URL` est absent, les fonctions renvoient les données de `src/lib/api/mock/` ;
-- sinon, elles appellent l'API via `src/lib/api/client.ts`.
-
-Brancher l'API réelle revient donc à renseigner `API_BASE_URL` (et `API_TOKEN`), puis à
-ajuster les chemins/mapping dans `content.ts` si la forme des réponses diffère des types
-décrits dans `src/lib/api/types.ts`.
+Tout ce que le club modifie est lu dans `src/lib/api/content.ts`, à partir des fichiers
+`contenu/*.json` du dépôt (cf. « Back-office » plus bas). Les pages ne lisent jamais ces
+fichiers directement : elles passent par ces fonctions, mises en cache et étiquetées.
 
 ### Cache et invalidation
 
 Le projet utilise le modèle Cache Components de Next 16 (`cacheComponents: true`) :
 chaque lecture porte un `use cache`, un `cacheTag` et un `cacheLife`.
 
-Pour rafraîchir après une publication, l'API appelle :
+Le back-office rafraîchit lui-même ce qu'il publie. Pour le faire de l'extérieur :
 
 ```bash
 curl -X POST https://<domaine>/api/revalidate \
   -H "x-revalidate-secret: $REVALIDATE_SECRET" \
   -H "content-type: application/json" \
-  -d '{"tags":["actualites","actualite:mon-slug"]}'
+  -d '{"tags":["actualites"]}'
 ```
 
 ## État des pages
@@ -78,10 +73,14 @@ curl -X POST https://<domaine>/api/revalidate \
 | `/le-parcours`, `/histoire`, `/academie` | Coquilles en attente de maquette |
 | Devenir membre, restaurant, proshop, pages légales… | Pas encore construites : liens vers la 404 (`pagesAVenir` dans `src/config/site.ts`) |
 | `/tarifs` | Liste branchée sur la couche contenu (montants factices) |
-| `/actualites`, `/actualites/[slug]` | Branchées sur la couche contenu |
+| `/journal`, `/journal/[categorie]`, `/journal/[categorie]/[slug]` | Articles du Journal, rangés par thème (« Blog & Actus » → Articles, Catégories) |
+| `/actualites`, `/actualites/[slug]` | Actualités publiées dans le back-office (« Blog & Actus ») |
 | `/competitions`, `/competitions/[slug]` | Branchées sur la couche contenu (API : `/evenements`) |
 | `/contact` | Coordonnées ; formulaire à brancher |
 | `/admin` | Bandeau d'information (champ message) ; bloc « Statut du golf » à venir |
+| `/admin/blog` | Actualités : création, publication programmée, image et fichier joint |
+| `/admin/blog/articles` | Articles du Journal : rédaction par blocs, anglais, programmation, vérifications Google |
+| `/admin/blog/categories` | Thèmes du Journal : nom, description, ordre |
 | `/admin/competitions` | Liste paginée, création et modification d'une compétition |
 | `/admin/popup-marketing`, `/admin/aide` | Sections vides, en attente de maquette |
 
@@ -117,6 +116,9 @@ pour Orion admin, le dépôt GitHub fait office de stockage.
 | --- | --- |
 | `contenu/statut.json` | Bandeau d'information + état des installations (menu « Parcours ouvert ») |
 | `contenu/competitions.json` | Calendrier des compétitions, brouillons compris |
+| `contenu/actualites.json` | Actualités, brouillons et programmées compris |
+| `contenu/articles.json` | Articles du Journal, brouillons et programmés compris. À découper avant 2 Mo |
+| `contenu/categories.json` | Thèmes du Journal, dans l'ordre d'affichage |
 | `contenu/popup.json` | Pop-up marketing (une seule) |
 | `contenu/tarifs.json` | Grille tarifaire (green fees, carnets, locations, abonnements, saisons), lue par l'accueil, la page Tarifs et la FAQ |
 | `contenu/fichiers/` | PDF de résultats et affiches déposés, servis par `/fichiers/…` |
@@ -163,11 +165,18 @@ changer `ADMIN_SECRET_SESSION` déconnecte tout le monde.
 | `ADMIN_COMPTES` | Comptes du back-office (cf. ci-dessus) |
 | `ADMIN_SECRET_SESSION` | Clé aléatoire d'au moins 32 caractères (`openssl rand -base64 32`) |
 | `GITHUB_DEPOT`, `GITHUB_BRANCHE` | Facultatives : `OrionStudioSAS/chateau-l-arc` et `main` par défaut |
+| `RESEND_API_KEY`, `ALERTE_DEMANDES_EXPEDITEUR` | Alerte e-mail des demandes (cf. ci-dessous) ; sans elles, aucun e-mail ne part |
+| `ALERTE_DEMANDES_DESTINATAIRES` | Facultative : qui reçoit l'alerte, `golf@chateaularcgolfclub.com` par défaut |
 
 En local, sans `GITHUB_TOKEN`, le jeton de la GitHub CLI (`gh auth token`) est utilisé,
 et une clé de session de développement remplace `ADMIN_SECRET_SESSION`. Attention :
 même en local, une publication écrit sur la branche du dépôt (`GITHUB_BRANCHE` pour
 travailler sur une autre).
+
+**Versions de test (prévisualisations Vercel)** : elles lisent et écrivent les contenus sur
+leur propre branche, jamais sur `main`, et ne voient ni les vraies demandes ni les visites
+(`src/lib/previsualisation.ts`). Le formulaire de contact y est donc indisponible. Un contenu
+créé sur une version de test part en ligne avec sa branche : le retirer avant de fusionner.
 
 ### Pages (éditeur visuel)
 
@@ -187,6 +196,18 @@ son libellé. Dans les composants, `<Editable path="Page · Bloc.CONSTANTE">` (o
 minutes plus tard. Pour rendre un nouveau texte modifiable : l'ajouter à `constants.ts`
 dans la bonne section, puis l'entourer d'un `Editable` — l'éditeur le propose
 automatiquement sur la page où il apparaît.
+
+### Alerte e-mail des demandes
+
+Chaque demande envoyée depuis la page Contact est enregistrée dans Redis et se lit dans
+« Demandes ». Pour prévenir le club par e-mail, créer un compte Resend, y vérifier le
+domaine d'envoi, puis renseigner `RESEND_API_KEY` et `ALERTE_DEMANDES_EXPEDITEUR` et
+redéployer. L'alerte part à l'adresse du golf (`contact.email` dans `src/config/site.ts`) ;
+pour d'autres destinataires, les donner dans `ALERTE_DEMANDES_DESTINATAIRES`, séparés par
+des virgules. Le message annonce la demande et
+renvoie au back-office : il ne contient ni nom, ni coordonnées, ni texte du visiteur. Un
+envoi en échec est noté dans les journaux Vercel et ne bloque pas la demande
+(`src/lib/alerte-demande.ts`).
 
 ### Statistiques de l'accueil
 

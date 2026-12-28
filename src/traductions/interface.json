@@ -308,43 +308,15 @@
     "origine": "contenu/popup.json"
    },
    {
-    "texte": "Scramble de juin",
-    "origine": "contenu/competitions.json"
+    "texte": "Restaurant fermé, bar ouvert",
+    "origine": "contenu/evenements.json"
    },
    {
-    "texte": "Scramble",
-    "origine": "contenu/competitions.json"
+    "texte": "Parcours fermé",
+    "origine": "contenu/evenements.json"
    },
    {
-    "texte": "Shotgun · 9h00",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "54 (ouvert à tous)",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Mixte · équipes de 2",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Apéritif de clôture",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Formulaire sur le site",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "15 € + green fee",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Scramble à 2, joué sous le soleil de juin. Résultats à publier.",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Coupe de l'automne",
+    "texte": "Amicale des Membres",
     "origine": "contenu/competitions.json"
    },
    {
@@ -352,99 +324,39 @@
     "origine": "contenu/competitions.json"
    },
    {
-    "texte": "Messieurs · Dames · Seniors",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Remise des prix · cocktail",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Formulaire sur le site + à l'accueil",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Compétition en stableford ouverte à tous. Départ shotgun, remise des prix en terrasse suivie d'un cocktail.",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Scramble à 4",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Départ 8h30",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Mixte · équipes de 4",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Dîner au club-house",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "20 € + green fee",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Scramble à 4 joueurs, suivi d'un dîner au club-house. Constitution libre des équipes.",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Grand Prix du Château",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Stroke play",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Départs en 10 trous · 8h00",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "36 trous",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Index < 18",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Messieurs · Dames",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Déjeuner les deux jours",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "35 € + green fee",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Deux jours de stroke play sur l'ensemble du parcours, réservés aux index inférieurs à 18.",
-    "origine": "contenu/competitions.json"
-   },
-   {
-    "texte": "Trophée des Seniors",
-    "origine": "contenu/competitions.json"
-   },
-   {
     "texte": "Shotgun · 10h00",
     "origine": "contenu/competitions.json"
    },
    {
-    "texte": "Seniors",
+    "texte": "Formulaire sur le site",
     "origine": "contenu/competitions.json"
    },
    {
-    "texte": "Remise des prix",
+    "texte": "15€ ou 10€(AS)",
     "origine": "contenu/competitions.json"
    },
    {
-    "texte": "Rendez-vous annuel des seniors du club, en stableford individuel.",
+    "texte": "Race to Sainte-Victoire #1",
+    "origine": "contenu/competitions.json"
+   },
+   {
+    "texte": "Départs à partir de 9h00",
+    "origine": "contenu/competitions.json"
+   },
+   {
+    "texte": "54 (ouvert à tous)",
+    "origine": "contenu/competitions.json"
+   },
+   {
+    "texte": "12(AS) ou 15€",
+    "origine": "contenu/competitions.json"
+   },
+   {
+    "texte": "15€ + green fee",
+    "origine": "contenu/competitions.json"
+   },
+   {
+    "texte": "Shotgun · 10h-12h30",
     "origine": "contenu/competitions.json"
    }
   ]
@@ -792,6 +704,74 @@
     "origine": "src/lib/parcours.ts"
    },
    {
+    "texte": "Un par 4 en légère montée, parsemé de buttes et de bunkers, longeant une haie de mûriers-platanes.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Ce par 3, doté d'un grand green et défendu par de nombreux bunkers, propose une belle vue sur le Château l'Arc.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Un par 4 assez difficile, avec de nombreux pins, chênes et genêts aux senteurs provençales. Un grand green à deux plateaux vous y attend.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Ce par 4 en dogleg gauche, avec une forte montée, est entouré de pinède. Attention, ce trou est un des plus difficiles du parcours.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Un départ en hauteur pour ce par 4, avec une vue panoramique sur les collines provençales. Vous apercevrez au loin le mont Olympe, qui culmine à 819 m.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Par 4 en descente dans la vallée, entouré de pins et de murs de pierres sèches. Aucun risque sur ce trou.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Par 3 assez court : les départs sont surélevés et le green, en pente, est positionné au milieu de vieux murs en pierres.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Un léger dogleg gauche pour ce par 4 qui longe de grands chênes, avec une vue panoramique sur la Sainte-Victoire et le lac de green. En étant attentif, vous apercevrez le moulin du Cengle.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Par 3 aux abords du Château l'Arc, entouré de pins de plus de 300 ans. Au départ, vous apercevrez le hameau du château et son ancienne chapelle. Attention au green en descente.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Ce par 4 assez étroit et bordé de pins se termine sur un green en pente entouré de buttes.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Un par 4 très difficile pour débuter l'Amen Corner du Château l'Arc Golf Club. Vous serez entouré de pins et de chênes, avec un important dévers sur la gauche du fairway, pour finir sur un green à plateau bien défendu.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Un dogleg gauche pour ce par 4, accompagné d'un dénivelé important, en plein massif forestier.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Le par 3 signature et la fin de l'Amen Corner. Vous aurez de la distance, un green à fortes pentes et une vue imprenable sur la Sainte-Victoire au-dessus des arbres. Un plaisir pour les yeux.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "De nombreux pins parasols et un départ en hauteur agrémentent ce par 4 en dogleg droit.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Un par 4 assez étroit, en dogleg gauche au milieu des arbres. Un green en pente à double plateau, à l'arrière d'une pièce d'eau. Attention à la position du drapeau.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Par 4 avec une montée importante au second coup, ainsi qu'un obstacle d'eau frontal. Le green, en hauteur, est entouré d'arbres et de buttes.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
+    "texte": "Pour terminer, profitez de ce par 5 qui offre une vue à couper le souffle sur la Sainte-Victoire. Au loin, en contrebas, vous apercevrez le green, entouré en grande partie par l'eau du lac.",
+    "origine": "src/lib/parcours.ts"
+   },
+   {
     "texte": "Blanc",
     "origine": "src/lib/reperes.ts"
    },
@@ -893,6 +873,14 @@
     "origine": "src/config/site.ts"
    },
    {
+    "texte": "Journal",
+    "origine": "src/config/site.ts"
+   },
+   {
+    "texte": "Actualités",
+    "origine": "src/config/site.ts"
+   },
+   {
     "texte": "Mentions légales",
     "origine": "src/config/site.ts"
    },
@@ -905,7 +893,7 @@
     "origine": "src/config/site.ts"
    },
    {
-    "texte": "Lundi - Dimanche | 12h-1h",
+    "texte": "Lundi - Dimanche | 8h-18h",
     "origine": "src/config/site.ts"
    },
    {
@@ -918,10 +906,6 @@
    },
    {
     "texte": "Résultats des compétitions",
-    "origine": "src/config/site.ts"
-   },
-   {
-    "texte": "Actualités",
     "origine": "src/config/site.ts"
    }
   ]
@@ -1324,19 +1308,43 @@
     "origine": "src/app/[lang]/academie/page.tsx"
    },
    {
-    "texte": "Retour aux actualités",
+    "texte": "Actualité introuvable",
     "origine": "src/app/[lang]/actualites/[slug]/page.tsx"
    },
    {
-    "texte": "Le club",
-    "origine": "src/app/[lang]/actualites/page.tsx"
-   },
-   {
     "texte": "Actualités",
+    "origine": "src/app/[lang]/actualites/[slug]/page.tsx"
+   },
+   {
+    "texte": "Fil d'Ariane",
+    "origine": "src/app/[lang]/actualites/[slug]/page.tsx"
+   },
+   {
+    "texte": "Cette actualité n'est disponible qu'en français.",
+    "origine": "src/app/[lang]/actualites/[slug]/page.tsx"
+   },
+   {
+    "texte": "Toutes les actualités",
+    "origine": "src/app/[lang]/actualites/[slug]/page.tsx"
+   },
+   {
+    "texte": "Autres actualités",
+    "origine": "src/app/[lang]/actualites/[slug]/page.tsx"
+   },
+   {
+    "texte": "Aucune actualité pour le moment",
     "origine": "src/app/[lang]/actualites/page.tsx"
    },
    {
-    "texte": "Compétitions, travaux, rendez-vous : les nouvelles du domaine.",
+    "texte": "Les nouvelles du club paraîtront ici. En attendant, retrouvez les prochains rendez-vous dans le calendrier des compétitions.",
+    "origine": "src/app/[lang]/actualites/page.tsx"
+   },
+   {
+    "texte": "Voir les compétitions",
+    "origine": "src/app/[lang]/actualites/page.tsx"
+   },
+   {
+    "texte": "Fairway bordé de pins au golf de Château l'Arc",
     "origine": "src/app/[lang]/actualites/page.tsx"
    },
    {
@@ -1452,6 +1460,122 @@
     "origine": "src/app/[lang]/histoire/page.tsx"
    },
    {
+    "texte": "Article introuvable",
+    "origine": "src/app/[lang]/journal/[categorie]/[slug]/page.tsx"
+   },
+   {
+    "texte": "Journal",
+    "origine": "src/app/[lang]/journal/[categorie]/[slug]/page.tsx"
+   },
+   {
+    "texte": "Cet article n'est disponible qu'en français.",
+    "origine": "src/app/[lang]/journal/[categorie]/[slug]/page.tsx"
+   },
+   {
+    "texte": "Publié le",
+    "origine": "src/app/[lang]/journal/[categorie]/[slug]/page.tsx"
+   },
+   {
+    "texte": "mis à jour le",
+    "origine": "src/app/[lang]/journal/[categorie]/[slug]/page.tsx"
+   },
+   {
+    "texte": "min de lecture",
+    "origine": "src/app/[lang]/journal/[categorie]/[slug]/page.tsx"
+   },
+   {
+    "texte": "Sommaire",
+    "origine": "src/app/[lang]/journal/[categorie]/[slug]/page.tsx"
+   },
+   {
+    "texte": "Pour aller plus loin",
+    "origine": "src/app/[lang]/journal/[categorie]/[slug]/page.tsx"
+   },
+   {
+    "texte": "Page introuvable",
+    "origine": "src/app/[lang]/journal/[categorie]/page.tsx"
+   },
+   {
+    "texte": "Le guide à lire d'abord",
+    "origine": "src/app/[lang]/journal/[categorie]/page.tsx"
+   },
+   {
+    "texte": "Pas encore d'article sur ce thème",
+    "origine": "src/app/[lang]/journal/[categorie]/page.tsx"
+   },
+   {
+    "texte": "Les autres articles du Journal vous attendent.",
+    "origine": "src/app/[lang]/journal/[categorie]/page.tsx"
+   },
+   {
+    "texte": "Tous les articles",
+    "origine": "src/app/[lang]/journal/[categorie]/page.tsx"
+   },
+   {
+    "texte": "Les autres articles du thème",
+    "origine": "src/app/[lang]/journal/[categorie]/page.tsx"
+   },
+   {
+    "texte": "Tous les articles du thème",
+    "origine": "src/app/[lang]/journal/[categorie]/page.tsx"
+   },
+   {
+    "texte": "D'autres articles suivront sur ce thème.",
+    "origine": "src/app/[lang]/journal/[categorie]/page.tsx"
+   },
+   {
+    "texte": "Autres thèmes",
+    "origine": "src/app/[lang]/journal/[categorie]/page.tsx"
+   },
+   {
+    "texte": "À la une",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Les plus lus",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Derniers articles",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Tous nos sujets, rangés par thème",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "articles",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "article",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Les guides pour commencer",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Les actualités du club",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Les premiers articles arrivent bientôt",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Guides et conseils paraîtront ici. En attendant, découvrez les cours et les stages de l'Académie.",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Voir l'Académie",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Golfeur au départ face à la montagne Sainte-Victoire",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
     "texte": "Aller au contenu",
     "origine": "src/app/[lang]/layout.tsx"
    },
@@ -1530,11 +1654,11 @@
     "origine": "src/app/[lang]/academie/page.tsx"
    },
    {
-    "texte": "Actualités",
+    "texte": "Actualités du golf",
     "origine": "src/app/[lang]/actualites/page.tsx"
    },
    {
-    "texte": "Les actualités du golf de Château l'Arc.",
+    "texte": "Les nouvelles du golf de Château l'Arc à Fuveau : état du parcours, vie du club, rendez-vous et documents à télécharger.",
     "origine": "src/app/[lang]/actualites/page.tsx"
    },
    {
@@ -1576,6 +1700,14 @@
    {
     "texte": "Bâti en 1620 au pied de la Sainte-Victoire, le Château l'Arc a accueilli Bernard Buffet, Cocteau et le cinéma avant de devenir un golf en 1985.",
     "origine": "src/app/[lang]/histoire/page.tsx"
+   },
+   {
+    "texte": "Journal du golf : guides et conseils",
+    "origine": "src/app/[lang]/journal/page.tsx"
+   },
+   {
+    "texte": "Débuter le golf, progresser, découvrir le parcours : les guides et conseils du golf de Château l'Arc, à Fuveau près d'Aix-en-Provence.",
+    "origine": "src/app/[lang]/journal/page.tsx"
    },
    {
     "texte": "Parcours 18 trous près d'Aix",
@@ -1647,6 +1779,78 @@
   "groupe": "Sections des pages",
   "textes": [
    {
+    "texte": "min de lecture",
+    "origine": "src/components/journal/cartes.tsx"
+   },
+   {
+    "texte": "Afficher plus d'articles",
+    "origine": "src/components/journal/cartes.tsx"
+   },
+   {
+    "texte": "Le conseil du pro",
+    "origine": "src/components/journal/corps-article.tsx"
+   },
+   {
+    "texte": "Tableau",
+    "origine": "src/components/journal/corps-article.tsx"
+   },
+   {
+    "texte": "À lire aussi",
+    "origine": "src/components/journal/corps-article.tsx"
+   },
+   {
+    "texte": "Sommaire",
+    "origine": "src/components/journal/lecture.tsx"
+   },
+   {
+    "texte": "Partager l'article",
+    "origine": "src/components/journal/lecture.tsx"
+   },
+   {
+    "texte": "Lien copié",
+    "origine": "src/components/journal/lecture.tsx"
+   },
+   {
+    "texte": "Copier le lien",
+    "origine": "src/components/journal/lecture.tsx"
+   },
+   {
+    "texte": "E-mail",
+    "origine": "src/components/journal/lecture.tsx"
+   },
+   {
+    "texte": "Rechercher un article",
+    "origine": "src/components/journal/recherche.tsx"
+   },
+   {
+    "texte": "Rechercher",
+    "origine": "src/components/journal/recherche.tsx"
+   },
+   {
+    "texte": "Aucun article pour",
+    "origine": "src/components/journal/recherche.tsx"
+   },
+   {
+    "texte": "1 article pour",
+    "origine": "src/components/journal/recherche.tsx"
+   },
+   {
+    "texte": "articles pour",
+    "origine": "src/components/journal/recherche.tsx"
+   },
+   {
+    "texte": "Tous les articles",
+    "origine": "src/components/journal/recherche.tsx"
+   },
+   {
+    "texte": "Essayez un autre mot, ou parcourez les articles par thème.",
+    "origine": "src/components/journal/recherche.tsx"
+   },
+   {
+    "texte": "Thèmes du Journal",
+    "origine": "src/components/journal/themes.tsx"
+   },
+   {
     "texte": "Réserver un cours",
     "origine": "src/components/sections/academie-enseignants.tsx"
    },
@@ -1669,6 +1873,10 @@
    {
     "texte": "Nous appeler",
     "origine": "src/components/sections/academie-stages.tsx"
+   },
+   {
+    "texte": "Afficher plus d'actualités",
+    "origine": "src/components/sections/actualites-liste.tsx"
    },
    {
     "texte": "Voir les abonnements",
@@ -1715,6 +1923,14 @@
     "origine": "src/components/sections/carrousel-avis.tsx"
    },
    {
+    "texte": "Télécharger",
+    "origine": "src/components/sections/carte-fichier.tsx"
+   },
+   {
+    "texte": "Ouvrir",
+    "origine": "src/components/sections/carte-fichier.tsx"
+   },
+   {
     "texte": "Merci pour votre retour !",
     "origine": "src/components/sections/centre-aide.tsx"
    },
@@ -1752,10 +1968,6 @@
    },
    {
     "texte": "Rechercher une question",
-    "origine": "src/components/sections/centre-aide.tsx"
-   },
-   {
-    "texte": "Rechercher",
     "origine": "src/components/sections/centre-aide.tsx"
    },
    {
@@ -1915,10 +2127,6 @@
     "origine": "src/components/sections/explorer-parcours.tsx"
    },
    {
-    "texte": "Le conseil du pro",
-    "origine": "src/components/sections/explorer-parcours.tsx"
-   },
-   {
     "texte": "Trou",
     "origine": "src/components/sections/explorer-parcours.tsx"
    },
@@ -1939,6 +2147,14 @@
     "origine": "src/components/sections/infos-pratiques.tsx"
    },
    {
+    "texte": "Actualités",
+    "origine": "src/components/sections/journal-apercu.tsx"
+   },
+   {
+    "texte": "Toutes les actualités",
+    "origine": "src/components/sections/journal-apercu.tsx"
+   },
+   {
     "texte": "Dernière mise à jour :",
     "origine": "src/components/sections/legal/page-legale.tsx"
    },
@@ -1949,10 +2165,6 @@
    {
     "texte": "Contactez l'accueil du golf.",
     "origine": "src/components/sections/legal/page-legale.tsx"
-   },
-   {
-    "texte": "Sommaire",
-    "origine": "src/components/sections/legal/sommaire-legal.tsx"
    },
    {
     "texte": "Le parcours de golf du Château l'Arc, entre pins et garrigue",
@@ -2185,6 +2397,10 @@
    {
     "texte": "École de golf juniors",
     "origine": "src/lib/seo.tsx"
+   },
+   {
+    "texte": "L'essentiel en 30 secondes",
+    "origine": "src/lib/journal.ts"
    },
    {
     "texte": "Carte postale ancienne du Château l'Arc, à Fuveau",

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "debuter-le-golf",
+    "slug": "debuter-le-golf",
+    "nom": "Débuter le golf",
+    "description": "Premiers cours, carte verte, matériel et budget pour se lancer.",
+    "titreGoogle": "",
+    "descriptionGoogle": "",
+    "traductions": {
+      "en": {
+        "nom": "Getting started",
+        "description": "First lessons, green card, equipment and budget: everything you need to begin.",
+        "titreGoogle": "",
+        "descriptionGoogle": ""
+      }
+    }
+  },
+  {
+    "id": "conseils",
+    "slug": "conseils",
+    "nom": "Conseils & technique",
+    "description": "Swing, petit jeu, putting et stratégie expliqués par nos pros.",
+    "titreGoogle": "",
+    "descriptionGoogle": "",
+    "traductions": {
+      "en": {
+        "nom": "Tips & technique",
+        "description": "Swing, short game, putting and strategy explained by our pros.",
+        "titreGoogle": "",
+        "descriptionGoogle": ""
+      }
+    }
+  },
+  {
+    "id": "le-parcours",
+    "slug": "le-parcours",
+    "nom": "Le parcours",
+    "description": "Le tracé, les trous signatures et l'entretien du parcours.",
+    "titreGoogle": "",
+    "descriptionGoogle": "",
+    "traductions": {
+      "en": {
+        "nom": "The course",
+        "description": "The layout, the signature holes and how the course is maintained.",
+        "titreGoogle": "",
+        "descriptionGoogle": ""
+      }
+    }
+  },
+  {
+    "id": "competitions",
+    "slug": "competitions",
+    "nom": "Compétitions",
+    "description": "Formules de jeu, calendrier, conseils et résultats commentés.",
+    "titreGoogle": "",
+    "descriptionGoogle": "",
+    "traductions": {
+      "en": {
+        "nom": "Competitions",
+        "description": "Formats of play, calendar, advice and results.",
+        "titreGoogle": "",
+        "descriptionGoogle": ""
+      }
+    }
+  },
+  {
+    "id": "vie-du-club",
+    "slug": "vie-du-club",
+    "nom": "Vie du club",
+    "description": "Actualités, travaux, nouveautés et portraits de membres.",
+    "titreGoogle": "",
+    "descriptionGoogle": "",
+    "traductions": {
+      "en": {
+        "nom": "Club life",
+        "description": "News, course works, what's new and member portraits.",
+        "titreGoogle": "",
+        "descriptionGoogle": ""
+      }
+    }
+  },
+  {
+    "id": "seminaires",
+    "slug": "seminaires",
+    "nom": "Séminaires & événements",
+    "description": "Séminaires, journées d'entreprise et réceptions au domaine.",
+    "titreGoogle": "",
+    "descriptionGoogle": "",
+    "traductions": {
+      "en": {
+        "nom": "Seminars & events",
+        "description": "Seminars, company days and receptions on the estate.",
+        "titreGoogle": "",
+        "descriptionGoogle": ""
+      }
+    }
+  },
+  {
+    "id": "art-de-vivre",
+    "slug": "art-de-vivre",
+    "nom": "Art de vivre en Provence",
+    "description": "Sorties, tables et villages autour d'Aix-en-Provence.",
+    "titreGoogle": "",
+    "descriptionGoogle": "",
+    "traductions": {
+      "en": {
+        "nom": "Life in Provence",
+        "description": "Outings, restaurants and villages around Aix-en-Provence.",
+        "titreGoogle": "",
+        "descriptionGoogle": ""
+      }
+    }
+  },
+  {
+    "id": "materiel",
+    "slug": "materiel",
+    "nom": "Matériel",
+    "description": "Choisir ses clubs, ses balles et sa tenue selon son niveau.",
+    "titreGoogle": "",
+    "descriptionGoogle": "",
+    "traductions": {
+      "en": {
+        "nom": "Equipment",
+        "description": "Choosing clubs, balls and clothing to suit your level.",
+        "titreGoogle": "",
+        "descriptionGoogle": ""
+      }
+    }
+  }
+]

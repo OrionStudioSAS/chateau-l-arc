@@ -1,5 +1,7 @@
 import "server-only";
 
+import { enPrevisualisation } from "@/lib/previsualisation";
+
 /**
  * Stockage des compteurs de visites : Redis via l'API REST d'Upstash (offre
  * gratuite, ajoutée depuis Vercel → Storage → Upstash for Redis, qui renseigne
@@ -14,6 +16,8 @@ import "server-only";
  * première paire URL + jeton trouvée.
  */
 function identifiants(): { url?: string; jeton?: string } {
+  // Une version de test ne voit pas les vraies demandes et n'y ajoute rien.
+  if (enPrevisualisation) return {};
   const env = process.env;
   if (env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN) {
     return { url: env.UPSTASH_REDIS_REST_URL, jeton: env.UPSTASH_REDIS_REST_TOKEN };

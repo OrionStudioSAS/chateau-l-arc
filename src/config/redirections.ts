@@ -78,8 +78,8 @@ export const redirections: Redirection[] = [
     { source: `/fr/actualites/articles/${slug}`, destination },
     { source: `/fr/actualites/actualites-publiques/${slug}`, destination },
   ]),
-  { source: "/fr/actualites", destination: "/competitions" },
-  { source: "/fr/actualites/:chemin*", destination: "/competitions" },
+  { source: "/fr/actualites", destination: "/actualites" },
+  { source: "/fr/actualites/:chemin*", destination: "/actualites" },
 
   // ─── Pages légales ───
   { source: "/fr/politique-de-confidentialite", destination: "/politique-de-confidentialite" },

@@ -1,17 +1,20 @@
 import { cacheLife, cacheTag } from "next/cache";
 
-import { ApiError, apiFetch, apiIsConfigured } from "@/lib/api/client";
-import { actualitesMock } from "@/lib/api/mock/actualites";
 import { dernierJour, slugCompetitionLiee } from "@/lib/bandeau";
 import { avecEtat, mapperCompetition } from "@/lib/competitions";
-import { lireContenu, type FichierPopup } from "@/lib/contenu/stockage";
+import { lireContenu, type FicheActualite, type FicheArticle, type FichierPopup } from "@/lib/contenu/stockage";
 import { aujourdhuiAParis } from "@/lib/format";
 import { finEvenement, type EvenementCalendrier } from "@/lib/evenements";
+import { languesActualite } from "@/lib/actualites";
+import { languesArticle } from "@/lib/journal";
+import type { Langue } from "@/lib/i18n/langues";
 import { normaliserInstallation } from "@/lib/statut";
 import type { GrilleTarifs } from "@/lib/tarifs";
 import type {
+  Actualite,
   Article,
   Bandeau,
+  CategorieJournal,
   CompetitionAvecEtat,
   Installation,
   Popup,
@@ -28,6 +31,8 @@ export const tags = {
   statut: "statut",
   popup: "popup",
   actualites: "actualites",
+  articles: "articles",
+  categories: "categories",
   competitions: "competitions",
   evenements: "evenements",
   tarifs: "tarifs",
@@ -36,33 +41,118 @@ export const tags = {
 
 export type ContentTag = (typeof tags)[keyof typeof tags];
 
-async function notFoundToNull<T>(promise: Promise<T>): Promise<T | null> {
-  try {
-    return await promise;
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 404) return null;
-    throw error;
-  }
+const mapperActualite = (fiche: FicheActualite & { publieLe: string }): Actualite => ({
+  id: fiche.id,
+  slug: fiche.slug,
+  titre: fiche.titre,
+  texte: fiche.texte,
+  publieLe: fiche.publieLe,
+  modifieLe: fiche.modifieLe,
+  image: fiche.image ?? undefined,
+  fichier: fiche.fichier ?? undefined,
+  traductions: fiche.traductions,
+});
+
+/** Sans le statut ni l'expression visée, qui ne servent qu'au back-office. */
+const mapperArticle = (fiche: FicheArticle & { publieLe: string }, categorie: CategorieJournal): Article => ({
+  id: fiche.id,
+  slug: fiche.slug,
+  categorie,
+  titre: fiche.titre,
+  chapo: fiche.chapo,
+  auteur: fiche.auteur,
+  image: fiche.image,
+  blocs: fiche.blocs,
+  motsCles: fiche.motsCles,
+  alaUne: fiche.alaUne,
+  pilier: fiche.pilier,
+  titreGoogle: fiche.titreGoogle,
+  descriptionGoogle: fiche.descriptionGoogle,
+  publieLe: fiche.publieLe,
+  modifieLe: fiche.modifieLe,
+  traductions: fiche.traductions,
+});
+
+/**
+ * Fiches déjà parues, de la plus récente à la plus ancienne. Celles dont la
+ * date est à venir attendent leur heure : le cache de la fonction appelante est
+ * alors raccourci pour être recalculé à ce moment-là, sans tâche programmée.
+ */
+function parues<F extends { statut: string; publieLe: string | null; modifieLe: string }>(fiches: F[]) {
+  const publiees = fiches.filter(
+    (fiche): fiche is F & { publieLe: string } => fiche.statut === "publie" && fiche.publieLe !== null,
+  );
+  const maintenant = Date.now();
+  const dates = publiees.map((fiche) => new Date(fiche.publieLe).getTime());
+  const attente = Math.min(...dates.filter((date) => date > maintenant)) - maintenant;
+  // Une minute au moins, une heure au plus (comme le profil « hours »). Passé
+  // l'heure de parution, `expire` oblige la visite suivante à relire la liste ;
+  // sous cinq minutes, Next sortirait la page du prérendu.
+  const secondes = attente / 1000;
+  const revalidate = Math.round(Math.min(3600, Math.max(60, secondes)));
+  cacheLife({ stale: 300, revalidate, expire: Math.round(Math.min(86400, Math.max(300, secondes + 60))) });
+
+  return publiees
+    .filter((_, i) => dates[i] <= maintenant)
+    .sort((a, b) => new Date(b.publieLe).getTime() - new Date(a.publieLe).getTime())
+    // Écrite avant sa parution programmée, une fiche n'est pas « mise à jour » pour autant.
+    .map((fiche) => (new Date(fiche.modifieLe) < new Date(fiche.publieLe) ? { ...fiche, modifieLe: fiche.publieLe } : fiche));
 }
 
-export async function getActualites(): Promise<Article[]> {
+/** Actualités parues, de la plus récente à la plus ancienne. */
+export async function getActualites(): Promise<Actualite[]> {
   "use cache";
   cacheTag(tags.actualites);
-  cacheLife("hours");
 
-  if (!apiIsConfigured) return actualitesMock;
-  return apiFetch<Article[]>("/actualites");
+  return parues(await lireContenu("actualites")).map(mapperActualite);
 }
 
-export async function getActualite(slug: string): Promise<Article | null> {
-  "use cache";
-  cacheTag(tags.actualites, `actualite:${slug}`);
-  cacheLife("hours");
+/** Une actualité parue, ou null. */
+export async function getActualite(slug: string): Promise<Actualite | null> {
+  return (await getActualites()).find((actu) => actu.slug === slug) ?? null;
+}
 
-  if (!apiIsConfigured) {
-    return actualitesMock.find((article) => article.slug === slug) ?? null;
-  }
-  return notFoundToNull(apiFetch<Article>(`/actualites/${slug}`));
+/** Articles parus du Journal, du plus récent au plus ancien, avec leur catégorie. */
+export async function getArticles(): Promise<Article[]> {
+  "use cache";
+  cacheTag(tags.articles, tags.categories);
+
+  const [fiches, categories] = await Promise.all([lireContenu("articles"), lireContenu("categories")]);
+  return parues(fiches).flatMap((fiche) => {
+    const categorie = categories.find((c) => c.id === fiche.categorie);
+    return categorie ? [mapperArticle(fiche, categorie)] : [];
+  });
+}
+
+/** Un article paru, ou null. L'adresse d'un article est unique dans tout le Journal. */
+export async function getArticle(slug: string): Promise<Article | null> {
+  return (await getArticles()).find((article) => article.slug === slug) ?? null;
+}
+
+/** Thèmes du Journal, dans l'ordre choisi par le club, même sans article. */
+export async function getCategories(): Promise<CategorieJournal[]> {
+  "use cache";
+  cacheTag(tags.categories);
+  cacheLife("days");
+
+  return lireContenu("categories");
+}
+
+/**
+ * Langues où le Journal et les actualités ont quelque chose à lire : le menu,
+ * l'accueil et le pied de page ne proposent que ce qui existe. Résumé à part,
+ * pour ne pas charger tous les textes sur chaque page.
+ */
+export async function getRubriquesEditoriales(): Promise<{ journal: Langue[]; actualites: Langue[] }> {
+  "use cache";
+  cacheTag(tags.articles, tags.categories, tags.actualites);
+
+  // Pas de `cacheLife` ici : la durée des deux listes s'applique, parutions programmées comprises.
+  const [articles, actualites] = await Promise.all([getArticles(), getActualites()]);
+  return {
+    journal: [...new Set(articles.flatMap(languesArticle))],
+    actualites: [...new Set(actualites.flatMap(languesActualite))],
+  };
 }
 
 /**

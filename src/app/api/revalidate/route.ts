@@ -2,7 +2,7 @@ import { revalidateTag } from "next/cache";
 
 /**
  * Webhook d'invalidation : l'API/CMS appelle cette route après une publication.
- *   POST /api/revalidate  { "tags": ["actualites", "actualite:mon-slug"] }
+ *   POST /api/revalidate  { "tags": ["actualites", "competitions"] }
  *   En-tête : x-revalidate-secret: $REVALIDATE_SECRET
  */
 export async function POST(request: Request) {

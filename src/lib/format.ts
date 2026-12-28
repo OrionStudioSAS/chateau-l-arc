@@ -63,3 +63,22 @@ const jourIsoFormatter = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Pa
 export function aujourdhuiAParis(): string {
   return jourIsoFormatter.format(new Date());
 }
+
+/**
+ * Un champ `datetime-local` n'a pas de fuseau : sans cela, « 18h00 » serait
+ * enregistré en UTC et reviendrait à 20h00 côté client.
+ */
+export const isoDepuisParis = (valeurLocale: string): string => {
+  const [date, heure = "00:00"] = valeurLocale.split("T");
+  const reference = new Date(`${date}T${heure}:00Z`);
+  const decalage =
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "Europe/Paris",
+      timeZoneName: "longOffset",
+    })
+      .formatToParts(reference)
+      .find((partie) => partie.type === "timeZoneName")
+      ?.value.replace("GMT", "") || "+00:00";
+
+  return `${date}T${heure}:00${decalage}`;
+};

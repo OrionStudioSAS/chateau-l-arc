@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 
 import { reseaux, site, urlItineraire } from "@/config/site";
 import { formulesJuniors, formulesPrestige } from "@/lib/academie";
-import type { CompetitionAvecEtat } from "@/lib/api/types";
+import type { Actualite, Article, CompetitionAvecEtat } from "@/lib/api/types";
 import { anneeAbonnements, type GrilleTarifs, type LigneTarif } from "@/lib/tarifs";
-import { infoLangue, LANGUE_PRINCIPALE, languesPubliees } from "@/lib/i18n/langues";
+import { infoLangue, LANGUE_PRINCIPALE, languesPubliees, type Langue } from "@/lib/i18n/langues";
 import { cheminLocal } from "@/lib/i18n/chemins";
 import { i18n } from "@/lib/i18n/serveur";
+import { cheminArticle, nombreMots, type versionArticle } from "@/lib/journal";
+import { texteBrut } from "@/components/ui/texte-riche";
 
 /**
  * SEO : métadonnées par page et données structurées (JSON-LD, schema.org).
@@ -26,6 +28,8 @@ export async function metadonnees({
   chemin,
   image = IMAGE_PARTAGE,
   indexable = true,
+  languesDisponibles,
+  article,
 }: {
   /** Titre court : le gabarit ajoute « | Château l'Arc Golf Club ». */
   titre?: string;
@@ -37,6 +41,10 @@ export async function metadonnees({
   image?: string;
   /** Faux : page encore en construction ou sans contenu propre (noindex, follow). */
   indexable?: boolean;
+  /** Langues où la page a un contenu ; par défaut, toutes celles du site. */
+  languesDisponibles?: Langue[];
+  /** Actualité : dates de parution et de modification (ISO). */
+  article?: { publieLe: string; modifieLe: string };
 }): Promise<Metadata> {
   // Titre, description et adresses dans la langue de la page ; les versions
   // des autres langues publiées sont déclarées en hreflang.
@@ -45,6 +53,7 @@ export async function metadonnees({
   const titreAbsoluLocal = titreAbsolu ? tr(titreAbsolu) : undefined;
   const descriptionLocale = tr(description);
   const adresse = cheminLocal(chemin, langue);
+  const versions = languesPubliees.filter((l) => !languesDisponibles || languesDisponibles.includes(l.code));
   const titrePartage = titreAbsoluLocal ?? `${titreLocal} | ${site.nomMarque}`;
   return {
     title: titreAbsoluLocal ? { absolute: titreAbsoluLocal } : titreLocal,
@@ -54,16 +63,18 @@ export async function metadonnees({
       ...(indexable
         ? {
             languages: {
-              ...Object.fromEntries(languesPubliees.map((l) => [l.code, cheminLocal(chemin, l.code)])),
+              ...Object.fromEntries(versions.map((l) => [l.code, cheminLocal(chemin, l.code)])),
               "x-default": cheminLocal(chemin, LANGUE_PRINCIPALE),
             },
           }
         : {}),
     },
     openGraph: {
-      type: "website",
+      ...(article
+        ? { type: "article" as const, publishedTime: article.publieLe, modifiedTime: article.modifieLe }
+        : { type: "website" as const }),
       locale: infoLangue(langue).locale,
-      alternateLocale: languesPubliees.filter((l) => l.code !== langue).map((l) => l.locale),
+      alternateLocale: versions.filter((l) => l.code !== langue).map((l) => l.locale),
       siteName: site.nomMarque,
       url: adresse,
       title: titrePartage,
@@ -201,6 +212,66 @@ export async function jsonLdCompetition(competition: CompetitionAvecEtat, descri
         }
       : {}),
   };
+}
+
+/** Actualité (NewsArticle), signée et publiée par le club. */
+export async function jsonLdActualite(actu: Actualite, version: { titre: string; langue: Langue }) {
+  const { lien } = await i18n();
+  const club = { "@type": "Organization", "@id": `${site.url}/#golf`, name: site.nomMarque, url: site.url };
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: version.titre,
+    inLanguage: version.langue,
+    datePublished: actu.publieLe,
+    dateModified: actu.modifieLe,
+    mainEntityOfPage: absolu(lien(`/actualites/${actu.slug}`)),
+    image: [absolu(actu.image?.url ?? IMAGE_PARTAGE)],
+    author: club,
+    publisher: { ...club, logo: { "@type": "ImageObject", url: absolu("/icons/icone-512.png") } },
+  };
+}
+
+/** Article du Journal : l'article lui-même et, s'il en a, ses questions fréquentes. */
+export async function jsonLdArticle(article: Article, version: ReturnType<typeof versionArticle>) {
+  const { lien } = await i18n();
+  const club = { "@type": "Organization", "@id": `${site.url}/#golf`, name: site.nomMarque, url: site.url };
+  const url = absolu(lien(cheminArticle(article)));
+  const questions = version.blocs.flatMap((bloc) =>
+    bloc.type === "faq" ? bloc.questions.filter((q) => q.question && q.reponse) : [],
+  );
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: version.titre,
+      description: version.chapo,
+      inLanguage: version.langue,
+      datePublished: article.publieLe,
+      dateModified: article.modifieLe,
+      mainEntityOfPage: url,
+      image: [absolu(article.image?.url ?? IMAGE_PARTAGE)],
+      wordCount: nombreMots(version.chapo, version.blocs),
+      ...(article.motsCles.length ? { keywords: article.motsCles } : {}),
+      author: version.auteur
+        ? { "@type": "Person", name: version.auteur.nom, ...(version.auteur.fonction ? { jobTitle: version.auteur.fonction } : {}) }
+        : club,
+      publisher: { ...club, logo: { "@type": "ImageObject", url: absolu("/icons/icone-512.png") } },
+    },
+    ...(questions.length
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: questions.map((q) => ({
+              "@type": "Question",
+              name: q.question,
+              acceptedAnswer: { "@type": "Answer", text: texteBrut(q.reponse) },
+            })),
+          },
+        ]
+      : []),
+  ];
 }
 
 /** Le golf, réduit à son identifiant : les pages Tarifs et Académie y rattachent leurs offres. */

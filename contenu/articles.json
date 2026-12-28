@@ -6,7 +6,13 @@
     "titre": "Débuter le golf près d'Aix-en-Provence : par où commencer ?",
     "chapo": "Envie de débuter le golf près d'Aix sans savoir par quel bout le prendre ? Premier cours, budget, matériel, passage sur le parcours : voici les étapes, dans l'ordre.",
     "auteur": null,
-    "image": null,
+    "image": {
+      "url": "/fichiers/articles/debuter-le-golf-pres-d-aix-en-provence-1798459860826-1-1600.jpg",
+      "alt": "Balles de practice jaunes au bord du tapis, avec la montagne Sainte-Victoire à l'horizon",
+      "legende": "Au practice, face à la Sainte-Victoire.",
+      "width": 1276,
+      "height": 876
+    },
     "blocs": [
       {
         "id": "879eb536",
@@ -100,6 +106,17 @@
         "texte": "Pour jouer les 18 trous du Château l'Arc, il faut présenter une carte verte ou un index. La carte verte montre que vous savez jouer seul, en sécurité et sans ralentir les autres. En cours réguliers, la Fédération compte une trentaine d'heures, réparties sur six mois environ.\n\nPour vos premières parties, choisissez 9 trous et partez d'un repère avancé. Le club a des départs orange sur les trous 1 à 9 : 1 320 m en tout, contre 3 017 m depuis les départs blancs. Vous toucherez les greens en moins de coups et vous vous amuserez davantage. Les distances de chaque trou sont sur la page [Le parcours](/le-parcours)."
       },
       {
+        "id": "4bb86c36",
+        "type": "image",
+        "image": {
+          "url": "/fichiers/articles/debuter-le-golf-pres-d-aix-en-provence-1798459860826-2-1600.jpg",
+          "alt": "Un joueur termine son swing sur un départ bordé de pins, face à la Sainte-Victoire",
+          "width": 1020,
+          "height": 679
+        },
+        "legende": "Un départ du parcours, face à la Sainte-Victoire."
+      },
+      {
         "id": "b574ca63",
         "type": "lien",
         "article": "cdf4d657-431a-42bb-998a-54dac3688e9c"
@@ -159,7 +176,7 @@
     "descriptionGoogle": "Premier cours, prix, matériel, carte verte : comment débuter le golf près d'Aix, à l'Académie du Château l'Arc à Fuveau, dès 4 ans.",
     "statut": "brouillon",
     "publieLe": null,
-    "modifieLe": "2026-12-28T12:05:08.376Z",
+    "modifieLe": "2026-12-28T12:11:01.000Z",
     "traductions": {}
   },
   {
@@ -169,7 +186,13 @@
     "titre": "Carte verte de golf : se préparer et réussir le test",
     "chapo": "La carte verte de golf montre que vous savez jouer seul sur un parcours, sans danger et sans retarder les autres. Voici ce qui vous attend le jour du test, le nombre de points à obtenir et de quoi bien vous entraîner.",
     "auteur": null,
-    "image": null,
+    "image": {
+      "url": "/fichiers/articles/carte-verte-golf-preparer-reussir-le-test-1798459860826-1-1600.jpg",
+      "alt": "Deux drapeaux et un bunker devant la façade ocre du Château l'Arc, entre de grands pins parasols",
+      "legende": "",
+      "width": 1600,
+      "height": 858
+    },
     "blocs": [
       {
         "id": "c157c0da",
@@ -272,6 +295,17 @@
         "texte": "Faites le calcul : les règles, le comportement, le putting et le petit jeu pèsent 40 points sur 60. Des départs un peu courts ne vous feront pas échouer si vous êtes solide autour du green."
       },
       {
+        "id": "f7ffb868",
+        "type": "image",
+        "image": {
+          "url": "/fichiers/articles/carte-verte-golf-preparer-reussir-le-test-1798459860826-3-1600.jpg",
+          "alt": "Un joueur sort une balle d'un bunker dans un nuage de sable",
+          "width": 1020,
+          "height": 679
+        },
+        "legende": "La sortie de bunker vaut 5 points sur 60."
+      },
+      {
         "id": "eab2b5fc",
         "type": "titre",
         "niveau": 3,
@@ -303,6 +337,17 @@
         "id": "f4b539d4",
         "type": "texte",
         "texte": "Reprenez les distances du test :\n\n- **Sur le putting-green**, posez dix balles à 1 m du trou et comptez celles qui rentrent. Puis dix balles à 10 m, à arrêter à moins de 1 m.\n- **Sur le green d'approche**, entouré de bunkers, enchaînez approches roulées, approches levées et sorties de bunker.\n- **Au practice**, choisissez une zone de 30 à 40 m de large et visez-la dix fois de suite avec le même club. Le seau de balles est à 4 €.\n\nNotez vos résultats d'une séance à l'autre. Le jour où vous dépassez régulièrement la moitié des points, parlez du test à votre enseignant."
+      },
+      {
+        "id": "4765e4b9",
+        "type": "image",
+        "image": {
+          "url": "/fichiers/articles/carte-verte-golf-preparer-reussir-le-test-1798459860826-2-1600.jpg",
+          "alt": "Un joueur putte sur un green, sous de grands arbres",
+          "width": 1020,
+          "height": 679
+        },
+        "legende": "Au putting, les dix points du test se jouent à 1 m et à 10 m du trou."
       },
       {
         "id": "6a436b32",
@@ -353,7 +398,7 @@
     "descriptionGoogle": "Épreuves, barème, règles à connaître, heures de cours : comment préparer et réussir votre carte verte de golf au Château l'Arc, près d'Aix.",
     "statut": "brouillon",
     "publieLe": null,
-    "modifieLe": "2026-12-28T12:05:08.378Z",
+    "modifieLe": "2026-12-28T12:11:01.000Z",
     "traductions": {}
   },
   {
@@ -363,7 +408,13 @@
     "titre": "Jouer au golf avec le mistral : le parcours trou par trou",
     "chapo": "Un jour de mistral, le golf ne se joue plus avec les mêmes clubs. Voici les trous du Château l'Arc où le vent souffle de face, ceux où il vous pousse, et comment adapter votre jeu.",
     "auteur": null,
-    "image": null,
+    "image": {
+      "url": "/fichiers/articles/jouer-au-golf-avec-le-mistral-1798459860826-1-1600.jpg",
+      "alt": "Un drapeau flotte au vent sur un green entouré de pins, avec la Sainte-Victoire au fond",
+      "legende": "",
+      "width": 1600,
+      "height": 1067
+    },
     "blocs": [
       {
         "id": "47499673",
@@ -380,6 +431,17 @@
         "id": "8c68f96f",
         "type": "texte",
         "texte": "Le mistral souffle du nord dans la vallée du Rhône, puis tourne au nord-ouest dans la région de Marseille. Météo-France lui donne une vitesse moyenne d'environ 50 km/h, avec des rafales de 80 à 100 km/h. Il est souvent plus fort en hiver et au printemps, dure parfois plusieurs jours et s'accompagne en général d'un grand soleil.\n\nSur le parcours, la Sainte-Victoire indique le nord. Quand vous la regardez, le mistral arrive devant vous, sur votre gauche. Ce repère suffit pour savoir, à chaque départ, si le vent vous aide ou vous freine.\n\nPour juger sa force, regardez la cime des pins plutôt que le drapeau : votre balle vole plus près des cimes que du trou."
+      },
+      {
+        "id": "cb8d07cb",
+        "type": "image",
+        "image": {
+          "url": "/fichiers/articles/jouer-au-golf-avec-le-mistral-1798459860826-2-1600.jpg",
+          "alt": "Un fairway bordé d'arbres s'ouvre sur la montagne Sainte-Victoire",
+          "width": 1600,
+          "height": 1000
+        },
+        "legende": "Face à la Sainte-Victoire, le mistral arrive devant vous, sur la gauche."
       },
       {
         "id": "b2499448",
@@ -464,6 +526,17 @@
         "texte": "Il mesure 176 m des jaunes, face à la Sainte-Victoire, avec un green à fortes pentes. Avec 30 km/h de vent, il se joue comme un coup de 200 m. Si cette distance n'est pas dans votre sac, visez court, devant le green, et comptez sur votre approche."
       },
       {
+        "id": "e2b3fa26",
+        "type": "image",
+        "image": {
+          "url": "/fichiers/articles/jouer-au-golf-avec-le-mistral-1798459860826-3-1600.jpg",
+          "alt": "Le green du trou 14 et ses deux bunkers, entre les pins, face à la Sainte-Victoire",
+          "width": 1600,
+          "height": 1067
+        },
+        "legende": "Le green du 14 et ses deux bunkers."
+      },
+      {
         "id": "cbca6996",
         "type": "titre",
         "niveau": 3,
@@ -473,6 +546,17 @@
         "id": "b8c1fca4",
         "type": "texte",
         "texte": "Le dernier par 5 se joue contre le vent et le lac entoure une grande partie du green. Si votre deuxième coup vous laisse trop loin, posez la balle avant l'eau. Vous finirez avec un club que vous maîtrisez."
+      },
+      {
+        "id": "75ffc0ba",
+        "type": "image",
+        "image": {
+          "url": "/fichiers/articles/jouer-au-golf-avec-le-mistral-1798459860826-4-1600.jpg",
+          "alt": "Le green du trou 18, bordé par le lac, avec la Sainte-Victoire au fond",
+          "width": 1600,
+          "height": 1067
+        },
+        "legende": "Le green du 18, avec le lac à gauche et derrière."
       },
       {
         "id": "c1629346",
@@ -568,7 +652,7 @@
     "descriptionGoogle": "Vent de face, dans le dos ou de travers : comment jouer au golf avec le mistral sur les 18 trous du Château l'Arc, et quel club choisir.",
     "statut": "brouillon",
     "publieLe": null,
-    "modifieLe": "2026-12-28T12:05:08.378Z",
+    "modifieLe": "2026-12-28T12:11:01.000Z",
     "traductions": {}
   }
 ]

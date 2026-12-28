@@ -151,7 +151,8 @@ export function ExplorerParcours() {
                 ) : null}
 
                 <ul className="mt-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3">
-                  {REPERES.map((repere) => (
+                  {/* Un repère sans départ sur ce trou (orange, trous 10 à 18) n'est pas affiché. */}
+                  {REPERES.filter((repere) => trou.distances[repere.cle] !== null).map((repere) => (
                     <li
                       key={repere.cle}
                       className="flex flex-col items-center gap-2 rounded-lg bg-white px-3 py-3 sm:px-4"

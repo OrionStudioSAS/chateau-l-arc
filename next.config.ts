@@ -51,6 +51,8 @@ const nextConfig: NextConfig = {
   },
   // Modèle de cache Next 16 : « use cache » + cacheLife/cacheTag (cf. src/lib/api).
   cacheComponents: true,
+  // Garde le préchargement des liens tel qu'avant Next 16.5 (l'option doit être fixée).
+  partialPrefetching: false,
   // Liens internes vérifiés à la compilation.
   typedRoutes: true,
   experimental: {

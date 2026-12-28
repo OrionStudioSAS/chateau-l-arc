@@ -8,6 +8,7 @@ import { ArtDeVivre } from "@/components/sections/art-de-vivre";
 import { AvisGoogle } from "@/components/sections/avis-google";
 import { ChiffresCles } from "@/components/sections/chiffres-cles";
 import { CompetitionsApercu } from "@/components/sections/competitions-apercu";
+import { JournalApercu } from "@/components/sections/journal-apercu";
 import { Partenaires } from "@/components/sections/partenaires";
 import { ParcoursSignature } from "@/components/sections/parcours-signature";
 import { Presentation } from "@/components/sections/presentation";
@@ -78,6 +79,8 @@ export default async function Page() {
       <TarifsApercu grille={grille} />
 
       {estPagePubliqueVisible("/competitions") && <CompetitionsApercu />}
+
+      <JournalApercu />
 
       <ArtDeVivre />
 

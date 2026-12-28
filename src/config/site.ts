@@ -118,41 +118,49 @@ export const liensInstitutionnels: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** Journal et actualités : proposés dès qu'ils ont un premier contenu paru (cf. `getRubriquesEditoriales`). */
+export const lienJournal: NavItem = { label: "Journal", href: "/journal" };
+export const lienActualites: NavItem = { label: "Actualités", href: "/actualites" };
+
 export const liensLegaux: NavItem[] = [
   { label: "Mentions légales", href: "/mentions-legales" },
   { label: "Politique de confidentialité", href: "/politique-de-confidentialite" },
 ];
 
-/** Accueils affichés en pied de page : un seul numéro, celui du golf. */
+/**
+ * Accueils affichés en pied de page : un seul numéro, celui du golf.
+ * Horaires repris de la fiche Google du club (décembre 2026). Sans `horaires`,
+ * la ligne n'est pas affichée.
+ */
 const TELEPHONE_INTERNATIONAL = "+33 4 42 29 83 41";
 
-export const servicesContact = [
-  { nom: "Accueil golf", horaires: "Lundi - Dimanche | 12h-1h", telephone: TELEPHONE_INTERNATIONAL },
-  {
-    nom: "Bar / Restaurant",
-    horaires: "Lundi - Dimanche | 12h-1h",
-    telephone: TELEPHONE_INTERNATIONAL,
-  },
-  { nom: "Pro-shop", horaires: "Lundi - Dimanche | 12h-1h", telephone: TELEPHONE_INTERNATIONAL },
+export const servicesContact: { nom: string; horaires?: string; telephone: string }[] = [
+  { nom: "Accueil golf", horaires: "Lundi - Dimanche | 8h-18h", telephone: TELEPHONE_INTERNATIONAL },
+  { nom: "Bar / Restaurant", horaires: "Lundi - Dimanche | 8h-18h", telephone: TELEPHONE_INTERNATIONAL },
+  { nom: "Pro-shop", horaires: "Lundi - Dimanche | 8h-18h", telephone: TELEPHONE_INTERNATIONAL },
 ];
 
 /** Pages publiques existantes (statistiques et ciblage de la pop-up dans le back-office). */
 export const routesPubliques: NavItem[] = [
   ...headerNav,
   { label: "Résultats des compétitions", href: "/competitions/resultats" },
-  { label: "Actualités", href: "/actualites" },
+  lienJournal,
+  lienActualites,
   { label: "FAQ", href: "/faq" },
 ];
 
 /**
  * Pages dont la première section est sombre : l'en-tête y est transparent
- * tant que la page n'a pas défilé. Partout ailleurs il reste blanc.
+ * tant que la page n'a pas défilé. Partout ailleurs il reste blanc. Les
+ * thèmes du Journal s'y ajoutent (cf. EnTeteSite).
  */
 export const routesHeroSombre: string[] = [
   "/",
   "/le-parcours",
   "/histoire",
   "/competitions",
+  "/journal",
+  "/actualites",
   "/tarifs",
   "/academie",
   "/faq",

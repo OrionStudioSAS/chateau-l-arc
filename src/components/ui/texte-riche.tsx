@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
  */
 const lienSur = (url: string) => /^(\/(?!\/)|https?:\/\/|tel:|mailto:)/i.test(url);
 
-function enLigne(texte: string): React.ReactNode[] {
+function enLigne(texte: string, lien: (href: string) => string): React.ReactNode[] {
   const morceaux: React.ReactNode[] = [];
   const motif = /\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
   let dernier = 0;
@@ -25,7 +25,7 @@ function enLigne(texte: string): React.ReactNode[] {
       morceaux.push(
         <a
           key={cle}
-          href={trouve[4]}
+          href={lien(trouve[4])}
           {...(externe ? { target: "_blank", rel: "noopener" } : {})}
           className="underline underline-offset-4"
         >
@@ -62,18 +62,30 @@ function blocs(source: string): Bloc[] {
   return resultat.filter((b) => b.lignes.length > 0);
 }
 
-export function TexteRiche({ source, className }: { source: string; className?: string }) {
+export function TexteRiche({
+  source,
+  className,
+  titres: Titre = "h3",
+  lien = (href) => href,
+}: {
+  source: string;
+  className?: string;
+  /** Niveau des titres « ### », selon ce qui les précède dans la page. */
+  titres?: "h2" | "h3";
+  /** Adresse d'une page du site dans la langue affichée (`lien` d'i18n). */
+  lien?: (href: string) => string;
+}) {
   return (
     <div className={cn("space-y-4", className)}>
       {blocs(source).map((bloc, i) =>
         bloc.type === "titre" ? (
-          <h3 key={i} className="font-semibold">
-            {enLigne(bloc.lignes[0])}
-          </h3>
+          <Titre key={i} className="font-semibold">
+            {enLigne(bloc.lignes[0], lien)}
+          </Titre>
         ) : bloc.type === "liste" ? (
           <ul key={i} className="list-disc space-y-1 pl-5">
             {bloc.lignes.map((ligne, j) => (
-              <li key={j}>{enLigne(ligne)}</li>
+              <li key={j}>{enLigne(ligne, lien)}</li>
             ))}
           </ul>
         ) : (
@@ -81,7 +93,7 @@ export function TexteRiche({ source, className }: { source: string; className?: 
             {bloc.lignes.map((ligne, j) => (
               <Fragment key={j}>
                 {j > 0 ? <br /> : null}
-                {enLigne(ligne)}
+                {enLigne(ligne, lien)}
               </Fragment>
             ))}
           </p>

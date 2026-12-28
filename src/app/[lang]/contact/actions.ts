@@ -2,9 +2,11 @@
 
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
+import { after } from "next/server";
 
 import { getGrilleTarifs } from "@/lib/api/content";
 import { formulesJuniors, formulesPrestige } from "@/lib/academie";
+import { alerterNouvelleDemande } from "@/lib/alerte-demande";
 import { LONGUEUR_MAX_MESSAGE, typesDemande, type Demande, type TypeDemande } from "@/lib/demandes";
 import { demandesDisponibles, enregistrerDemande, envoiAutorise } from "@/lib/demandes-stockage";
 import { euros } from "@/lib/tarifs";
@@ -218,7 +220,7 @@ export async function envoyerDemande(envoi: EnvoiDemande): Promise<ResultatEnvoi
       return { ok: false, message: tr("Trop de demandes envoyées depuis votre connexion. Réessayez dans une heure.") };
     }
 
-    await enregistrerDemande({
+    const demande: Demande = {
       id: randomUUID(),
       type,
       etiquette: contenu.etiquette,
@@ -236,7 +238,12 @@ export async function envoyerDemande(envoi: EnvoiDemande): Promise<ResultatEnvoi
       message,
       details: contenu.details,
       newsletter: Boolean(envoi.newsletter),
-    });
+    };
+    await enregistrerDemande(demande);
+
+    // Après la réponse au visiteur : un e-mail en panne ne doit ni le faire
+    // attendre, ni faire échouer une demande déjà enregistrée.
+    after(() => alerterNouvelleDemande(demande));
   } catch (erreur) {
     console.error("Enregistrement de la demande impossible", erreur);
     return { ok: false, message: `${tr("L'envoi a échoué. Réessayez dans un instant ou appelez l'accueil au")} 04 42 29 83 41.` };

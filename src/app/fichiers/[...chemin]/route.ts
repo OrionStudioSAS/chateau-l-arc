@@ -3,16 +3,11 @@ import path from "node:path";
 
 import { depotConfigure, lireBinaire } from "@/lib/contenu/depot";
 import { DOSSIER_FICHIERS } from "@/lib/contenu/stockage";
-
-const TYPES: Record<string, string> = {
-  pdf: "application/pdf",
-  jpg: "image/jpeg",
-  png: "image/png",
-  webp: "image/webp",
-};
+import { TYPES_FICHIERS } from "@/lib/contenu/types-fichiers";
 
 /**
- * Fichiers déposés depuis le back-office (PDF de résultats, affiches), stockés
+ * Fichiers déposés depuis le back-office (PDF, affiches, images et
+ * documents des actualités), stockés
  * dans contenu/fichiers/ du dépôt. Ils sont lus sur GitHub, donc en ligne dès
  * le commit, sans attendre de redéploiement. Les noms étant horodatés, un
  * fichier ne change jamais : le CDN le garde aussi longtemps que possible.
@@ -21,8 +16,10 @@ export async function GET(_requete: Request, ctx: RouteContext<"/fichiers/[...ch
   const { chemin } = await ctx.params;
   const extension = chemin.at(-1)?.split(".").pop()?.toLowerCase() ?? "";
 
+  const type = Object.hasOwn(TYPES_FICHIERS, extension) ? TYPES_FICHIERS[extension] : null;
+
   if (
-    !TYPES[extension] ||
+    !type ||
     chemin.some((segment) => !/^[a-z0-9][a-z0-9._-]*$/i.test(segment) || segment.includes(".."))
   ) {
     return new Response("Introuvable", { status: 404 });
@@ -43,7 +40,9 @@ export async function GET(_requete: Request, ctx: RouteContext<"/fichiers/[...ch
 
   return new Response(new Uint8Array(contenu), {
     headers: {
-      "Content-Type": TYPES[extension],
+      "Content-Type": type.mime,
+      // Word, Excel : téléchargés, jamais ouverts dans la page.
+      ...(type.telecharge ? { "Content-Disposition": "attachment" } : {}),
       "Cache-Control": "public, max-age=31536000, immutable",
       "X-Content-Type-Options": "nosniff",
     },

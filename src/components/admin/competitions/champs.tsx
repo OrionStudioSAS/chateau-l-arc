@@ -214,10 +214,23 @@ export function EditeurTexte({
   id,
   valeur,
   onChange,
+  exemple = "Formule, déroulé de la journée, remise des prix…",
+  longueurMax = 3000,
+  lignes = 6,
+  autoHauteur = false,
+  titres = true,
 }: {
   id: string;
   valeur: string;
   onChange: (valeur: string) => void;
+  /** Texte grisé affiché tant que le champ est vide. */
+  exemple?: string;
+  longueurMax?: number;
+  lignes?: number;
+  /** La zone grandit avec le texte au lieu de défiler. */
+  autoHauteur?: boolean;
+  /** Faux : pas de titres dans le texte (articles, où ce sont des blocs à part). */
+  titres?: boolean;
 }) {
   const zone = useRef<HTMLTextAreaElement>(null);
 
@@ -256,17 +269,19 @@ export function EditeurTexte({
   return (
     <div className="overflow-hidden rounded-lg border border-neutral-200 focus-within:border-club-600 focus-within:ring-2 focus-within:ring-club-600/15">
       <div className="flex items-center gap-0.5 border-b border-neutral-200 bg-neutral-50 px-1.5 py-1">
-        <select
-          aria-label="Style du paragraphe"
-          value=""
-          onChange={(e) => {
-            if (e.target.value) prefixer(e.target.value === "titre" ? "### " : "");
-          }}
-          className="mr-1 rounded bg-transparent px-1.5 py-1 text-[13px] font-medium text-neutral-700 outline-none hover:bg-neutral-200/70"
-        >
-          <option value="">Paragraphe</option>
-          <option value="titre">Titre</option>
-        </select>
+        {titres ? (
+          <select
+            aria-label="Style du paragraphe"
+            value=""
+            onChange={(e) => {
+              if (e.target.value) prefixer(e.target.value === "titre" ? "### " : "");
+            }}
+            className="mr-1 rounded bg-transparent px-1.5 py-1 text-[13px] font-medium text-neutral-700 outline-none hover:bg-neutral-200/70"
+          >
+            <option value="">Paragraphe</option>
+            <option value="titre">Titre</option>
+          </select>
+        ) : null}
         <button type="button" aria-label="Gras" onClick={() => entourer("**")} className={cn(bouton, "font-bold")}>
           <span className="block size-4 text-center text-[14px] leading-4">B</span>
         </button>
@@ -293,10 +308,13 @@ export function EditeurTexte({
         id={id}
         value={valeur}
         onChange={(e) => onChange(e.target.value)}
-        rows={6}
-        maxLength={3000}
-        placeholder="Formule, déroulé de la journée, remise des prix…"
-        className="block w-full resize-y px-3 py-2.5 text-[14px] leading-relaxed text-neutral-900 outline-none placeholder:text-neutral-400"
+        rows={lignes}
+        maxLength={longueurMax}
+        placeholder={exemple}
+        className={cn(
+          "block w-full px-3 py-2.5 text-[14px] leading-relaxed text-neutral-900 outline-none placeholder:text-neutral-400",
+          autoHauteur ? "field-sizing-content max-h-none resize-none" : "resize-y",
+        )}
       />
     </div>
   );

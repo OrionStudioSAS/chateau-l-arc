@@ -11,14 +11,106 @@ export type Image = {
   height?: number;
 };
 
-export type Article = {
+/** Fichier à télécharger joint à une actualité (PDF, Word, Excel, image). */
+export type FichierJoint = {
+  url: string;
+  /** Nom affiché, sans extension. */
+  nom: string;
+  /** En octets. */
+  taille: number;
+};
+
+/** Actualité du club : un titre, un texte, une image et un fichier joint. */
+export type Actualite = {
+  id: string;
   slug: string;
   titre: string;
-  chapo: string;
-  contenuHtml: string;
+  /** Texte enrichi du back-office (cf. TexteRiche). */
+  texte: string;
   publieLe: string; // ISO 8601
-  categorie?: string;
-  image?: Image;
+  modifieLe: string; // ISO 8601
+  image?: Required<Image>;
+  fichier?: FichierJoint;
+  /** Versions traduites, par code de langue. */
+  traductions: Record<string, { titre: string; texte: string }>;
+};
+
+/** Signature d'un article. Sans auteur, il est signé par le club. */
+export type AuteurArticle = {
+  nom: string;
+  fonction: string;
+  /** Présentation en fin d'article ; vide : pas de bloc « À propos de l'auteur ». */
+  bio: string;
+};
+
+/**
+ * Contenu d'un article : une suite de blocs. `id` relie chaque bloc à sa
+ * traduction. Les textes acceptent la mise en forme de TexteRiche là où
+ * c'est précisé.
+ */
+export type BlocArticle = { id: string } & (
+  | { type: "titre"; niveau: 2 | 3; texte: string }
+  /** Texte enrichi. */
+  | { type: "texte"; texte: string }
+  | { type: "image"; image: Required<Image> | null; legende: string }
+  /** Encadré de résumé : un point par ligne. */
+  | { type: "essentiel"; texte: string }
+  | { type: "conseil"; texte: string; nom: string; fonction: string }
+  /** La première ligne porte les en-têtes. */
+  | { type: "tableau"; lignes: string[][]; legende: string }
+  /** Réponses en texte enrichi. */
+  | { type: "faq"; questions: { question: string; reponse: string }[] }
+  | { type: "bouton"; titre: string; libelle: string; lien: string }
+  /** « À lire aussi » : identifiant d'un autre article. */
+  | { type: "lien"; article: string }
+  | { type: "fichier"; fichier: FichierJoint | null }
+);
+
+export type TraductionArticle = {
+  titre: string;
+  chapo: string;
+  imageAlt: string;
+  imageLegende: string;
+  /** Fonction de l'auteur (« State-qualified instructor »). */
+  fonction: string;
+  bio: string;
+  titreGoogle: string;
+  descriptionGoogle: string;
+  /** Blocs traduits, par identifiant du bloc français. */
+  blocs: Record<string, BlocArticle>;
+};
+
+/** Thème du Journal : une page qui liste ses articles. */
+export type CategorieJournal = {
+  id: string;
+  slug: string;
+  nom: string;
+  description: string;
+  titreGoogle: string;
+  descriptionGoogle: string;
+  traductions: Record<string, { nom: string; description: string; titreGoogle: string; descriptionGoogle: string }>;
+};
+
+/** Article paru du Journal. */
+export type Article = {
+  id: string;
+  slug: string;
+  categorie: CategorieJournal;
+  titre: string;
+  chapo: string;
+  auteur: AuteurArticle | null;
+  image: (Required<Image> & { legende: string }) | null;
+  blocs: BlocArticle[];
+  motsCles: string[];
+  /** Article mis en avant en haut du Journal (un seul). */
+  alaUne: boolean;
+  /** Guide de référence de sa catégorie (un seul par catégorie). */
+  pilier: boolean;
+  titreGoogle: string;
+  descriptionGoogle: string;
+  publieLe: string; // ISO 8601
+  modifieLe: string; // ISO 8601
+  traductions: Record<string, TraductionArticle>;
 };
 
 export type StatutCompetition = "brouillon" | "publie";

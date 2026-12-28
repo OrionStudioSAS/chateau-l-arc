@@ -3,11 +3,15 @@ import { Lien as Link } from "@/components/ui/lien";
 import { CarteDomaine } from "@/components/layout/carte-domaine";
 import { LiensReseaux } from "@/components/layout/liens-reseaux";
 import {
+  lienActualites,
+  lienJournal,
   liensInstitutionnels,
   liensLegaux,
   servicesContact,
   site,
 } from "@/config/site";
+import { getRubriquesEditoriales } from "@/lib/api/content";
+import { cn } from "@/lib/cn";
 import { i18n } from "@/lib/i18n/serveur";
 import { TAILLE_PLEINE_LARGEUR, variablesPleineLargeur } from "@/lib/titre-pleine-largeur";
 
@@ -17,7 +21,12 @@ const lienPied =
 const telSansEspaces = (numero: string) => numero.replace(/[^+\d]/g, "");
 
 export async function SiteFooter() {
-  const { tr } = await i18n();
+  const [{ tr, langue }, rubriques] = await Promise.all([i18n(), getRubriquesEditoriales()]);
+  const editorial = [
+    ...(rubriques.journal.includes(langue) ? [lienJournal] : []),
+    ...(rubriques.actualites.includes(langue) ? [lienActualites] : []),
+  ];
+  const liens = [...liensInstitutionnels, ...editorial, ...liensLegaux];
   return (
     // Même cadre blanc que l'encart « Rejoignez le club » : le pied de page
     // est en retrait des bords de l'écran. Sa marge haute le sépare aussi de
@@ -40,9 +49,14 @@ export async function SiteFooter() {
                 classeLien="bg-sauge-200 text-club-950 hover:bg-sable-50"
               />
 
-              {/* Deux colonnes de quatre liens, remplies de haut en bas. */}
-              <ul className="mt-6 grid grid-flow-col grid-cols-[auto_auto] grid-rows-[repeat(4,auto)] justify-start gap-x-8 gap-y-3 sm:gap-x-12 lg:gap-x-8">
-                {[...liensInstitutionnels, ...liensLegaux].map((lien) => (
+              {/* Deux colonnes de liens (cinq rangées avec le Journal ou les actualités), remplies de haut en bas. */}
+              <ul
+                className={cn(
+                  "mt-6 grid grid-flow-col grid-cols-[auto_auto] justify-start gap-x-8 gap-y-3 sm:gap-x-12 lg:gap-x-8",
+                  editorial.length ? "grid-rows-[repeat(5,auto)]" : "grid-rows-[repeat(4,auto)]",
+                )}
+              >
+                {liens.map((lien) => (
                   <li key={lien.label}>
                     <Link href={lien.href} className={lienPied}>
                       {tr(lien.label)}
@@ -61,9 +75,11 @@ export async function SiteFooter() {
                   className="rounded-sm border border-sable-50/25 px-5 py-4 sm:py-5"
                 >
                   <p className="text-[19px] font-semibold">{tr(service.nom)}</p>
-                  <p className="mt-2 text-[15px] text-sable-50/85 sm:mt-4">
-                    {tr(service.horaires)}
-                  </p>
+                  {service.horaires ? (
+                    <p className="mt-2 text-[15px] text-sable-50/85 sm:mt-4">
+                      {tr(service.horaires)}
+                    </p>
+                  ) : null}
                   <p className="mt-2 text-[15px] text-sable-50/85 sm:mt-4">
                     <a
                       href={`tel:${telSansEspaces(service.telephone)}`}

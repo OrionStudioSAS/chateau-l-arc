@@ -45,7 +45,7 @@ const groupes: AdminNavGroupe[] = [
       { label: "Bandeau d'information", href: "/admin/bandeau", icone: "bandeau" },
       { label: "Pop-up marketing", href: "/admin/popup-marketing", icone: "megaphone" },
       { label: "Pages", href: "/admin/pages", icone: "page" },
-      { label: "Blog", href: "/admin/blog", icone: "livre" },
+      { label: "Blog & Actus", href: "/admin/blog", icone: "livre" },
     ],
   },
   {
@@ -71,7 +71,6 @@ export const adminNavPied: AdminNavItem[] = [
 
 /** Rubriques sans écran pour l'instant : servies par admin/[rubrique]. */
 export const rubriquesAVenir: Record<string, { titre: string; description: string }> = {
-  blog: { titre: "Blog", description: "Actualités et articles du club." },
   "orion-faq": { titre: "Orion FAQ", description: "Questions fréquentes du centre d'aide." },
   "orion-reviews": {
     titre: "Orion Reviews",

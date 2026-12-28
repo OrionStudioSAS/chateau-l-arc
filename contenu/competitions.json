@@ -24,7 +24,7 @@
     "categorie": "club",
     "ouverteVisiteurs": true,
     "vainqueurs": null,
-    "statut": "publie",
+    "statut": "brouillon",
     "resultatsUrl": null,
     "resultatsPublies": false
   },
@@ -53,7 +53,7 @@
     "categorie": "club",
     "ouverteVisiteurs": true,
     "vainqueurs": null,
-    "statut": "publie",
+    "statut": "brouillon",
     "resultatsUrl": null,
     "resultatsPublies": false
   },
@@ -82,7 +82,7 @@
     "categorie": "club",
     "ouverteVisiteurs": true,
     "vainqueurs": null,
-    "statut": "publie",
+    "statut": "brouillon",
     "resultatsUrl": null,
     "resultatsPublies": false
   },
@@ -111,7 +111,7 @@
     "categorie": "grand-prix",
     "ouverteVisiteurs": false,
     "vainqueurs": null,
-    "statut": "publie",
+    "statut": "brouillon",
     "resultatsUrl": null,
     "resultatsPublies": false
   },
@@ -140,7 +140,7 @@
     "categorie": "seniors",
     "ouverteVisiteurs": true,
     "vainqueurs": null,
-    "statut": "publie",
+    "statut": "brouillon",
     "resultatsUrl": null,
     "resultatsPublies": false
   },

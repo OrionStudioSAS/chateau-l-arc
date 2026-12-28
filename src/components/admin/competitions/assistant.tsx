@@ -23,6 +23,7 @@ import {
   SUGGESTIONS_CATEGORIES,
   type BrouillonCompetition,
 } from "@/lib/admin/brouillon-competition";
+import { depuis, reduireImage } from "@/lib/admin/navigateur";
 import { libellesCategorie } from "@/lib/competitions";
 import { cn } from "@/lib/cn";
 import type { CategorieCompetition } from "@/lib/api/types";
@@ -34,30 +35,6 @@ const TAILLE_MAX_REGLEMENT = 2 * 1024 * 1024;
 /** Confirmation commune au bouton de la liste et à celui de l'assistant. */
 export const questionSuppression = (nom: string) =>
   `Supprimer « ${nom} » ? Ses fichiers (affiche, règlement, résultats) seront retirés du site. C'est définitif.`;
-
-/** Réduit l'affiche à 1600 px de côté (JPEG) : envoi rapide, sous la limite de Vercel. */
-async function reduireImage(fichier: File): Promise<{ fichier: File; largeur: number; hauteur: number }> {
-  const image = await createImageBitmap(fichier);
-  const echelle = Math.min(1, 1600 / Math.max(image.width, image.height));
-  const largeur = Math.round(image.width * echelle);
-  const hauteur = Math.round(image.height * echelle);
-  const toile = document.createElement("canvas");
-  toile.width = largeur;
-  toile.height = hauteur;
-  toile.getContext("2d")?.drawImage(image, 0, 0, largeur, hauteur);
-  const blob = await new Promise<Blob | null>((ok) => toile.toBlob(ok, "image/jpeg", 0.85));
-  if (!blob) throw new Error("Image illisible");
-  const nom = fichier.name.replace(/\.[^.]+$/, "") + ".jpg";
-  return { fichier: new File([blob], nom, { type: "image/jpeg" }), largeur, hauteur };
-}
-
-function depuis(date: number | null, maintenant: number): string {
-  if (!date) return "";
-  const s = Math.max(0, Math.round((maintenant - date) / 1000));
-  if (s < 60) return `il y a ${s} s`;
-  const min = Math.round(s / 60);
-  return min < 60 ? `il y a ${min} min` : "il y a plus d'une heure";
-}
 
 type Pieces = {
   affiche: { fichier: File; apercu: string; largeur: number; hauteur: number } | null;
@@ -214,7 +191,7 @@ export function AssistantCompetition({
   const choisirAffiche = async (fichier: File | undefined) => {
     if (!fichier) return;
     try {
-      const reduite = await reduireImage(fichier);
+      const reduite = await reduireImage(fichier, 1600, 1600);
       setPieces((p) => ({ ...p, affiche: { ...reduite, apercu: URL.createObjectURL(reduite.fichier) } }));
       setErreur(null);
     } catch {

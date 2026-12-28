@@ -9,6 +9,8 @@ export const pagesCms: PageCms[] = [
   { cle: "parcours", titre: "Le parcours", chemin: "/le-parcours", vignette: "/images/parcours.png" },
   { cle: "histoire", titre: "Histoire", chemin: "/histoire", vignette: "/images/notre-histoire.png" },
   { cle: "competitions", titre: "Compétitions", chemin: "/competitions", vignette: "/images/competitions.png" },
+  { cle: "journal", titre: "Journal", chemin: "/journal", vignette: "/images/cms-accueil-1798360756594-0.jpg" },
+  { cle: "actualites", titre: "Actualités", chemin: "/actualites", vignette: "/images/cms-14-3-1794838611831-0.jpg" },
   { cle: "tarifs", titre: "Tarifs", chemin: "/tarifs", vignette: "/images/tarifs.png" },
   { cle: "academie", titre: "L'Académie", chemin: "/academie", vignette: "/images/academie.png" },
   { cle: "faq", titre: "FAQ", chemin: "/faq", vignette: "/images/parcours.png" },

@@ -1,1 +1,43 @@
-[]
+[
+  {
+    "id": "6edba11f-50f1-40d6-bee0-261608b0fe25",
+    "slug": "article-d-essai-technique",
+    "categorie": "debuter-le-golf",
+    "titre": "Article d'essai technique",
+    "chapo": "Essai d'enregistrement, à supprimer.",
+    "auteur": null,
+    "blocs": [
+      {
+        "id": "8593b88b",
+        "type": "texte",
+        "texte": "Texte d'essai."
+      },
+      {
+        "id": "a876a57d",
+        "type": "fichier",
+        "fichier": {
+          "url": "/fichiers/articles/reglement-as-2027-1798458555147-2.pdf",
+          "nom": "Reglement as 2027",
+          "taille": 300192
+        }
+      }
+    ],
+    "motsCles": [],
+    "alaUne": false,
+    "pilier": false,
+    "motCle": "",
+    "titreGoogle": "",
+    "descriptionGoogle": "",
+    "image": {
+      "url": "/fichiers/articles/article-d-essai-technique-1798458555147-1-1600.jpg",
+      "alt": "Vue d'essai",
+      "legende": "",
+      "width": 1537,
+      "height": 864
+    },
+    "statut": "publie",
+    "publieLe": "2026-12-28T11:49:15.147Z",
+    "modifieLe": "2026-12-28T11:49:15.147Z",
+    "traductions": {}
+  }
+]

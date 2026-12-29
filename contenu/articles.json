@@ -228,13 +228,6 @@
     "titre": "Jouer au golf avec le mistral : le parcours trou par trou",
     "chapo": "Un jour de mistral, le golf ne se joue plus avec les mêmes clubs. Voici les trous du Château l'Arc où le vent souffle de face, ceux où il vous pousse, et comment adapter votre jeu.",
     "auteur": null,
-    "image": {
-      "url": "/fichiers/articles/jouer-au-golf-avec-le-mistral-1798459860826-1-1600.jpg",
-      "alt": "Un drapeau flotte au vent sur un green entouré de pins, avec la Sainte-Victoire au fond",
-      "legende": "",
-      "width": 1600,
-      "height": 1067
-    },
     "blocs": [
       {
         "id": "47499673",
@@ -281,7 +274,7 @@
           [
             "Plein face",
             "7",
-            "382 m des jaunes, le plus long par 4 de ces départs"
+            "382 m des jaunes, le plus long par 4 de ces départs"
           ],
           [
             "De face, par la gauche",
@@ -291,7 +284,7 @@
           [
             "Dans le dos",
             "2, 3, 4, 6, 10, 12",
-            "La balle roule davantage : visez l'avant des greens"
+            "La balle roule davantage : visez l'avant des greens"
           ],
           [
             "De travers, par la gauche",
@@ -399,19 +392,19 @@
             "Dans le dos, jouez comme"
           ],
           [
-            "15 km/h",
-            "131 m",
-            "115 m"
+            "15 km/h",
+            "131 m",
+            "115 m"
           ],
           [
-            "30 km/h",
-            "142 m",
-            "109 m"
+            "30 km/h",
+            "142 m",
+            "109 m"
           ],
           [
-            "50 km/h",
-            "156 m",
-            "102 m"
+            "50 km/h",
+            "156 m",
+            "102 m"
           ]
         ],
         "legende": "Ordres de grandeur. Une balle haute est plus sensible au vent qu'une balle basse."
@@ -437,15 +430,15 @@
         "type": "faq",
         "questions": [
           {
-            "question": "Peut-on jouer par grand mistral ?",
+            "question": "Peut-on jouer par grand mistral ?",
             "reponse": "Oui, si le parcours est ouvert. L'accueil met son état à jour chaque matin, en haut du site. En cas de vent très fort, appelez le [04 42 29 83 41](tel:+33442298341) avant de prendre la route."
           },
           {
-            "question": "Quels trous s'allongent le plus avec le mistral ?",
+            "question": "Quels trous s'allongent le plus avec le mistral ?",
             "reponse": "Le 7, plein vent de face, puis le 14. Sans vent, les deux trous les plus difficiles de la carte sont le 13 et le 12."
           },
           {
-            "question": "Quand le mistral souffle-t-il le plus fort ?",
+            "question": "Quand le mistral souffle-t-il le plus fort ?",
             "reponse": "Souvent en hiver et au printemps, d'après Météo-France."
           }
         ]
@@ -470,9 +463,16 @@
     "motCle": "golf mistral",
     "titreGoogle": "Golf et mistral : le Château l'Arc trou par trou",
     "descriptionGoogle": "Vent de face, dans le dos ou de travers : comment jouer au golf avec le mistral sur les 18 trous du Château l'Arc, et quel club choisir.",
-    "statut": "brouillon",
-    "publieLe": null,
-    "modifieLe": "2026-12-28T12:11:01.000Z",
+    "image": {
+      "url": "/fichiers/articles/jouer-au-golf-avec-le-mistral-1798459860826-1-1600.jpg",
+      "alt": "Un drapeau flotte au vent sur un green entouré de pins, avec la Sainte-Victoire au fond",
+      "legende": "",
+      "width": 1600,
+      "height": 1067
+    },
+    "statut": "publie",
+    "publieLe": "2026-12-29T13:16:04.891Z",
+    "modifieLe": "2026-12-29T13:16:04.891Z",
     "traductions": {}
   },
   {

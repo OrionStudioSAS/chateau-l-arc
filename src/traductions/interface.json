@@ -2363,6 +2363,10 @@
     "origine": "src/components/sections/zone-entrainement.tsx"
    },
    {
+    "texte": "Lire la vidéo",
+    "origine": "src/components/ui/video-youtube.tsx"
+   },
+   {
     "texte": "Stages pendant les vacances scolaires · Licence FFGolf : {moins13} (−13 ans) / {de13a18} (13–18 ans)",
     "origine": "src/lib/academie.ts"
    },

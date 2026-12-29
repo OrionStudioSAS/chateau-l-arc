@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/container";
 import { ChampVideo } from "@/components/cms/champ-video";
 import { Editable } from "@/components/cms/editable";
 import { Surtitre } from "@/components/ui/surtitre";
+import { VideoYoutube } from "@/components/ui/video-youtube";
 import { i18n } from "@/lib/i18n/serveur";
 
 const SECTION = "Le parcours · Zone d'entraînement";
@@ -36,16 +37,12 @@ export async function ZoneEntrainement() {
           </div>
         </div>
 
-        {/* Version « sans cookie » de YouTube : rien n'est déposé tant que la
-            lecture n'est pas lancée. */}
+        {/* Version « sans cookie » de YouTube, chargée seulement au clic. */}
         <div className="relative mt-14 aspect-video w-full overflow-hidden rounded-sm bg-club-950">
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${ENTRAINEMENT_VIDEO}`}
-            title={tr("Vidéo de la zone d'entraînement du Golf Château l'Arc")}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            loading="lazy"
-            className="absolute inset-0 h-full w-full"
+          <VideoYoutube
+            key={ENTRAINEMENT_VIDEO}
+            identifiant={ENTRAINEMENT_VIDEO}
+            titre={tr("Vidéo de la zone d'entraînement du Golf Château l'Arc")}
           />
         </div>
         <ChampVideo path="Le parcours · Zone d'entraînement.ENTRAINEMENT_VIDEO" identifiant={ENTRAINEMENT_VIDEO} />

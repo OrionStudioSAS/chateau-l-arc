@@ -6,13 +6,6 @@
     "titre": "Carte verte de golf : se préparer et réussir le test",
     "chapo": "La carte verte de golf montre que vous savez jouer seul sur un parcours, sans danger et sans retarder les autres. Voici ce qui vous attend le jour du test, le nombre de points à obtenir et de quoi bien vous entraîner.",
     "auteur": null,
-    "image": {
-      "url": "/fichiers/articles/carte-verte-golf-preparer-reussir-le-test-1798459860826-1-1600.jpg",
-      "alt": "Deux drapeaux et un bunker devant la façade ocre du Château l'Arc, entre de grands pins parasols",
-      "legende": "",
-      "width": 1600,
-      "height": 858
-    },
     "blocs": [
       {
         "id": "c157c0da",
@@ -63,37 +56,37 @@
           ],
           [
             "Putt court",
-            "Rentrer un putt de 1 m en un seul coup",
+            "Rentrer un putt de 1 m en un seul coup",
             "5"
           ],
           [
             "Putt long",
-            "Arrêter un putt de 10 m à moins de 1 m du trou",
+            "Arrêter un putt de 10 m à moins de 1 m du trou",
             "5"
           ],
           [
             "Approche roulée",
-            "À 15 m du trou, finir à moins de 3 m",
+            "À 15 m du trou, finir à moins de 3 m",
             "5"
           ],
           [
             "Approche levée",
-            "À 15 m du trou, finir à moins de 4 m",
+            "À 15 m du trou, finir à moins de 4 m",
             "5"
           ],
           [
             "Sortie de bunker",
-            "Finir sur le green, à moins de 5 m du trou",
+            "Finir sur le green, à moins de 5 m du trou",
             "5"
           ],
           [
             "Mise en jeu",
-            "Au moins 100 m pour les femmes, 130 m pour les hommes, dans une zone de 30 ou 40 m de large",
+            "Au moins 100 m pour les femmes, 130 m pour les hommes, dans une zone de 30 ou 40 m de large",
             "10"
           ],
           [
             "Attaque de green",
-            "Toucher le green à 60 m pour les femmes, à 90 m pour les hommes",
+            "Toucher le green à 60 m pour les femmes, à 90 m pour les hommes",
             "10"
           ],
           [
@@ -107,7 +100,7 @@
             "8"
           ]
         ],
-        "legende": "Source : guide du Pass Carte Verte de la ffgolf, édition 2019. Votre enseignant vous confirmera le barème en vigueur."
+        "legende": "Source : guide du Pass Carte Verte de la ffgolf, édition 2019. Votre enseignant vous confirmera le barème en vigueur."
       },
       {
         "id": "43792762",
@@ -179,19 +172,19 @@
         "type": "faq",
         "questions": [
           {
-            "question": "La carte verte est-elle obligatoire pour jouer ?",
+            "question": "La carte verte est-elle obligatoire pour jouer ?",
             "reponse": "Pas au practice ni en cours. Pour jouer le parcours du Château l'Arc, une carte verte ou un index est demandé."
           },
           {
-            "question": "Quelle est la différence entre la carte verte et l'index ?",
+            "question": "Quelle est la différence entre la carte verte et l'index ?",
             "reponse": "La carte verte atteste que vous savez jouer seul sur un parcours. L'index mesure votre niveau et évolue avec vos résultats."
           },
           {
-            "question": "Faut-il une licence pour passer le test ?",
+            "question": "Faut-il une licence pour passer le test ?",
             "reponse": "Oui, une licence ffgolf en cours de validité, quelle que soit la formule choisie."
           },
           {
-            "question": "Quand puis-je passer le test au Château l'Arc ?",
+            "question": "Quand puis-je passer le test au Château l'Arc ?",
             "reponse": "Cela se décide avec votre enseignant. Pour une première question, appelez l'accueil au [04 42 29 83 41](tel:+33442298341)."
           }
         ]
@@ -199,7 +192,7 @@
       {
         "id": "247c579d",
         "type": "bouton",
-        "titre": "Vous préparez votre carte verte ?",
+        "titre": "Vous préparez votre carte verte ?",
         "libelle": "Voir les cours",
         "lien": "/academie#prestige"
       }
@@ -216,9 +209,16 @@
     "motCle": "carte verte golf",
     "titreGoogle": "Carte verte de golf : barème du test et préparation",
     "descriptionGoogle": "Épreuves, barème, règles à connaître, heures de cours : comment préparer et réussir votre carte verte de golf au Château l'Arc, près d'Aix.",
-    "statut": "brouillon",
-    "publieLe": null,
-    "modifieLe": "2026-12-28T12:11:01.000Z",
+    "image": {
+      "url": "/fichiers/articles/carte-verte-golf-preparer-reussir-le-test-1798459860826-1-1600.jpg",
+      "alt": "Deux drapeaux et un bunker devant la façade ocre du Château l'Arc, entre de grands pins parasols",
+      "legende": "",
+      "width": 1600,
+      "height": 858
+    },
+    "statut": "publie",
+    "publieLe": "2026-12-29T13:16:15.601Z",
+    "modifieLe": "2026-12-29T13:16:15.601Z",
     "traductions": {}
   },
   {

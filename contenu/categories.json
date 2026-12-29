@@ -4,14 +4,14 @@
     "slug": "debuter-le-golf",
     "nom": "Débuter le golf",
     "description": "Premiers cours, carte verte, matériel et budget pour se lancer.",
-    "titreGoogle": "",
-    "descriptionGoogle": "",
+    "titreGoogle": "Débuter le golf : tous nos guides",
+    "descriptionGoogle": "Premiers cours, carte verte, matériel, budget : nos guides pour débuter le golf près d'Aix-en-Provence, avec l'Académie du Château l'Arc à Fuveau.",
     "traductions": {
       "en": {
         "nom": "Getting started",
         "description": "First lessons, green card, equipment and budget: everything you need to begin.",
-        "titreGoogle": "",
-        "descriptionGoogle": ""
+        "titreGoogle": "Learning golf: our beginner guides",
+        "descriptionGoogle": "First lessons, green card, equipment and budget: our guides to taking up golf near Aix-en-Provence, with the Château l'Arc Academy in Fuveau."
       }
     }
   },
@@ -20,14 +20,14 @@
     "slug": "conseils",
     "nom": "Conseils & technique",
     "description": "Swing, petit jeu, putting et stratégie expliqués par nos pros.",
-    "titreGoogle": "",
-    "descriptionGoogle": "",
+    "titreGoogle": "Conseils golf : swing et petit jeu",
+    "descriptionGoogle": "Swing, petit jeu, putting, stratégie : les conseils de golf du Château l'Arc, à Fuveau près d'Aix-en-Provence, pour progresser à chaque partie.",
     "traductions": {
       "en": {
         "nom": "Tips & technique",
         "description": "Swing, short game, putting and strategy explained by our pros.",
-        "titreGoogle": "",
-        "descriptionGoogle": ""
+        "titreGoogle": "Golf tips: swing and short game",
+        "descriptionGoogle": "Swing, short game, putting and strategy: golf tips from Château l'Arc in Fuveau, near Aix-en-Provence, to improve with every round."
       }
     }
   },
@@ -36,14 +36,14 @@
     "slug": "le-parcours",
     "nom": "Le parcours",
     "description": "Le tracé, les trous signatures et l'entretien du parcours.",
-    "titreGoogle": "",
-    "descriptionGoogle": "",
+    "titreGoogle": "Jouer le parcours : nos conseils",
+    "descriptionGoogle": "Vent, stratégie trou par trou, trous signatures, entretien : nos articles pour mieux jouer les 18 trous du Château l'Arc, face à la Sainte-Victoire.",
     "traductions": {
       "en": {
         "nom": "The course",
         "description": "The layout, the signature holes and how the course is maintained.",
-        "titreGoogle": "",
-        "descriptionGoogle": ""
+        "titreGoogle": "Playing the course: our advice",
+        "descriptionGoogle": "Wind, hole-by-hole strategy, signature holes and upkeep: our articles to help you play the 18 holes of Château l'Arc, facing Sainte-Victoire."
       }
     }
   },
@@ -52,14 +52,14 @@
     "slug": "competitions",
     "nom": "Compétitions",
     "description": "Formules de jeu, calendrier, conseils et résultats commentés.",
-    "titreGoogle": "",
-    "descriptionGoogle": "",
+    "titreGoogle": "Compétitions de golf : nos articles",
+    "descriptionGoogle": "Formules de jeu, préparation, résultats commentés : nos articles sur les compétitions de golf du Château l'Arc, à Fuveau près d'Aix-en-Provence.",
     "traductions": {
       "en": {
         "nom": "Competitions",
         "description": "Formats of play, calendar, advice and results.",
-        "titreGoogle": "",
-        "descriptionGoogle": ""
+        "titreGoogle": "Golf competitions: our articles",
+        "descriptionGoogle": "Formats of play, preparation and results: our articles on golf competitions at Château l'Arc in Fuveau, near Aix-en-Provence."
       }
     }
   },
@@ -68,14 +68,14 @@
     "slug": "vie-du-club",
     "nom": "Vie du club",
     "description": "Actualités, travaux, nouveautés et portraits de membres.",
-    "titreGoogle": "",
-    "descriptionGoogle": "",
+    "titreGoogle": "La vie du club de golf à Fuveau",
+    "descriptionGoogle": "Travaux, nouveautés, portraits de membres : la vie du Château l'Arc Golf Club racontée dans le Journal, à Fuveau près d'Aix-en-Provence.",
     "traductions": {
       "en": {
         "nom": "Club life",
         "description": "News, course works, what's new and member portraits.",
-        "titreGoogle": "",
-        "descriptionGoogle": ""
+        "titreGoogle": "Life at our golf club in Fuveau",
+        "descriptionGoogle": "Course works, what's new and member portraits: life at Château l'Arc Golf Club in Fuveau, near Aix-en-Provence."
       }
     }
   },
@@ -84,14 +84,14 @@
     "slug": "seminaires",
     "nom": "Séminaires & événements",
     "description": "Séminaires, journées d'entreprise et réceptions au domaine.",
-    "titreGoogle": "",
-    "descriptionGoogle": "",
+    "titreGoogle": "Séminaires et événements au golf",
+    "descriptionGoogle": "Séminaires, journées d'entreprise, réceptions : idées et conseils pour organiser votre événement au golf du Château l'Arc, près d'Aix-en-Provence.",
     "traductions": {
       "en": {
         "nom": "Seminars & events",
         "description": "Seminars, company days and receptions on the estate.",
-        "titreGoogle": "",
-        "descriptionGoogle": ""
+        "titreGoogle": "Seminars and events at the golf club",
+        "descriptionGoogle": "Seminars, company days and receptions: ideas and advice for planning your event at Château l'Arc golf club, near Aix-en-Provence."
       }
     }
   },
@@ -100,14 +100,14 @@
     "slug": "art-de-vivre",
     "nom": "Art de vivre en Provence",
     "description": "Sorties, tables et villages autour d'Aix-en-Provence.",
-    "titreGoogle": "",
-    "descriptionGoogle": "",
+    "titreGoogle": "Art de vivre autour d'Aix-en-Provence",
+    "descriptionGoogle": "Sorties, bonnes tables, villages de Provence : nos idées pour prolonger votre partie de golf autour d'Aix-en-Provence et de la Sainte-Victoire.",
     "traductions": {
       "en": {
         "nom": "Life in Provence",
         "description": "Outings, restaurants and villages around Aix-en-Provence.",
-        "titreGoogle": "",
-        "descriptionGoogle": ""
+        "titreGoogle": "Life in Provence around Aix",
+        "descriptionGoogle": "Outings, restaurants and Provençal villages: our ideas for making more of your golf trip around Aix-en-Provence and Sainte-Victoire."
       }
     }
   },
@@ -116,14 +116,14 @@
     "slug": "materiel",
     "nom": "Matériel",
     "description": "Choisir ses clubs, ses balles et sa tenue selon son niveau.",
-    "titreGoogle": "",
-    "descriptionGoogle": "",
+    "titreGoogle": "Matériel de golf : bien choisir",
+    "descriptionGoogle": "Clubs, balles, chaussures, tenue : nos conseils pour choisir votre matériel de golf selon votre niveau et votre budget, sans acheter trop vite.",
     "traductions": {
       "en": {
         "nom": "Equipment",
         "description": "Choosing clubs, balls and clothing to suit your level.",
-        "titreGoogle": "",
-        "descriptionGoogle": ""
+        "titreGoogle": "Golf equipment: how to choose",
+        "descriptionGoogle": "Clubs, balls, shoes and clothing: our advice on choosing golf equipment to suit your level and budget, without buying too soon."
       }
     }
   }

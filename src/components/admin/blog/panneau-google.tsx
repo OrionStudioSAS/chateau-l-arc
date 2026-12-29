@@ -7,6 +7,7 @@ import { site } from "@/config/site";
 import { controlesGoogle, DESCRIPTION_GOOGLE_MAX, TITRE_GOOGLE_MAX, type BrouillonArticle } from "@/lib/admin/brouillon-article";
 import { slugifier } from "@/lib/admin/formulaire-competition";
 import { cn } from "@/lib/cn";
+import { titreAvecMarque } from "@/lib/titre-google";
 
 export function Compteur({ valeur, max }: { valeur: number; max: number }) {
   return (
@@ -63,7 +64,7 @@ export function PanneauGoogle({
             {new URL(site.url).host} › journal › {categorie}
           </p>
           <p className="mt-1 line-clamp-2 text-[16px] leading-snug text-[#1a0dab]">
-            {titre} | {site.nomMarque}
+            {titreAvecMarque(titre)}
           </p>
           <p className="mt-1 line-clamp-3 text-[13px] leading-normal text-neutral-600">{description}</p>
         </div>

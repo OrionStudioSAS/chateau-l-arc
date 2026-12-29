@@ -7,7 +7,10 @@ import { anneeAbonnements, type GrilleTarifs, type LigneTarif } from "@/lib/tari
 import { infoLangue, LANGUE_PRINCIPALE, languesPubliees, type Langue } from "@/lib/i18n/langues";
 import { cheminLocal } from "@/lib/i18n/chemins";
 import { i18n } from "@/lib/i18n/serveur";
-import { cheminArticle, nombreMots, type versionArticle } from "@/lib/journal";
+import { getRubriquesEditoriales } from "@/lib/api/content";
+import { cheminFlux } from "@/lib/flux-rss-adresse";
+import { articleDisponibleEn, cheminArticle, nombreMots, versionArticle, versionCategorie } from "@/lib/journal";
+import { titreAvecMarque } from "@/lib/titre-google";
 import { texteBrut } from "@/components/ui/texte-riche";
 
 /**
@@ -31,7 +34,7 @@ export async function metadonnees({
   languesDisponibles,
   article,
 }: {
-  /** Titre court : le gabarit ajoute « | Château l'Arc Golf Club ». */
+  /** Titre court : « | Château l'Arc Golf Club » est ajouté s'il reste de la place (cf. titreAvecMarque). */
   titre?: string;
   /** Titre complet, sans gabarit (accueil). */
   titreAbsolu?: string;
@@ -48,15 +51,17 @@ export async function metadonnees({
 }): Promise<Metadata> {
   // Titre, description et adresses dans la langue de la page ; les versions
   // des autres langues publiées sont déclarées en hreflang.
-  const { langue, tr } = await i18n();
+  const [{ langue, tr }, rubriques] = await Promise.all([i18n(), getRubriquesEditoriales()]);
   const titreLocal = titre ? tr(titre) : undefined;
   const titreAbsoluLocal = titreAbsolu ? tr(titreAbsolu) : undefined;
   const descriptionLocale = tr(description);
   const adresse = cheminLocal(chemin, langue);
   const versions = languesPubliees.filter((l) => !languesDisponibles || languesDisponibles.includes(l.code));
-  const titrePartage = titreAbsoluLocal ?? `${titreLocal} | ${site.nomMarque}`;
+  const titrePartage = titreAbsoluLocal ?? titreAvecMarque(titreLocal ?? "");
+  // Flux RSS de la langue, dès qu'il a un article ou une actualité : les lecteurs de flux le trouvent depuis toute page.
+  const avecFlux = rubriques.journal.includes(langue) || rubriques.actualites.includes(langue);
   return {
-    title: titreAbsoluLocal ? { absolute: titreAbsoluLocal } : titreLocal,
+    title: { absolute: titrePartage },
     description: descriptionLocale,
     alternates: {
       canonical: adresse,
@@ -67,6 +72,9 @@ export async function metadonnees({
               "x-default": cheminLocal(chemin, LANGUE_PRINCIPALE),
             },
           }
+        : {}),
+      ...(avecFlux
+        ? { types: { "application/rss+xml": [{ url: cheminFlux(langue), title: `${site.nomMarque} · ${tr("Journal")}` }] } }
         : {}),
     },
     openGraph: {
@@ -232,6 +240,30 @@ export async function jsonLdActualite(actu: Actualite, version: { titre: string;
   };
 }
 
+/** Le Journal (Blog) et ses articles, auquel chaque article se rattache. */
+export async function jsonLdJournal(articles: Article[]) {
+  const { lien, langue, tr } = await i18n();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${absolu(lien("/journal"))}#journal`,
+    name: `${tr("Journal")} · ${site.nomMarque}`,
+    url: absolu(lien("/journal")),
+    inLanguage: langue,
+    publisher: { "@id": `${site.url}/#golf` },
+    blogPost: articles
+      .filter((article) => articleDisponibleEn(article, langue))
+      .slice(0, 20)
+      .map((article) => ({
+        "@type": "BlogPosting",
+        headline: versionArticle(article, langue).titre,
+        url: absolu(lien(cheminArticle(article))),
+        datePublished: article.publieLe,
+        dateModified: article.modifieLe,
+      })),
+  };
+}
+
 /** Article du Journal : l'article lui-même et, s'il en a, ses questions fréquentes. */
 export async function jsonLdArticle(article: Article, version: ReturnType<typeof versionArticle>) {
   const { lien } = await i18n();
@@ -251,6 +283,8 @@ export async function jsonLdArticle(article: Article, version: ReturnType<typeof
       dateModified: article.modifieLe,
       mainEntityOfPage: url,
       image: [absolu(article.image?.url ?? IMAGE_PARTAGE)],
+      articleSection: versionCategorie(article.categorie, version.langue).nom,
+      isPartOf: { "@type": "Blog", "@id": `${absolu(lien("/journal"))}#journal`, name: `Journal · ${site.nomMarque}` },
       wordCount: nombreMots(version.chapo, version.blocs),
       ...(article.motsCles.length ? { keywords: article.motsCles } : {}),
       author: version.auteur

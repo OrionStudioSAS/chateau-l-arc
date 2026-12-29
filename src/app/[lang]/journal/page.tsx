@@ -16,7 +16,8 @@ import { carteActualite, disponibleEn } from "@/lib/actualites";
 import { getActualites, getArticles, getCategories } from "@/lib/api/content";
 import { i18n } from "@/lib/i18n/serveur";
 import { articleDisponibleEn, carteArticle, cheminArticle, languesArticle, versionArticle, versionCategorie } from "@/lib/journal";
-import { metadonnees } from "@/lib/seo";
+import { cheminFlux } from "@/lib/flux-rss-adresse";
+import { JsonLd, jsonLdJournal, metadonnees } from "@/lib/seo";
 
 const titreSection = "font-butler text-[28px] font-medium leading-tight text-club-950 lg:text-[34px]";
 
@@ -87,9 +88,14 @@ export default async function Page() {
       {derniers.length ? (
         <section aria-labelledby="derniers-articles" className="pb-16 lg:pb-24">
           <Container>
-            <h2 id="derniers-articles" className={`mb-10 ${titreSection}`}>
-              {tr("Derniers articles")}
-            </h2>
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <h2 id="derniers-articles" className={titreSection}>
+                {tr("Derniers articles")}
+              </h2>
+              <a href={cheminFlux(langue)} className="text-[15px] text-gris-500 underline-offset-4 hover:text-club-950 hover:underline">
+                {tr("Flux RSS")}
+              </a>
+            </div>
             <CartesArticles cartes={derniers.map(carte)} />
           </Container>
         </section>
@@ -161,6 +167,7 @@ export default async function Page() {
 
   return (
     <>
+      {articles.length ? <JsonLd donnees={await jsonLdJournal(articles)} /> : null}
       <Banniere
         image={JOURNAL_BANNIERE_IMAGE}
         imageAlt="Golfeur au départ face à la montagne Sainte-Victoire"

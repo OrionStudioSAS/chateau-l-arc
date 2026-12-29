@@ -2,8 +2,11 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { site, urlReservation } from "@/config/site";
 import { estPagePubliqueVisible } from "@/config/visibilite";
-import { getCompetitions, getGrilleTarifs, tags } from "@/lib/api/content";
+import { getActualites, getArticles, getCompetitions, getGrilleTarifs, tags } from "@/lib/api/content";
+import { disponibleEn, extraitActualite, versionActualite } from "@/lib/actualites";
+import type { Actualite, Article } from "@/lib/api/types";
 import { cheminLocal } from "@/lib/i18n/chemins";
+import { articleDisponibleEn, cheminArticle, versionArticle } from "@/lib/journal";
 import { infoLangue } from "@/lib/i18n/langues";
 import { formulesJuniors, formulesPrestige, noteJuniors, notePrestige } from "@/lib/academie";
 import { themesFaq } from "@/lib/faq";
@@ -49,7 +52,28 @@ const pagesAnglaises: { chemin: string; titre: string; description: string }[] =
   { chemin: "/contact", titre: "Contact", description: "Membership, lessons, events and directions." },
 ];
 
-const sectionAnglaise = () =>
+/** Articles et actualités lisibles dans une langue, résumés en une ligne chacun. */
+const lignesArticles = (articles: Article[], langue: string) =>
+  articles
+    .filter((article) => articleDisponibleEn(article, langue))
+    .slice(0, 50)
+    .map((article) => {
+      const { titre, chapo } = versionArticle(article, langue);
+      return `- [${titre}](${absolu(cheminLocal(cheminArticle(article), langue))}) : ${chapo.replace(/\s+/g, " ")}`;
+    });
+
+const lignesActualites = (actualites: Actualite[], langue: string) =>
+  actualites
+    .filter((actu) => disponibleEn(actu, langue))
+    .slice(0, 10)
+    .map((actu) => {
+      const { titre, texte } = versionActualite(actu, langue);
+      return `- [${titre}](${absolu(cheminLocal(`/actualites/${actu.slug}`, langue))}) : ${extraitActualite(texte) || titre}`;
+    });
+
+const rubrique = (titre: string, lignes: string[]) => (lignes.length ? [titre, "", ...lignes, ""] : []);
+
+const sectionAnglaise = (articles: Article[], actualites: Actualite[]) =>
   infoLangue("en").code === "en" && infoLangue("en").publiee
     ? [
         "## In English",
@@ -61,15 +85,23 @@ const sectionAnglaise = () =>
           .filter((page) => estPagePubliqueVisible(page.chemin))
           .map((page) => `- [${page.titre}](${absolu(cheminLocal(page.chemin, "en"))}): ${page.description}`),
         "",
+        ...rubrique("### Journal", lignesArticles(articles, "en")),
+        ...rubrique("### News", lignesActualites(actualites, "en")),
       ]
     : [];
 
 async function contenu() {
   "use cache";
-  cacheTag(tags.tarifs, tags.competitions);
+  cacheTag(tags.tarifs, tags.competitions, tags.articles, tags.categories, tags.actualites);
   cacheLife("hours");
 
-  const [grille, competitions, valeurs] = await Promise.all([getGrilleTarifs(), getCompetitions(), valeursDe("fr")]);
+  const [grille, competitions, valeurs, articles, actualites] = await Promise.all([
+    getGrilleTarifs(),
+    getCompetitions(),
+    valeursDe("fr"),
+    estPagePubliqueVisible("/journal") ? getArticles() : [],
+    estPagePubliqueVisible("/actualites") ? getActualites() : [],
+  ]);
   // Questions fréquentes du site (back-office › Pages › FAQ), prix à jour.
   const themes = themesFaq(avecValeurs(constantes("fr"), valeurs));
   const saisons = saisonsDe(grille);
@@ -166,10 +198,13 @@ async function contenu() {
           "",
         ]
       : []),
-    ...sectionAnglaise(),
+    ...rubrique("## Journal : guides et conseils", lignesArticles(articles, "fr")),
+    ...rubrique("## Actualités du club", lignesActualites(actualites, "fr")),
+    ...sectionAnglaise(articles, actualites),
     "## Optional",
     "",
     `- [Plan du site](${absolu("/sitemap.xml")})`,
+    ...(articles.length || actualites.length ? [`- [Flux RSS](${absolu("/rss.xml")})`] : []),
     "",
   ].join("\n");
 }

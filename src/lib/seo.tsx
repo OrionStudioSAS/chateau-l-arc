@@ -188,6 +188,9 @@ export function jsonLdFilAriane(etapes: { label: string; href?: string }[], chem
   };
 }
 
+/** Inscriptions pas encore ouvertes : « bientôt », et non « complet ». */
+const disponibilites = { "a-venir": "PreOrder", ouverte: "InStock", terminee: "SoldOut" } as const;
+
 /** Compétition (SportsEvent) : date, lieu, inscription, organisateur. */
 export async function jsonLdCompetition(competition: CompetitionAvecEtat, description?: string) {
   const { tr, lien } = await i18n();
@@ -203,6 +206,13 @@ export async function jsonLdCompetition(competition: CompetitionAvecEtat, descri
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: lieu(),
     organizer: { "@type": "SportsOrganization", name: site.nomMarque, url: site.url },
+    // Ceux qui jouent (champ conseillé par Google) : les participants, faute de noms publiés.
+    performer: {
+      "@type": "PerformingGroup",
+      name: competition.ouverteVisiteurs
+        ? tr("Membres et visiteurs du Château l'Arc Golf Club")
+        : tr("Membres du Château l'Arc Golf Club"),
+    },
     url: absolu(lien(`/competitions/${competition.slug}`)),
     ...(description ? { description } : {}),
     ...(competition.afficheUrl ? { image: [absolu(competition.afficheUrl)] } : { image: [absolu("/og/competitions.jpg")] }),
@@ -213,8 +223,7 @@ export async function jsonLdCompetition(competition: CompetitionAvecEtat, descri
             price: prix,
             priceCurrency: "EUR",
             url: absolu(lien(`/competitions/${competition.slug}`)),
-            availability:
-              competition.etat.cle === "ouverte" ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
+            availability: `https://schema.org/${disponibilites[competition.etat.cle]}`,
             ...(competition.inscriptionOuverture ? { validFrom: competition.inscriptionOuverture } : {}),
           },
         }

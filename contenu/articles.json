@@ -1,185 +1,5 @@
 [
   {
-    "id": "4e53109a-9253-4ba1-879e-9ec25383fb56",
-    "slug": "debuter-le-golf-pres-d-aix-en-provence",
-    "categorie": "debuter-le-golf",
-    "titre": "Débuter le golf près d'Aix-en-Provence : par où commencer ?",
-    "chapo": "Envie de débuter le golf près d'Aix sans savoir par quel bout le prendre ? Premier cours, budget, matériel, passage sur le parcours : voici les étapes, dans l'ordre.",
-    "auteur": null,
-    "image": {
-      "url": "/fichiers/articles/debuter-le-golf-pres-d-aix-en-provence-1798459860826-1-1600.jpg",
-      "alt": "Balles de practice jaunes au bord du tapis, avec la montagne Sainte-Victoire à l'horizon",
-      "legende": "Au practice, face à la Sainte-Victoire.",
-      "width": 1276,
-      "height": 876
-    },
-    "blocs": [
-      {
-        "id": "879eb536",
-        "type": "essentiel",
-        "texte": "Commencez par une initiation ou un mois de cours collectifs, avec un enseignant diplômé d'État.\nLes cours adultes coûtent 140 € pour un mois, ou 90 € par mois sur six mois.\nN'achetez pas de clubs tout de suite : une demi-série suffit au début.\nPour jouer le parcours, il vous faudra une carte verte ou un index."
-      },
-      {
-        "id": "ed65ac74",
-        "type": "titre",
-        "niveau": 2,
-        "texte": "Le premier cours"
-      },
-      {
-        "id": "e61e43cb",
-        "type": "texte",
-        "texte": "Rien n'empêche de taper ses premières balles seul au practice. Le risque, c'est de prendre de mauvaises habitudes sans s'en rendre compte. La Fédération française de golf conseille donc de se faire accompagner dès le départ.\n\nÀ l'Académie du Château l'Arc, vous avez deux portes d'entrée :\n\n- **L'initiation découverte**, à partir de deux personnes, entre amis, en famille ou entre collègues. Un enseignant vous guide pour cette première approche. Le prix est donné sur demande.\n- **La formule Prestige d'un mois**, si vous venez seul ou si vous voulez voir le rythme. Les cours durent une heure, à six personnes maximum, les lundi, mardi, jeudi et vendredi.\n\nTout se passe au cœur du domaine, à quelques pas du club-house : un practice pour les longs coups, un green d'approche entouré de bunkers et un putting-green."
-      },
-      {
-        "id": "8c467675",
-        "type": "titre",
-        "niveau": 2,
-        "texte": "Combien ça coûte"
-      },
-      {
-        "id": "56597624",
-        "type": "tableau",
-        "lignes": [
-          [
-            "Formule",
-            "Pour qui",
-            "Prix"
-          ],
-          [
-            "Prestige, 1 mois",
-            "Essayer les cours collectifs",
-            "140 €"
-          ],
-          [
-            "Prestige, 3 mois",
-            "Installer les bases",
-            "110 € par mois"
-          ],
-          [
-            "Prestige, 6 mois",
-            "Progresser sur la durée",
-            "90 € par mois"
-          ],
-          [
-            "Prestige +, 6 mois",
-            "Nouveaux joueurs : cours et parcours 9 trous à volonté",
-            "200 € par mois"
-          ],
-          [
-            "École de golf, 4 à 7 ans",
-            "1 h 30 par semaine",
-            "310 € par an"
-          ],
-          [
-            "École de golf, 7 ans et plus",
-            "2 h par semaine",
-            "410 € par an"
-          ]
-        ],
-        "legende": "Tarifs de l'Académie relevés en décembre 2026. La grille à jour est sur la page Académie."
-      },
-      {
-        "id": "125040e0",
-        "type": "texte",
-        "texte": "Entre deux cours, comptez 4 € le seau de balles au practice, ou 34 € les dix. Les membres du club paient leurs cours 10 % de moins. Avec la formule Prestige +, le parcours 9 trous est accessible à partir de 13 h l'hiver et de 14 h l'été."
-      },
-      {
-        "id": "dab0f9fe",
-        "type": "titre",
-        "niveau": 2,
-        "texte": "Quel matériel pour débuter"
-      },
-      {
-        "id": "c4101e43",
-        "type": "texte",
-        "texte": "Un sac peut contenir quatorze clubs. Pour commencer, la moitié suffit largement. La Fédération conseille une demi-série : un ou deux bois, les fers 5, 7 et 9, un sandwedge pour les bunkers et un putter. Ajoutez un gant pour éviter les ampoules, des tees, quelques balles et des chaussures confortables et étanches.\n\nAttendez vos premiers cours avant d'acheter. Votre enseignant vous aura vu jouer et pourra vous dire ce qui vous convient. En attendant, une série complète se loue 40 € à l'accueil.\n\nUne tenue de golf correcte est demandée au practice comme sur le parcours. En cas de doute sur ce que vous comptez porter, appelez l'accueil au [04 42 29 83 41](tel:+33442298341)."
-      },
-      {
-        "id": "e5347937",
-        "type": "titre",
-        "niveau": 2,
-        "texte": "Du practice au parcours"
-      },
-      {
-        "id": "1ead246f",
-        "type": "texte",
-        "texte": "Pour jouer les 18 trous du Château l'Arc, il faut présenter une carte verte ou un index. La carte verte montre que vous savez jouer seul, en sécurité et sans ralentir les autres. En cours réguliers, la Fédération compte une trentaine d'heures, réparties sur six mois environ.\n\nPour vos premières parties, choisissez 9 trous et partez d'un repère avancé. Le club a des départs orange sur les trous 1 à 9 : 1 320 m en tout, contre 3 017 m depuis les départs blancs. Vous toucherez les greens en moins de coups et vous vous amuserez davantage. Les distances de chaque trou sont sur la page [Le parcours](/le-parcours)."
-      },
-      {
-        "id": "4bb86c36",
-        "type": "image",
-        "image": {
-          "url": "/fichiers/articles/debuter-le-golf-pres-d-aix-en-provence-1798459860826-2-1600.jpg",
-          "alt": "Un joueur termine son swing sur un départ bordé de pins, face à la Sainte-Victoire",
-          "width": 1020,
-          "height": 679
-        },
-        "legende": "Un départ du parcours, face à la Sainte-Victoire."
-      },
-      {
-        "id": "b574ca63",
-        "type": "lien",
-        "article": "cdf4d657-431a-42bb-998a-54dac3688e9c"
-      },
-      {
-        "id": "01b72be7",
-        "type": "titre",
-        "niveau": 2,
-        "texte": "Et pour les enfants"
-      },
-      {
-        "id": "234f6fd0",
-        "type": "texte",
-        "texte": "L'école de golf accueille les enfants dès 4 ans, le mercredi et le samedi, par groupes de huit au maximum. L'année compte trente séances et le prêt de club est compris. Les plus petits apprennent par le jeu. À partir de 7 ans viennent la technique, le parcours et les premières compétitions.\n\nIl faut ajouter la licence de la Fédération : 21 € avant 13 ans, 24 € de 13 à 18 ans. Des stages sont aussi organisés pendant les vacances scolaires."
-      },
-      {
-        "id": "f738ace4",
-        "type": "faq",
-        "questions": [
-          {
-            "question": "À quel âge peut-on commencer le golf ?",
-            "reponse": "Dès 4 ans à l'école de golf. Pour les adultes, il n'est jamais trop tard : le club a même un abonnement pour les plus de 80 ans."
-          },
-          {
-            "question": "Faut-il être membre du club pour prendre des cours ?",
-            "reponse": "Non. Les membres ont simplement une remise de 10 %."
-          },
-          {
-            "question": "Combien de temps faut-il avant de jouer sur le parcours ?",
-            "reponse": "Environ six mois en cours réguliers, le temps de préparer la carte verte. Cela dépend aussi du temps que vous passez à vous entraîner entre deux cours."
-          },
-          {
-            "question": "Où se trouve le golf ?",
-            "reponse": "Au Domaine Château l'Arc, à Fuveau, aux portes d'Aix-en-Provence et à 5 minutes de l'autoroute A8."
-          }
-        ]
-      },
-      {
-        "id": "82230cc6",
-        "type": "bouton",
-        "titre": "Envie de taper vos premières balles ?",
-        "libelle": "Découvrir l'Académie",
-        "lien": "/academie"
-      }
-    ],
-    "motsCles": [
-      "débuter",
-      "cours de golf",
-      "académie",
-      "budget",
-      "Aix-en-Provence"
-    ],
-    "alaUne": false,
-    "pilier": false,
-    "motCle": "débuter golf Aix",
-    "titreGoogle": "Débuter le golf près d'Aix : cours, budget, matériel",
-    "descriptionGoogle": "Premier cours, prix, matériel, carte verte : comment débuter le golf près d'Aix, à l'Académie du Château l'Arc à Fuveau, dès 4 ans.",
-    "statut": "brouillon",
-    "publieLe": null,
-    "modifieLe": "2026-12-28T12:11:01.000Z",
-    "traductions": {}
-  },
-  {
     "id": "cdf4d657-431a-42bb-998a-54dac3688e9c",
     "slug": "carte-verte-golf-preparer-reussir-le-test",
     "categorie": "debuter-le-golf",
@@ -653,6 +473,186 @@
     "statut": "brouillon",
     "publieLe": null,
     "modifieLe": "2026-12-28T12:11:01.000Z",
+    "traductions": {}
+  },
+  {
+    "id": "4e53109a-9253-4ba1-879e-9ec25383fb56",
+    "slug": "debuter-le-golf-pres-d-aix-en-provence",
+    "categorie": "debuter-le-golf",
+    "titre": "Débuter le golf près d'Aix-en-Provence : par où commencer ?",
+    "chapo": "Envie de débuter le golf près d'Aix sans savoir par quel bout le prendre ? Premier cours, budget, matériel, passage sur le parcours : voici les étapes, dans l'ordre.",
+    "auteur": null,
+    "blocs": [
+      {
+        "id": "879eb536",
+        "type": "essentiel",
+        "texte": "Commencez par une initiation ou un mois de cours collectifs, avec un enseignant diplômé d'État.\nLes cours adultes coûtent 140 € pour un mois, ou 90 € par mois sur six mois.\nN'achetez pas de clubs tout de suite : une demi-série suffit au début.\nPour jouer le parcours, il vous faudra une carte verte ou un index."
+      },
+      {
+        "id": "ed65ac74",
+        "type": "titre",
+        "niveau": 2,
+        "texte": "Le premier cours"
+      },
+      {
+        "id": "e61e43cb",
+        "type": "texte",
+        "texte": "Rien n'empêche de taper ses premières balles seul au practice. Le risque, c'est de prendre de mauvaises habitudes sans s'en rendre compte. La Fédération française de golf conseille donc de se faire accompagner dès le départ.\n\nÀ l'Académie du Château l'Arc, vous avez deux portes d'entrée :\n\n- **L'initiation découverte**, à partir de deux personnes, entre amis, en famille ou entre collègues. Un enseignant vous guide pour cette première approche. Le prix est donné sur demande.\n- **La formule Prestige d'un mois**, si vous venez seul ou si vous voulez voir le rythme. Les cours durent une heure, à six personnes maximum, les lundi, mardi, jeudi et vendredi.\n\nTout se passe au cœur du domaine, à quelques pas du club-house : un practice pour les longs coups, un green d'approche entouré de bunkers et un putting-green."
+      },
+      {
+        "id": "8c467675",
+        "type": "titre",
+        "niveau": 2,
+        "texte": "Combien ça coûte"
+      },
+      {
+        "id": "56597624",
+        "type": "tableau",
+        "lignes": [
+          [
+            "Formule",
+            "Pour qui",
+            "Prix"
+          ],
+          [
+            "Prestige, 1 mois",
+            "Essayer les cours collectifs",
+            "140 €"
+          ],
+          [
+            "Prestige, 3 mois",
+            "Installer les bases",
+            "110 € par mois"
+          ],
+          [
+            "Prestige, 6 mois",
+            "Progresser sur la durée",
+            "90 € par mois"
+          ],
+          [
+            "Prestige +, 6 mois",
+            "Nouveaux joueurs : cours et parcours 9 trous à volonté",
+            "200 € par mois"
+          ],
+          [
+            "École de golf, 4 à 7 ans",
+            "1 h 30 par semaine",
+            "310 € par an"
+          ],
+          [
+            "École de golf, 7 ans et plus",
+            "2 h par semaine",
+            "410 € par an"
+          ]
+        ],
+        "legende": "Tarifs de l'Académie relevés en décembre 2026. La grille à jour est sur la page Académie."
+      },
+      {
+        "id": "125040e0",
+        "type": "texte",
+        "texte": "Entre deux cours, comptez 4 € le seau de balles au practice, ou 34 € les dix. Les membres du club paient leurs cours 10 % de moins. Avec la formule Prestige +, le parcours 9 trous est accessible à partir de 13 h l'hiver et de 14 h l'été."
+      },
+      {
+        "id": "dab0f9fe",
+        "type": "titre",
+        "niveau": 2,
+        "texte": "Quel matériel pour débuter"
+      },
+      {
+        "id": "c4101e43",
+        "type": "texte",
+        "texte": "Un sac peut contenir quatorze clubs. Pour commencer, la moitié suffit largement. La Fédération conseille une demi-série : un ou deux bois, les fers 5, 7 et 9, un sandwedge pour les bunkers et un putter. Ajoutez un gant pour éviter les ampoules, des tees, quelques balles et des chaussures confortables et étanches.\n\nAttendez vos premiers cours avant d'acheter. Votre enseignant vous aura vu jouer et pourra vous dire ce qui vous convient. En attendant, une série complète se loue 40 € à l'accueil.\n\nUne tenue de golf correcte est demandée au practice comme sur le parcours. En cas de doute sur ce que vous comptez porter, appelez l'accueil au [04 42 29 83 41](tel:+33442298341)."
+      },
+      {
+        "id": "e5347937",
+        "type": "titre",
+        "niveau": 2,
+        "texte": "Du practice au parcours"
+      },
+      {
+        "id": "1ead246f",
+        "type": "texte",
+        "texte": "Pour jouer les 18 trous du Château l'Arc, il faut présenter une carte verte ou un index. La carte verte montre que vous savez jouer seul, en sécurité et sans ralentir les autres. En cours réguliers, la Fédération compte une trentaine d'heures, réparties sur six mois environ.\n\nPour vos premières parties, choisissez 9 trous et partez d'un repère avancé. Le club a des départs orange sur les trous 1 à 9 : 1 320 m en tout, contre 3 017 m depuis les départs blancs. Vous toucherez les greens en moins de coups et vous vous amuserez davantage. Les distances de chaque trou sont sur la page [Le parcours](/le-parcours)."
+      },
+      {
+        "id": "4bb86c36",
+        "type": "image",
+        "image": {
+          "url": "/fichiers/articles/debuter-le-golf-pres-d-aix-en-provence-1798459860826-2-1600.jpg",
+          "alt": "Un joueur termine son swing sur un départ bordé de pins, face à la Sainte-Victoire",
+          "width": 1020,
+          "height": 679
+        },
+        "legende": "Un départ du parcours, face à la Sainte-Victoire."
+      },
+      {
+        "id": "b574ca63",
+        "type": "lien",
+        "article": "cdf4d657-431a-42bb-998a-54dac3688e9c"
+      },
+      {
+        "id": "01b72be7",
+        "type": "titre",
+        "niveau": 2,
+        "texte": "Et pour les enfants"
+      },
+      {
+        "id": "234f6fd0",
+        "type": "texte",
+        "texte": "L'école de golf accueille les enfants dès 4 ans, le mercredi et le samedi, par groupes de huit au maximum. L'année compte trente séances et le prêt de club est compris. Les plus petits apprennent par le jeu. À partir de 7 ans viennent la technique, le parcours et les premières compétitions.\n\nIl faut ajouter la licence de la Fédération : 21 € avant 13 ans, 24 € de 13 à 18 ans. Des stages sont aussi organisés pendant les vacances scolaires."
+      },
+      {
+        "id": "f738ace4",
+        "type": "faq",
+        "questions": [
+          {
+            "question": "À quel âge peut-on commencer le golf ?",
+            "reponse": "Dès 4 ans à l'école de golf. Pour les adultes, il n'est jamais trop tard : le club a même un abonnement pour les plus de 80 ans."
+          },
+          {
+            "question": "Faut-il être membre du club pour prendre des cours ?",
+            "reponse": "Non. Les membres ont simplement une remise de 10 %."
+          },
+          {
+            "question": "Combien de temps faut-il avant de jouer sur le parcours ?",
+            "reponse": "Environ six mois en cours réguliers, le temps de préparer la carte verte. Cela dépend aussi du temps que vous passez à vous entraîner entre deux cours."
+          },
+          {
+            "question": "Où se trouve le golf ?",
+            "reponse": "Au Domaine Château l'Arc, à Fuveau, aux portes d'Aix-en-Provence et à 5 minutes de l'autoroute A8."
+          }
+        ]
+      },
+      {
+        "id": "82230cc6",
+        "type": "bouton",
+        "titre": "Envie de taper vos premières balles ?",
+        "libelle": "Découvrir l'Académie",
+        "lien": "/academie"
+      }
+    ],
+    "motsCles": [
+      "débuter",
+      "cours de golf",
+      "académie",
+      "budget",
+      "Aix-en-Provence"
+    ],
+    "alaUne": false,
+    "pilier": false,
+    "motCle": "débuter golf Aix",
+    "titreGoogle": "Débuter le golf près d'Aix : cours, budget, matériel",
+    "descriptionGoogle": "Premier cours, prix, matériel, carte verte : comment débuter le golf près d'Aix, à l'Académie du Château l'Arc à Fuveau, dès 4 ans.",
+    "image": {
+      "url": "/fichiers/articles/debuter-le-golf-pres-d-aix-en-provence-1798459860826-1-1600.jpg",
+      "alt": "Balles de practice jaunes au bord du tapis, avec la montagne Sainte-Victoire à l'horizon",
+      "legende": "Au practice, face à la Sainte-Victoire.",
+      "width": 1276,
+      "height": 876
+    },
+    "statut": "publie",
+    "publieLe": "2026-12-29T13:15:21.891Z",
+    "modifieLe": "2026-12-29T13:15:21.891Z",
     "traductions": {}
   }
 ]

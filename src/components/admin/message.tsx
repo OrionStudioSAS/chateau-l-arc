@@ -35,7 +35,7 @@ export function useMessage() {
     <p
       role={message.ok ? "status" : "alert"}
       className={cn(
-        "fixed bottom-4 left-1/2 z-[70] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg px-4 py-2.5 text-[14px] text-white shadow-lg lg:left-[calc(50%+120px)]",
+        "fixed bottom-4 left-1/2 z-[70] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg px-4 py-2.5 text-[14px] text-white shadow-lg lg:left-[calc(50%+var(--menu-bord)/2)]",
         message.ok ? "bg-club-800" : "bg-red-700",
       )}
     >

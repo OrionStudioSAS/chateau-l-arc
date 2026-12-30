@@ -226,6 +226,12 @@ export const questionsAide: EntreeAide[] = [
     reponse: "Rafraîchissez la page du back-office : Cmd + R sur Mac, Ctrl + R sur Windows.",
   },
   {
+    titre: "Comment replier le menu ?",
+    sujet: "compte",
+    reponse:
+      "Sur ordinateur, le bouton à côté du nom du club, en haut à gauche, replie le menu sur ses pictogrammes ou le déplie. Votre choix est retenu sur ce navigateur. Menu replié, le nom d'une rubrique s'affiche quand la souris passe sur son pictogramme.",
+  },
+  {
     titre: "Puis-je revenir en arrière ?",
     sujet: "site",
     reponse:

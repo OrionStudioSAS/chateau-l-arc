@@ -4,7 +4,9 @@ import Link from "next/link";
 import type { Route } from "next";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
+import { useMenu } from "@/components/admin/cadre";
 import { IconeAdmin } from "@/components/admin/icone-admin";
 import {
   adminNav,
@@ -37,18 +39,18 @@ function Entree({
   const contenu = (
     <>
       <IconeAdmin nom={item.icone} className={actif ? "text-neutral-900" : "text-neutral-500"} />
-      <span className="min-w-0 flex-1 truncate">{item.label}</span>
+      <span className="min-w-0 flex-1 truncate group-data-replie/menu:sr-only">{item.label}</span>
       {compteur ? (
-        <span className="rounded-full bg-neutral-200/70 px-1.5 text-[11px] font-medium leading-5 text-neutral-600">
+        <span className="rounded-full bg-neutral-200/70 px-1.5 text-[11px] font-medium leading-5 text-neutral-600 group-data-replie/menu:absolute group-data-replie/menu:-right-0.5 group-data-replie/menu:-top-1 group-data-replie/menu:bg-club-800 group-data-replie/menu:px-1 group-data-replie/menu:text-[10px] group-data-replie/menu:leading-4 group-data-replie/menu:text-white">
           {compteur}
         </span>
       ) : null}
-      {externe ? <IconeAdmin nom="fleche" className="size-3.5 text-neutral-400" /> : null}
+      {externe ? <IconeAdmin nom="fleche" className="size-3.5 text-neutral-400 group-data-replie/menu:hidden" /> : null}
     </>
   );
 
   const classes = cn(
-    "flex items-center gap-3 rounded-lg border px-2.5 py-[7px] text-[14px] transition-colors",
+    "relative flex items-center gap-3 rounded-lg border px-2.5 py-[7px] text-[14px] transition-colors group-data-replie/menu:justify-center group-data-replie/menu:px-0 group-data-replie/menu:py-2",
     actif
       ? "border-neutral-200 bg-white font-medium text-neutral-900 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
       : "border-transparent text-neutral-700 hover:bg-neutral-200/50",
@@ -56,7 +58,7 @@ function Entree({
 
   if (!item.href) {
     return (
-      <span title="Lien à venir" className={cn(classes, "cursor-default opacity-60 hover:bg-transparent")}>
+      <span title="Lien à venir" data-bulle={`${item.label} (à venir)`} className={cn(classes, "cursor-default opacity-60 hover:bg-transparent")}>
         {contenu}
       </span>
     );
@@ -64,14 +66,14 @@ function Entree({
 
   if (item.href.startsWith("https://")) {
     return (
-      <a href={item.href} target="_blank" rel="noopener" className={classes}>
+      <a href={item.href} target="_blank" rel="noopener" data-bulle={item.label} className={classes}>
         {contenu}
       </a>
     );
   }
 
   return (
-    <Link href={item.href as Route} aria-current={actif ? "page" : undefined} className={classes}>
+    <Link href={item.href as Route} aria-current={actif ? "page" : undefined} data-bulle={item.label} className={classes}>
       {contenu}
     </Link>
   );
@@ -94,18 +96,26 @@ export function BarreLaterale({
   const router = useRouter();
   const recherche = useRef<HTMLInputElement>(null);
   const [filtre, setFiltre] = useState("");
+  const { replie: menuReplie, changer } = useMenu();
   const [replies, setReplies] = useState<Record<string, boolean>>({});
+
+  /** Repliée, la barre cache le champ : elle se déplie d'abord. */
+  const chercher = () => {
+    flushSync(() => changer(false));
+    recherche.current?.focus();
+  };
 
   useEffect(() => {
     const surTouche = (evenement: KeyboardEvent) => {
       if ((evenement.metaKey || evenement.ctrlKey) && evenement.key.toLowerCase() === "k") {
         evenement.preventDefault();
-        recherche.current?.focus();
+        if (menuReplie && window.matchMedia("(min-width: 1024px)").matches) chercher();
+        else recherche.current?.focus();
       }
     };
     document.addEventListener("keydown", surTouche);
     return () => document.removeEventListener("keydown", surTouche);
-  }, []);
+  });
 
   const terme = normaliser(filtre.trim());
   const groupes = adminNav
@@ -119,11 +129,37 @@ export function BarreLaterale({
 
   return (
     <div className="flex h-full flex-col">
-      {marque}
+      <div className="flex items-center gap-1 group-data-replie/menu:flex-col group-data-replie/menu:gap-2">
+        {marque}
+        <button
+          type="button"
+          aria-expanded={!menuReplie}
+          aria-label={menuReplie ? "Déplier le menu" : "Replier le menu"}
+          title={menuReplie ? undefined : "Replier le menu"}
+          data-bulle="Déplier le menu"
+          onClick={() => {
+            setFiltre("");
+            changer(!menuReplie);
+          }}
+          className="hidden rounded-lg p-2 text-neutral-500 outline-none hover:bg-neutral-200/60 hover:text-neutral-800 focus-visible:ring-2 focus-visible:ring-club-600/40 lg:block"
+        >
+          <IconeAdmin nom="panneau" className={cn("size-[18px]", menuReplie && "-scale-x-100")} />
+        </button>
+      </div>
+
+      <button
+        type="button"
+        aria-label="Rechercher une rubrique"
+        data-bulle="Rechercher"
+        onClick={chercher}
+        className="mt-2 hidden justify-center rounded-lg border border-neutral-200 bg-white py-2 text-neutral-500 hover:text-neutral-800 group-data-replie/menu:flex"
+      >
+        <IconeAdmin nom="recherche" className="size-4" />
+      </button>
 
       <form
         role="search"
-        className="relative mt-4"
+        className="relative mt-4 group-data-replie/menu:hidden"
         onSubmit={(evenement) => {
           evenement.preventDefault();
           const premier = groupes.flatMap((g) => g.items).find((item) => item.href);
@@ -166,19 +202,19 @@ export function BarreLaterale({
         </span>
       </form>
 
-      <nav aria-label="Rubriques du back-office" className="mt-4 flex-1 space-y-5">
+      <nav aria-label="Rubriques du back-office" className="mt-4 flex-1 space-y-5 group-data-replie/menu:space-y-3">
         {groupes.map((groupe) => {
           const cle = groupe.titre ?? "principal";
           const replie = !terme && replies[cle];
 
           return (
-            <div key={cle}>
+            <div key={cle} className="group-data-replie/menu:border-t group-data-replie/menu:border-neutral-200 group-data-replie/menu:pt-3 group-data-replie/menu:first:border-t-0 group-data-replie/menu:first:pt-0">
               {groupe.titre ? (
                 <button
                   type="button"
                   aria-expanded={!replie}
                   onClick={() => setReplies((etat) => ({ ...etat, [cle]: !etat[cle] }))}
-                  className="mb-1 flex w-full items-center justify-between px-2 text-[12px] text-neutral-500 hover:text-neutral-700"
+                  className="mb-1 flex w-full items-center justify-between px-2 text-[12px] text-neutral-500 hover:text-neutral-700 group-data-replie/menu:hidden"
                 >
                   {groupe.titre}
                   <IconeAdmin
@@ -187,15 +223,13 @@ export function BarreLaterale({
                   />
                 </button>
               ) : null}
-              {replie ? null : (
-                <ul className="space-y-0.5">
-                  {groupe.items.map((item) => (
-                    <li key={item.label}>
-                      <Entree item={item} chemin={chemin} compteurs={compteurs} />
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ul className={cn("space-y-0.5", replie && "hidden group-data-replie/menu:block")}>
+                {groupe.items.map((item) => (
+                  <li key={item.label}>
+                    <Entree item={item} chemin={chemin} compteurs={compteurs} />
+                  </li>
+                ))}
+              </ul>
             </div>
           );
         })}
@@ -215,10 +249,11 @@ export function BarreLaterale({
             href="/"
             target="_blank"
             rel="noopener"
-            className="flex items-center gap-3 rounded-lg border border-transparent px-2.5 py-[7px] text-[14px] text-neutral-700 transition-colors hover:bg-neutral-200/50"
+            data-bulle="Voir le site"
+            className="flex items-center gap-3 rounded-lg border border-transparent px-2.5 py-[7px] text-[14px] text-neutral-700 transition-colors hover:bg-neutral-200/50 group-data-replie/menu:justify-center group-data-replie/menu:px-0 group-data-replie/menu:py-2"
           >
             <IconeAdmin nom="externe" className="text-neutral-500" />
-            Voir le site
+            <span className="group-data-replie/menu:sr-only">Voir le site</span>
           </a>
         </li>
       </ul>

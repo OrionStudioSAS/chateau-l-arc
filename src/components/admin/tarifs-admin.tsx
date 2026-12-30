@@ -716,7 +716,7 @@ export function TarifsAdmin({ grille }: { grille: GrilleTarifs }) {
       <div aria-hidden="true" className="h-24" />
 
       {nombre > 0 ? (
-        <div role="region" aria-label="Modifications non publiées" className="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-3 rounded-xl bg-neutral-900 px-4 py-3 text-white shadow-2xl sm:inset-x-6 lg:left-[256px]">
+        <div role="region" aria-label="Modifications non publiées" className="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-3 rounded-xl bg-neutral-900 px-4 py-3 text-white shadow-2xl sm:inset-x-6 lg:left-[calc(var(--menu-bord)+8px)]">
           <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-or-400" />
           <div className="min-w-0 flex-1">
             <p className="text-[14px] font-medium">
@@ -780,7 +780,7 @@ export function TarifsAdmin({ grille }: { grille: GrilleTarifs }) {
       ) : null}
 
       {message ? (
-        <p role="status" className={cn("fixed left-1/2 z-[60] -translate-x-1/2 rounded-lg px-4 py-2.5 text-[14px] text-white shadow-lg lg:left-[calc(50%+120px)]", message.ok ? "bg-club-800" : "bg-red-700", nombre > 0 ? "bottom-24" : "bottom-4")}>
+        <p role="status" className={cn("fixed left-1/2 z-[60] -translate-x-1/2 rounded-lg px-4 py-2.5 text-[14px] text-white shadow-lg lg:left-[calc(50%+var(--menu-bord)/2)]", message.ok ? "bg-club-800" : "bg-red-700", nombre > 0 ? "bottom-24" : "bottom-4")}>
           {message.texte}
         </p>
       ) : null}

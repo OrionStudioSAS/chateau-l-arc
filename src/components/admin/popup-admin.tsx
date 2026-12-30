@@ -398,7 +398,7 @@ export function PopupAdmin({ popup }: { popup: Popup | null }) {
         <div
           role="region"
           aria-label="Modifications non publiées"
-          className="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-xl flex-wrap items-center gap-x-4 gap-y-3 rounded-xl bg-neutral-900 px-4 py-3 text-white shadow-2xl sm:inset-x-6 lg:left-[256px]"
+          className="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-xl flex-wrap items-center gap-x-4 gap-y-3 rounded-xl bg-neutral-900 px-4 py-3 text-white shadow-2xl sm:inset-x-6 lg:left-[calc(var(--menu-bord)+8px)]"
         >
           <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-or-400" />
           <div className="min-w-0 flex-1">
@@ -424,7 +424,7 @@ export function PopupAdmin({ popup }: { popup: Popup | null }) {
         <p
           role="status"
           className={cn(
-            "fixed left-1/2 z-40 -translate-x-1/2 rounded-lg px-4 py-2.5 text-[14px] text-white shadow-lg lg:left-[calc(50%+120px)]",
+            "fixed left-1/2 z-40 -translate-x-1/2 rounded-lg px-4 py-2.5 text-[14px] text-white shadow-lg lg:left-[calc(50%+var(--menu-bord)/2)]",
             message.ok ? "bg-club-800" : "bg-red-700",
             modifies.length > 0 ? "bottom-24" : "bottom-4",
           )}

@@ -78,7 +78,13 @@ const traces = {
   ),
   chevronHaut: <path d="m6 15 6-6 6 6" />,
   chevronDroite: <path d="m9 6 6 6-6 6" />,
-  selecteur: <path d="m8 9 4-4 4 4m-8 6 4 4 4-4" />,
+  /** Barre latérale à replier ; retourné quand elle est repliée. */
+  panneau: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16m7-11-3 3 3 3" />
+    </>
+  ),
   crayon: <path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />,
   camera: (
     <>

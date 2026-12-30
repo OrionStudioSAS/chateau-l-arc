@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 
 import { BarreHaute } from "@/components/admin/barre-haute";
 import { BarreLaterale } from "@/components/admin/barre-laterale";
+import { CadreAdmin } from "@/components/admin/cadre";
 import { DeconnexionBouton } from "@/components/admin/deconnexion-bouton";
-import { IconeAdmin } from "@/components/admin/icone-admin";
 import { MenuCompte } from "@/components/admin/menu-compte";
 import { Blason } from "@/components/ui/blason";
 import { site } from "@/config/site";
@@ -47,6 +48,7 @@ function libellePublication(iso: string | null): string | null {
  */
 export default async function TableauDeBordLayout({ children }: LayoutProps<"/admin">) {
   const utilisateur = await exigerUtilisateur();
+  const menuReplie = (await cookies()).get("menu_admin")?.value === "replie";
   const [competitions, publication, demandes] = await Promise.all([
     lireContenu("competitions"),
     derniereModification("contenu"),
@@ -61,20 +63,23 @@ export default async function TableauDeBordLayout({ children }: LayoutProps<"/ad
   };
 
   const marque = (
-    <Link href="/admin" className="flex items-center gap-3 rounded-lg px-1.5 py-1 hover:bg-neutral-200/40">
+    <Link
+      href="/admin"
+      data-bulle={site.shortName}
+      className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1.5 py-1 hover:bg-neutral-200/40 group-data-replie/menu:flex-none group-data-replie/menu:px-1"
+    >
       <span
         aria-hidden="true"
         className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-club-950"
       >
         <Blason className="h-5" />
       </span>
-      <span className="min-w-0 flex-1">
+      <span className="min-w-0 flex-1 group-data-replie/menu:sr-only">
         <span className="block truncate text-[14px] font-semibold leading-tight text-neutral-900">
           {site.shortName}
         </span>
         <span className="block truncate text-[12px] text-neutral-500">Golf Club · Fuveau</span>
       </span>
-      <IconeAdmin nom="selecteur" className="size-4 text-neutral-400" />
     </Link>
   );
 
@@ -87,17 +92,13 @@ export default async function TableauDeBordLayout({ children }: LayoutProps<"/ad
   );
 
   return (
-    <div className="min-h-screen bg-[#f4f4f1] lg:flex lg:gap-2 lg:p-2">
-      <aside className="sticky top-2 hidden h-[calc(100vh-1rem)] w-[232px] shrink-0 overflow-y-auto px-1.5 py-2 lg:block">
-        {barre}
-      </aside>
-
+    <CadreAdmin initial={menuReplie} barre={barre}>
       <div className="min-w-0 flex-1 bg-white lg:rounded-xl lg:border lg:border-neutral-200">
         <BarreHaute publication={libellePublication(publication)} tiroir={barre} />
         <main className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9">
           <div className="mx-auto max-w-[1110px]">{children}</div>
         </main>
       </div>
-    </div>
+    </CadreAdmin>
   );
 }

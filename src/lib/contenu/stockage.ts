@@ -1,10 +1,14 @@
 import "server-only";
 
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 import actualitesEmbarquees from "@contenu/actualites.json";
 import articlesEmbarques from "@contenu/articles.json";
 import categoriesEmbarquees from "@contenu/categories.json";
 import competitionsEmbarquees from "@contenu/competitions.json";
 import evenementsEmbarques from "@contenu/evenements.json";
+import mediathequeEmbarquee from "@contenu/mediatheque.json";
 import popupEmbarquee from "@contenu/popup.json";
 import statutEmbarque from "@contenu/statut.json";
 import tarifsEmbarques from "@contenu/tarifs.json";
@@ -18,7 +22,9 @@ import type {
   StatutCompetition,
 } from "@/lib/api/types";
 import type { EvenementCalendrier } from "@/lib/evenements";
+import type { FicheMedia } from "@/lib/medias";
 import { completerGrille, type GrilleTarifs } from "@/lib/tarifs";
+import { analyser, CHEMIN_CONSTANTES, type SectionCms } from "@/lib/cms/constantes";
 import { depotConfigure, lireTexte } from "@/lib/contenu/depot";
 
 /**
@@ -114,6 +120,8 @@ type Fichiers = {
   popup: FichierPopup;
   competitions: FicheCompetition[];
   evenements: EvenementCalendrier[];
+  /** Fichiers ajoutés depuis la Médiathèque, du plus récent au plus ancien. */
+  mediatheque: FicheMedia[];
   tarifs: GrilleTarifs;
 };
 
@@ -128,6 +136,7 @@ export const cheminsContenu: Record<CleContenu, string> = {
   popup: "contenu/popup.json",
   competitions: "contenu/competitions.json",
   evenements: "contenu/evenements.json",
+  mediatheque: "contenu/mediatheque.json",
   tarifs: "contenu/tarifs.json",
 };
 
@@ -147,6 +156,7 @@ const embarques: Fichiers = {
   popup: popupEmbarquee as FichierPopup,
   competitions: competitionsEmbarquees as FicheCompetition[],
   evenements: evenementsEmbarques as EvenementCalendrier[],
+  mediatheque: mediathequeEmbarquee as FicheMedia[],
   tarifs: completerGrille(tarifsEmbarques as GrilleTarifs),
 };
 
@@ -179,6 +189,14 @@ export async function lireDans<C extends CleContenu>(
 ): Promise<Fichiers[C]> {
   const texte = await lire(cheminsContenu[cle]);
   return texte === null ? embarques[cle] : completer(cle, JSON.parse(texte) as Fichiers[C]);
+}
+
+/** Textes et images des pages (src/constants.ts) : la dernière version publiée fait foi. */
+export async function lireConstantes(): Promise<SectionCms[]> {
+  const contenu =
+    (depotConfigure() ? await lireTexte(CHEMIN_CONSTANTES) : null) ??
+    (await readFile(path.join(/* turbopackIgnore: true */ process.cwd(), CHEMIN_CONSTANTES), "utf8").catch(() => ""));
+  return analyser(contenu);
 }
 
 /** Sérialisation stable, lisible dans les diffs GitHub. */

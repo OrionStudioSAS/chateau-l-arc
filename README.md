@@ -121,6 +121,7 @@ pour Orion admin, le dépôt GitHub fait office de stockage.
 | `contenu/categories.json` | Thèmes du Journal, dans l'ordre d'affichage |
 | `contenu/popup.json` | Pop-up marketing (une seule) |
 | `contenu/tarifs.json` | Grille tarifaire (green fees, carnets, locations, abonnements, saisons), lue par l'accueil, la page Tarifs et la FAQ |
+| `contenu/mediatheque.json` | Fichiers ajoutés depuis la Médiathèque (nom, description, dimensions). Le fichier lui-même est dans `contenu/fichiers/mediatheque/` |
 | `contenu/fichiers/` | PDF de résultats et affiches déposés, servis par `/fichiers/…` |
 
 Chaque publication du back-office est **un commit** sur `main`, fait par l'API REST de
@@ -137,6 +138,12 @@ touche que `contenu/`.
 
 Le dépôt étant public, tout ce qui est saisi dans le back-office (brouillons compris)
 y est lisible.
+
+La **Médiathèque** (CMS › Médiathèque) réunit les fichiers ajoutés par le club, ceux des
+articles, actualités et compétitions, les images de `public/images` (recensées avant `dev`
+et `build` par `scripts/index-medias.mjs`) et les vidéos YouTube des pages. Seuls les
+ajouts se modifient ou se suppriment, et jamais tant que leur adresse est citée sur le
+site. Le bouton « Médiathèque » des champs image et PDF y reprend une **copie** du fichier.
 
 ### Accès et authentification
 

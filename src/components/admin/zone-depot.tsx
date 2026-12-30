@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { IconeAdmin, type NomIconeAdmin } from "@/components/admin/icone-admin";
+import { BoutonMediatheque } from "@/components/admin/mediatheque/choix";
 import { cn } from "@/lib/cn";
 
 /**
@@ -15,6 +16,7 @@ export function ZoneDepot({
   icone,
   invite,
   formats,
+  mediatheque,
   fichier,
   onChoisir,
   onRetirer,
@@ -25,9 +27,12 @@ export function ZoneDepot({
   /** Texte de l'emplacement vide (« Ajouter une image »). */
   invite: string;
   formats: string;
+  /** Ce que propose le bouton « Médiathèque ». */
+  mediatheque: "image" | "document";
   /** Fichier en place : vignette ou étiquette de format, nom et détail. */
   fichier: { vignette: React.ReactNode; nom: string; detail: string } | null;
-  onChoisir: (fichier: File) => void;
+  /** `alt` : description d'une image reprise de la médiathèque. */
+  onChoisir: (fichier: File, alt?: string) => void;
   onRetirer: () => void;
 }) {
   const [survol, setSurvol] = useState(false);
@@ -96,6 +101,7 @@ export function ZoneDepot({
           <span className="text-[12px] text-neutral-500">{formats}</span>
         </label>
       )}
+      <BoutonMediatheque type={mediatheque} onChoisir={onChoisir} className="-ml-1 mt-1" />
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { IconeAdmin } from "@/components/admin/icone-admin";
 import { Pastille } from "@/components/admin/pastille";
 import { useSaisieLocale } from "@/components/admin/saisie-locale";
 import { ZoneDepot } from "@/components/admin/zone-depot";
+import { FORMAT_ACTUALITE, FORMATS_FICHIER_IMAGE, texteFormat } from "@/config/formats-medias";
 import { TexteRiche } from "@/components/ui/texte-riche";
 import { LONGUEUR_MAX_TEXTE_ACTU, LONGUEUR_MAX_TITRE_ACTU } from "@/lib/actualites";
 import {
@@ -206,14 +207,14 @@ export function EditeurActualite({
     };
   }, []);
 
-  const choisirImage = async (fichier: File) => {
+  const choisirImage = async (fichier: File, alt?: string) => {
     try {
       const [grande, petite] = await Promise.all([
         reduireImage(fichier, LARGEUR_GRANDE, 2000),
         reduireImage(fichier, LARGEUR_PETITE, 1000),
       ]);
       setPieces((p) => ({ ...p, image: { grande, petite, apercu: URL.createObjectURL(grande.fichier) } }));
-      setB((actuel) => ({ ...actuel, image: { url: "", alt: actuel.image?.alt ?? "", width: grande.largeur, height: grande.hauteur } }));
+      setB((actuel) => ({ ...actuel, image: { url: "", alt: actuel.image?.alt || alt || "", width: grande.largeur, height: grande.hauteur } }));
       setErreur(null);
     } catch {
       setErreur("Cette image est illisible. Essayez un JPEG ou un PNG.");
@@ -317,14 +318,15 @@ export function EditeurActualite({
                 accept="image/jpeg,image/png,image/webp"
                 icone="image"
                 invite="Ajouter une image"
-                formats="JPEG, PNG ou WebP, format paysage conseillé. Réduite automatiquement."
+                formats={`${texteFormat(FORMAT_ACTUALITE)} conseillé. ${FORMATS_FICHIER_IMAGE}.`}
+                mediatheque="image"
                 fichier={
                   b.image && imageVue
                     ? {
                         // eslint-disable-next-line @next/next/no-img-element
                         vignette: <img src={imageVue} alt="" className="h-14 w-20 shrink-0 rounded-md object-cover" />,
                         nom: pieces.image?.grande.fichier.name ?? "Image en ligne",
-                        detail: `${b.image.width} × ${b.image.height} px`,
+                        detail: `${b.image.width} × ${b.image.height} px (conseillé : ${texteFormat(FORMAT_ACTUALITE)})`,
                       }
                     : null
                 }
@@ -362,6 +364,7 @@ export function EditeurActualite({
                 icone="envoi"
                 invite="Ajouter un PDF ou un autre fichier"
                 formats="PDF, Word, Excel ou image, 4 Mo maximum"
+                mediatheque="document"
                 fichier={
                   b.fichier && extensionFichier
                     ? {

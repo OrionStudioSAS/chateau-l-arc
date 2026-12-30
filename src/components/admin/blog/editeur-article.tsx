@@ -17,6 +17,7 @@ import { annoncerEnsuite, useMessage } from "@/components/admin/message";
 import { Pastille } from "@/components/admin/pastille";
 import { useSaisieLocale } from "@/components/admin/saisie-locale";
 import { ZoneDepot } from "@/components/admin/zone-depot";
+import { FORMAT_ARTICLE, FORMATS_FICHIER_IMAGE, texteFormat } from "@/config/formats-medias";
 import type { BlocArticle, CategorieJournal, TraductionArticle } from "@/lib/api/types";
 import {
   anglaisCommence,
@@ -249,21 +250,23 @@ export function EditeurArticle({
       return sections.flat();
     });
 
-  const choisirImage = async (cle: string, fichier: File) => {
+  const choisirImage = async (cle: string, fichier: File, alt?: string) => {
     try {
       const [grande, petite] = await Promise.all([
         reduireImage(fichier, LARGEUR_GRANDE, 2000),
         reduireImage(fichier, LARGEUR_PETITE, 1000),
       ]);
       setPieces((p) => ({ ...p, images: { ...p.images, [cle]: { grande, petite, apercu: URL.createObjectURL(grande.fichier) } } }));
-      const image = { url: "", width: grande.largeur, height: grande.hauteur };
+      const nouvelle = { url: "", width: grande.largeur, height: grande.hauteur };
+      // Description déjà saisie ici, sinon celle de la médiathèque.
+      const decrite = (saisie?: string) => ({ ...nouvelle, alt: saisie || alt || "" });
       setB((actuel) =>
         cle === UNE
-          ? { ...actuel, image: { alt: "", legende: "", ...actuel.image, ...image } }
+          ? { ...actuel, image: { legende: "", ...actuel.image, ...decrite(actuel.image?.alt) } }
           : {
               ...actuel,
               blocs: actuel.blocs.map((bloc) =>
-                bloc.id === cle && bloc.type === "image" ? { ...bloc, image: { alt: "", ...bloc.image, ...image } } : bloc,
+                bloc.id === cle && bloc.type === "image" ? { ...bloc, image: decrite(bloc.image?.alt) } : bloc,
               ),
             },
       );
@@ -654,7 +657,7 @@ export function EditeurArticle({
                         onMenu={() => setMenu({ rang, remplace: bloc.id })}
                         image={pieces.images[bloc.id]?.apercu}
                         fichier={pieces.fichiers[bloc.id]}
-                        onImage={(f) => choisirImage(bloc.id, f)}
+                        onImage={(f, alt) => choisirImage(bloc.id, f, alt)}
                         onFichier={(f) => choisirFichier(bloc.id, f)}
                         {...champsCommuns}
                       />
@@ -853,7 +856,8 @@ export function EditeurArticle({
                       accept="image/jpeg,image/png,image/webp"
                       icone="image"
                       invite="Ajouter une image"
-                      formats="Format paysage conseillé"
+                      formats={`${texteFormat(FORMAT_ARTICLE)} conseillé. ${FORMATS_FICHIER_IMAGE}.`}
+                      mediatheque="image"
                       fichier={
                         b.image && imageVue
                           ? {
@@ -864,7 +868,7 @@ export function EditeurArticle({
                             }
                           : null
                       }
-                      onChoisir={(f) => choisirImage(UNE, f)}
+                      onChoisir={(f, alt) => choisirImage(UNE, f, alt)}
                       onRetirer={() => maj({ image: null })}
                     />
                   )}

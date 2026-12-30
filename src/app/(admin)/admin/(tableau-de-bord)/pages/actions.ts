@@ -1,6 +1,7 @@
 "use server";
 
-import { listesExtensibles } from "@/config/pages-cms";
+import { estChampVideo } from "@/config/formats-medias";
+import { erreurNombre, listesExtensibles, listesRepliables } from "@/config/pages-cms";
 import { exigerUtilisateur } from "@/lib/admin/session";
 import { analyser, appliquer, CHEMIN_CONSTANTES, verifierConstantes, type MiseAJourCms } from "@/lib/cms/constantes";
 import { commiter, type Changement } from "@/lib/contenu/depot";
@@ -11,6 +12,7 @@ import { CHEMINS_TRADUCTIONS } from "@/lib/traductions/depot";
 import { reindexerTraductions } from "@/lib/traductions/reindexer";
 import { euros, valeursTarifs } from "@/lib/tarifs";
 import { avertissementValeurs, valeursInconnues } from "@/lib/valeurs";
+import { identifiantYoutube } from "@/lib/youtube";
 
 /** Trie les clés d'un objet (diffs GitHub stables). */
 const trier = <T,>(objet: Record<string, T>) =>
@@ -39,6 +41,30 @@ export async function publierPage(
   }
   const titrePage = String(formData.get("page") ?? "une page").slice(0, 60);
   if (mises.length === 0) return { ok: false, message: "Aucune modification à publier." };
+
+  // Une vidéo mal saisie laisserait un lecteur vide sur le site.
+  const videos = mises.flatMap((m) =>
+    m.type === "texte"
+      ? estChampVideo(m.nom) ? [m.valeur] : []
+      : m.type === "objets"
+        ? m.valeur.flatMap((objet) => Object.entries(objet).filter(([cle]) => estChampVideo(m.nom, cle)).map(([, v]) => v))
+        : [],
+  );
+  if (videos.some((v) => identifiantYoutube(String(v)) !== String(v))) {
+    return { ok: false, message: "Une vidéo n'est pas reconnue : collez son lien YouTube, puis publiez à nouveau." };
+  }
+
+  // Carte de score : des nombres plausibles seulement.
+  for (const m of mises) {
+    const liste = listesRepliables[m.nom];
+    if (!liste || m.type !== "objets") continue;
+    for (const [i, objet] of m.valeur.entries()) {
+      for (const cle of Object.keys(liste.nombres)) {
+        const erreur = erreurNombre(m.nom, cle, String(objet[cle] ?? ""));
+        if (erreur) return { ok: false, message: `${liste.element} ${i + 1}, ${liste.libelles[cle]} : ${erreur.toLowerCase()}.` };
+      }
+    }
+  }
 
   // Images jointes : validées puis rangées dans public/images/ (nom unique).
   const images = new Map<string, { chemin: string; contenu: Uint8Array }>();

@@ -15,6 +15,16 @@ export function CmsBridge() {
     const zones = (path: string) =>
       document.querySelectorAll<HTMLElement>(`[data-cms-path="${CSS.escape(path)}"]`);
 
+    // Zone demandée mais pas encore affichée (autre trou du parcours…).
+    let enAttente: string | null = null;
+    const activer = (path: string) => {
+      document.querySelectorAll(".cms-active").forEach((el) => el.classList.remove("cms-active"));
+      const cible = zones(path);
+      cible.forEach((el) => el.classList.add("cms-active"));
+      cible[0]?.scrollIntoView({ behavior: "smooth", block: "center" });
+      enAttente = cible.length ? null : path;
+    };
+
     const handleMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin) return;
 
@@ -35,17 +45,12 @@ export function CmsBridge() {
               if (e.data.value) img.src = e.data.value;
             }
           } else {
-            el.textContent = e.data.value;
+            el.textContent = e.data.value || (el.dataset.cmsInvite ?? "");
           }
         });
       }
 
-      if (e.data?.type === "cms:focus") {
-        document.querySelectorAll(".cms-active").forEach((el) => el.classList.remove("cms-active"));
-        const cible = zones(e.data.path);
-        cible.forEach((el) => el.classList.add("cms-active"));
-        cible[0]?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      if (e.data?.type === "cms:focus") activer(e.data.path);
     };
 
     // Aperçu : pas de navigation (liens, formulaires), seules les zones s'éditent.
@@ -88,6 +93,7 @@ export function CmsBridge() {
     // page Contact, confirmation…), pour que leurs champs apparaissent.
     let derniere = "";
     const annoncer = () => {
+      if (enAttente) activer(enAttente);
       const chemins = [
         ...new Set([...document.querySelectorAll("[data-cms-path]")].map((el) => el.getAttribute("data-cms-path"))),
       ];

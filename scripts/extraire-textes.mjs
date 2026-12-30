@@ -2,7 +2,7 @@
 // public à traduire (Orion Translate), dans src/traductions/interface.json :
 //   - chaque `tr("…")` du code ;
 //   - les titres et descriptions des pages (métadonnées), les fils d'Ariane ;
-//   - les libellés de données écrits dans le code (trous, repères, académie,
+//   - les libellés de données écrits dans le code (repères, académie,
 //     menus, états des compétitions…) ;
 //   - les contenus du back-office lus dans contenu/ (tarifs, statut, bandeau,
 //     pop-up, compétitions, autres dates du calendrier). Le back-office relit
@@ -70,7 +70,6 @@ const donnees = [
   ["src/config/site.ts", /\b(label|nom|horaires|heroAccroche):\s*"((?:[^"\\]|\\.)*)"/g, "Menus et pied de page"],
   ["src/lib/academie.ts", /\b(titre|libelle|rythme|description|etiquette|texte|noteJuniors|notePrestige)\s*[:=]\s*"((?:[^"\\]|\\.)*)"/g, "L'Académie (formules)"],
   ["src/lib/academie.ts", /points:\s*\[([^\]]*)\]/g, "L'Académie (formules)"],
-  ["src/lib/parcours.ts", /\b(description|conseilDuPro):\s*"((?:[^"\\]|\\.)*)"/g, "Le parcours (trou par trou)"],
   ["src/lib/reperes.ts", /\b(nom):\s*"((?:[^"\\]|\\.)*)"/g, "Le parcours (trou par trou)"],
   ["src/lib/tarifs.ts", /\b(question|reponse):\s*"((?:[^"\\]|\\.)*)"/g, "Tarifs (questions)"],
   ["src/lib/statut.ts", /\b(libelle):\s*[`"]((?:[^"`\\]|\\.)*)[`"]/g, "État du parcours"],

@@ -13,6 +13,7 @@ import {
 } from "@/components/admin/competitions/champs";
 import { CarteApercu } from "@/components/admin/competitions/carte-apercu";
 import { IconeAdmin } from "@/components/admin/icone-admin";
+import { FORMAT_AFFICHE, FORMATS_FICHIER_IMAGE, texteFormat } from "@/config/formats-medias";
 import { TexteRiche } from "@/components/ui/texte-riche";
 import {
   FORMULES,
@@ -23,6 +24,7 @@ import {
   SUGGESTIONS_CATEGORIES,
   type BrouillonCompetition,
 } from "@/lib/admin/brouillon-competition";
+import { BoutonMediatheque } from "@/components/admin/mediatheque/choix";
 import { depuis, reduireImage } from "@/lib/admin/navigateur";
 import { libellesCategorie } from "@/lib/competitions";
 import { cn } from "@/lib/cn";
@@ -493,7 +495,7 @@ export function AssistantCompetition({
                             {pieces.affiche?.fichier.name ?? imageAffiche.split("/").pop()}
                           </p>
                           <p className="text-[12px] text-neutral-500">
-                            {pieces.affiche ? `${pieces.affiche.largeur} × ${pieces.affiche.hauteur} · ` : ""}format portrait conseillé
+                            {pieces.affiche ? `${pieces.affiche.largeur} × ${pieces.affiche.hauteur} · ` : ""}format conseillé : {texteFormat(FORMAT_AFFICHE)}
                           </p>
                         </div>
                         <button type="button" onClick={() => champAffiche.current?.click()} className="rounded-md px-2.5 py-1.5 text-[14px] text-neutral-700 hover:bg-neutral-200/60">
@@ -519,9 +521,10 @@ export function AssistantCompetition({
                       >
                         <IconeAdmin nom="image" className="size-5 text-neutral-400" />
                         Ajouter une affiche
-                        <span className="text-[12px] text-neutral-400">JPEG, PNG ou WebP · réduite automatiquement</span>
+                        <span className="text-[12px] text-neutral-400">{texteFormat(FORMAT_AFFICHE)} conseillé. {FORMATS_FICHIER_IMAGE}.</span>
                       </button>
                     )}
+                    <BoutonMediatheque onChoisir={(f) => void choisirAffiche(f)} className="-ml-1 mt-1" />
                   </>
                 )}
               </Champ>
@@ -575,6 +578,7 @@ export function AssistantCompetition({
                         Ajouter le règlement (PDF, 2 Mo max.)
                       </button>
                     )}
+                    <BoutonMediatheque type="pdf" onChoisir={choisirReglement} className="-ml-1 mt-1" />
                   </>
                 )}
               </Champ>

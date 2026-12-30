@@ -1,3 +1,6 @@
+import { bilanTrous, NOMBRES_TROU } from "@/lib/parcours";
+import { REPERES } from "@/lib/reperes";
+
 /**
  * Pages modifiables dans l'éditeur visuel du back-office (rubrique « Pages »).
  * L'ordre est celui de la liste ; la vignette reprend la bannière de la page.
@@ -55,6 +58,50 @@ export const listesExtensibles: Record<
     },
   },
 };
+
+/**
+ * Longues listes à nombre d'éléments fixe : une ligne par élément, qui se
+ * déplie au clic (dans le panneau ou dans l'aperçu).
+ */
+export const listesRepliables: Record<
+  string,
+  {
+    titre: string;
+    element: string;
+    libelles: Record<string, string>;
+    /** Champs numériques et leurs bornes ; les autres sont des textes. */
+    nombres: Record<string, { min: number; max: number; facultatif?: boolean }>;
+    /** Résumé calculé sur toute la liste, sous son titre. */
+    bilan: (objets: Record<string, string>[]) => { totaux: string; alerte: string | null };
+    /** Mention à droite de l'élément replié (ce qu'il reste à remplir). */
+    mention: (objet: Record<string, string>) => string;
+  }
+> = {
+  EXPLORER_TROUS: {
+    titre: "Les 18 trous",
+    element: "Trou",
+    nombres: NOMBRES_TROU,
+    bilan: bilanTrous,
+    libelles: {
+      par: "Par",
+      hcp: "Handicap",
+      ...Object.fromEntries(REPERES.map(({ cle, nom }) => [cle, `${nom} (m)`])),
+      description: "Description",
+      conseil: "Conseil du pro (facultatif : vide, l'encadré n'apparaît pas)",
+      video: "Vidéo",
+    },
+    mention: (trou) => (trou.conseil?.trim() ? "" : "Sans conseil"),
+  },
+};
+
+/** Erreur sur un nombre d'une liste repliable (« Entre 1 et 18 »), sinon null. */
+export function erreurNombre(nom: string, cle: string, valeur: string): string | null {
+  const regle = listesRepliables[nom]?.nombres[cle];
+  if (!regle || (regle.facultatif && valeur === "")) return null;
+  return /^\d+$/.test(valeur) && Number(valeur) >= regle.min && Number(valeur) <= regle.max
+    ? null
+    : `Entre ${regle.min} et ${regle.max}`;
+}
 
 /** Clés d'objets qui portent une image, même vide (photo facultative). */
 export const clesImage = ["photo", "image", "logo"];

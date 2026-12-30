@@ -46,6 +46,7 @@ const groupes: AdminNavGroupe[] = [
       { label: "Pop-up marketing", href: "/admin/popup-marketing", icone: "megaphone" },
       { label: "Pages", href: "/admin/pages", icone: "page" },
       { label: "Blog & Actus", href: "/admin/blog", icone: "livre" },
+      { label: "Médiathèque", href: "/admin/mediatheque", icone: "image" },
     ],
   },
   {

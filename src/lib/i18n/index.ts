@@ -53,7 +53,8 @@ export function appliquerConstantes(dico: Dictionnaire): Constantes {
     const i = Number(rang);
     if (cle === undefined) {
       if (typeof tableau[i] === "string") tableau[i] = texte;
-    } else if (tableau[i] && typeof tableau[i] === "object" && typeof tableau[i][cle] === "string") {
+    } else if (tableau[i] && typeof tableau[i] === "object" && typeof tableau[i][cle] === "string" && tableau[i][cle]) {
+      // Texte français vidé (conseil du pro retiré…) : sa traduction ne s'affiche plus non plus.
       tableau[i] = { ...tableau[i], [cle]: texte };
     }
   }

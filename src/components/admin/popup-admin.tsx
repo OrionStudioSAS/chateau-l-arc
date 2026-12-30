@@ -10,6 +10,7 @@ import {
 import { ChampLien } from "@/components/admin/champ-lien";
 import { classeChamp } from "@/components/admin/competitions/champs";
 import { IconeAdmin } from "@/components/admin/icone-admin";
+import { FORMAT_POPUP, texteFormat } from "@/config/formats-medias";
 import { CartePopup } from "@/components/layout/carte-popup";
 import {
   JOURS_AVANT_RETOUR,
@@ -18,6 +19,7 @@ import {
   surtitrePopup,
 } from "@/lib/admin/popup";
 import type { Popup } from "@/lib/api/types";
+import { BoutonMediatheque } from "@/components/admin/mediatheque/choix";
 import { cn } from "@/lib/cn";
 import { aujourdhuiAParis, formatDate } from "@/lib/format";
 
@@ -263,7 +265,7 @@ export function PopupAdmin({ popup }: { popup: Popup | null }) {
                     <p className="text-[12px] text-neutral-500">
                       {image
                         ? `${image.largeur} × ${image.hauteur} · ${Math.round(image.fichier.size / 1024)} Ko · recadrée automatiquement`
-                        : "Image en ligne"}
+                        : `Image en ligne · format conseillé : ${texteFormat(FORMAT_POPUP)}`}
                     </p>
                   </div>
                   <button type="button" onClick={() => champImage.current?.click()} className="rounded-md px-2.5 py-1.5 text-[14px] text-neutral-700 hover:bg-neutral-200/60">
@@ -289,9 +291,10 @@ export function PopupAdmin({ popup }: { popup: Popup | null }) {
                 >
                   <IconeAdmin nom="image" className="size-5 text-neutral-400" />
                   Ajouter une image
-                  <span className="text-[12px] text-neutral-400">Recadrée automatiquement au format paysage</span>
+                  <span className="text-[12px] text-neutral-400">{texteFormat(FORMAT_POPUP)}. Recadrée automatiquement : sujet au centre.</span>
                 </button>
               )}
+              <BoutonMediatheque onChoisir={(f) => void choisirImage(f)} className="-ml-1 mt-1" />
             </div>
           </div>
 

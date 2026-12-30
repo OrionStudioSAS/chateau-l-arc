@@ -4,7 +4,8 @@ import Image from "next/image";
 import { Lien as Link } from "@/components/ui/lien";
 import { useEffect, useRef, useState } from "react";
 
-import { Editable } from "@/components/cms/editable";
+import { ChampVideo } from "@/components/cms/champ-video";
+import { Editable, useModeEdition } from "@/components/cms/editable";
 import { urlCarteDeScore } from "@/config/site";
 import { Container } from "@/components/ui/container";
 import { Surtitre } from "@/components/ui/surtitre";
@@ -13,13 +14,34 @@ import { REPERES } from "@/lib/reperes";
 import { useI18n } from "@/lib/i18n/client";
 import { typographie } from "@/lib/i18n/typographie";
 
+const CHEMIN_TROUS = "Le parcours · Trou par trou.EXPLORER_TROUS";
+
 export function ExplorerParcours() {
   const { T, tr, langue } = useI18n();
   const { citer, deuxPoints } = typographie(langue);
-  const { EXPLORER_SURTITRE, EXPLORER_TEXTE, EXPLORER_TITRE } = T;
+  const { EXPLORER_SURTITRE, EXPLORER_TEXTE, EXPLORER_TITRE, EXPLORER_TROUS } = T;
+  const edition = useModeEdition();
   const [numero, setNumero] = useState(1);
   const trou = TROUS.find((candidat) => candidat.numero === numero) ?? TROUS[0];
+  // Carte de score, textes et vidéo : contenus du back-office, dans l'ordre des trous.
+  const textes = EXPLORER_TROUS[trou.numero - 1];
+  const cheminTrou = `${CHEMIN_TROUS}.${trou.numero - 1}`;
+  const [guillemetOuvrant, guillemetFermant] = citer("|").split("|");
   const selecteur = useRef<HTMLDivElement>(null);
+
+  // Éditeur visuel : le trou dont on modifie un champ s'affiche dans l'aperçu.
+  useEffect(() => {
+    if (!edition) return;
+    const surMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.data?.type !== "cms:focus") return;
+      const chemin = String(e.data.path);
+      if (!chemin.startsWith(`${CHEMIN_TROUS}.`)) return;
+      const rang = Number(chemin.slice(CHEMIN_TROUS.length + 1).split(".")[0]);
+      if (TROUS[rang]) setNumero(TROUS[rang].numero);
+    };
+    window.addEventListener("message", surMessage);
+    return () => window.removeEventListener("message", surMessage);
+  }, [edition]);
 
   // Sélecteur mobile : le trou choisi (y compris via « Trou suivant ») est
   // ramené au centre de la rangée, sans faire défiler la page.
@@ -126,7 +148,7 @@ export function ExplorerParcours() {
               {/* Un seul lecteur est monté : changer de trou arrête la vidéo précédente. */}
               <div className="relative aspect-video min-h-[200px] w-full bg-black">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${trou.videoYoutubeId}?autoplay=1&mute=1&loop=1&playlist=${trou.videoYoutubeId}&playsinline=1&rel=0`}
+                  src={`https://www.youtube-nocookie.com/embed/${textes.video}?autoplay=1&mute=1&loop=1&playlist=${textes.video}&playsinline=1&rel=0`}
                   title={`${tr("Vidéo du trou n°")}${trou.numero}`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                   allowFullScreen
@@ -137,22 +159,26 @@ export function ExplorerParcours() {
               </div>
 
               <div className="bg-sable-100 px-5 py-6 sm:px-8">
+                <ChampVideo path={`${cheminTrou}.video`} identifiant={textes.video} />
                 <div className="flex flex-wrap items-center gap-4">
                   <p className="font-butler text-[28px] font-medium text-club-950">
                     {tr("Trou n°")}{trou.numero}
                   </p>
                   <span className="rounded-full bg-club-950 px-4 py-1.5 text-[12px] font-semibold text-sable-50">
-                    {tr("Par")} {trou.par} · HCP {trou.hcp}
+                    {tr("Par")} <Editable path={`${cheminTrou}.par`} invite="?">{textes.par}</Editable> · HCP{" "}
+                    <Editable path={`${cheminTrou}.hcp`} invite="?">{textes.hcp}</Editable>
                   </span>
                 </div>
 
-                {trou.description ? (
-                  <p className="mt-4 text-[16px] leading-relaxed text-encre/80">{tr(trou.description)}</p>
+                {textes.description || edition ? (
+                  <Editable path={`${cheminTrou}.description`} invite="Ajouter une description" as="p" className="mt-4 text-[16px] leading-relaxed text-encre/80">
+                    {textes.description}
+                  </Editable>
                 ) : null}
 
                 <ul className="mt-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3">
-                  {/* Un repère sans départ sur ce trou (orange, trous 10 à 18) n'est pas affiché. */}
-                  {REPERES.filter((repere) => trou.distances[repere.cle] !== null).map((repere) => (
+                  {/* Un repère sans départ sur ce trou (orange, trous 10 à 18) n'est pas affiché, sauf dans l'éditeur visuel. */}
+                  {REPERES.filter((repere) => textes[repere.cle] || edition).map((repere) => (
                     <li
                       key={repere.cle}
                       className="flex flex-col items-center gap-2 rounded-lg bg-white px-3 py-3 sm:px-4"
@@ -166,19 +192,22 @@ export function ExplorerParcours() {
                       />
                       <span className="text-[14px] font-semibold text-club-950">
                         <span className="sr-only">{tr("Départ")} {tr(repere.nom)}{deuxPoints}</span>
-                        {trou.distances[repere.cle]}&nbsp;m
+                        <Editable path={`${cheminTrou}.${repere.cle}`} invite="–">{textes[repere.cle]}</Editable>&nbsp;m
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                {trou.conseilDuPro ? (
+                {/* Trou sans conseil : l'encadré n'existe que dans l'éditeur visuel, pour l'écrire. */}
+                {textes.conseil || edition ? (
                   <figure className="mt-6 rounded-lg border border-dashed border-or-500/60 px-5 py-4">
                     <figcaption className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-or-600">
                       <span aria-hidden="true">🏌️</span> {tr("Le conseil du pro")}
                     </figcaption>
                     <blockquote className="mt-2 text-[15px] leading-relaxed text-encre/80">
-                      {citer(tr(trou.conseilDuPro))}
+                      {guillemetOuvrant}
+                      <Editable path={`${cheminTrou}.conseil`} invite="Ajouter le conseil du pro">{textes.conseil}</Editable>
+                      {guillemetFermant}
                     </blockquote>
                   </figure>
                 ) : null}

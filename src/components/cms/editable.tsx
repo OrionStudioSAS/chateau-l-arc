@@ -8,6 +8,8 @@ type EditableProps<T extends ElementType = "span"> = {
   as?: T;
   /** Zone d'image : l'aperçu remplace l'image qu'elle contient. */
   image?: boolean;
+  /** Texte facultatif : invitation affichée dans l'aperçu tant qu'il est vide (sinon, rien à cliquer). */
+  invite?: string;
 } & Omit<ComponentPropsWithoutRef<T>, "path" | "as">;
 
 const sAbonner = () => () => {};
@@ -26,6 +28,7 @@ export function Editable<T extends ElementType = "span">({
   path,
   as,
   image,
+  invite,
   children,
   ...props
 }: EditableProps<T>) {
@@ -46,8 +49,8 @@ export function Editable<T extends ElementType = "span">({
   }
 
   return (
-    <Tag data-cms-path={path} data-cms-image={image ? "" : undefined} onClick={handleClick} {...props}>
-      {children}
+    <Tag data-cms-path={path} data-cms-image={image ? "" : undefined} data-cms-invite={invite} onClick={handleClick} {...props}>
+      {children || invite}
     </Tag>
   );
 }

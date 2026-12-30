@@ -6,6 +6,7 @@ import { ChampLien } from "@/components/admin/champ-lien";
 import { Champ, classeChamp, EditeurTexte } from "@/components/admin/competitions/champs";
 import { IconeAdmin, type NomIconeAdmin } from "@/components/admin/icone-admin";
 import { ZoneDepot } from "@/components/admin/zone-depot";
+import { FORMATS_FICHIER_IMAGE } from "@/config/formats-medias";
 import type { BlocArticle } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
 import { ACCEPT_FICHIERS, extensionAcceptee, poidsFichier, TYPES_FICHIERS } from "@/lib/contenu/types-fichiers";
@@ -187,7 +188,7 @@ export function ChampsBloc({
   /** Image choisie, pas encore en ligne. */
   image?: string;
   fichier?: File;
-  onImage?: (fichier: File) => void;
+  onImage?: (fichier: File, alt?: string) => void;
   onFichier?: (fichier: File) => void;
   articles: ArticleCitable[];
   enseignants: { nom: string; titre: string }[];
@@ -313,7 +314,8 @@ export function ChampsBloc({
               accept="image/jpeg,image/png,image/webp"
               icone="image"
               invite="Ajouter une image"
-              formats="JPEG, PNG ou WebP. Réduite automatiquement."
+              formats={`1600 px de large conseillés, portrait ou paysage. ${FORMATS_FICHIER_IMAGE}.`}
+              mediatheque="image"
               fichier={
                 bloc.image && (image || bloc.image.url)
                   ? {
@@ -324,7 +326,7 @@ export function ChampsBloc({
                     }
                   : null
               }
-              onChoisir={(f) => onImage?.(f)}
+              onChoisir={(f, alt) => onImage?.(f, alt)}
               onRetirer={() => onChange({ ...bloc, image: null })}
             />
           )}
@@ -521,6 +523,7 @@ export function ChampsBloc({
               icone="envoi"
               invite="Ajouter un PDF ou un autre fichier"
               formats="PDF, Word, Excel ou image, 4 Mo maximum"
+              mediatheque="document"
               fichier={
                 bloc.fichier && extension
                   ? {

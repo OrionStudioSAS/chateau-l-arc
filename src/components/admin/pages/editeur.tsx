@@ -4,11 +4,22 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 
 import { publierPage } from "@/app/(admin)/admin/(tableau-de-bord)/pages/actions";
+import { BoutonMediatheque } from "@/components/admin/mediatheque/choix";
 import { classeChamp } from "@/components/admin/competitions/champs";
 import { IconeAdmin } from "@/components/admin/icone-admin";
-import { clesImage, listesExtensibles, type PageCms } from "@/config/pages-cms";
+import {
+  ecartFormat,
+  estChampVideo,
+  FORMAT_VIDEO,
+  formatImage,
+  FORMATS_FICHIER_IMAGE,
+  texteFormat,
+  type FormatImage,
+} from "@/config/formats-medias";
+import { clesImage, erreurNombre, listesExtensibles, listesRepliables, type PageCms } from "@/config/pages-cms";
 import { estImage, type ChampCms, type MiseAJourCms, type SectionCms } from "@/lib/cms/constantes";
 import { cn } from "@/lib/cn";
+import { identifiantYoutube } from "@/lib/youtube";
 
 type Valeur = ChampCms["valeur"];
 const PREFIXE_FICHIER = "fichier:";
@@ -44,6 +55,7 @@ function ChampImage({
   onChoisir,
   onRetirer,
   entiere,
+  format,
 }: {
   valeur: string;
   apercu: string;
@@ -52,46 +64,69 @@ function ChampImage({
   onRetirer?: () => void;
   /** Logo : montré en entier plutôt que recadré. */
   entiere?: boolean;
+  /** Format conseillé, rappelé sous l'image. */
+  format?: FormatImage;
 }) {
   const champ = useRef<HTMLInputElement>(null);
+  // Dimensions lues sur l'image affichée ; `src` évite de garder celles de la précédente.
+  const [lue, setLue] = useState<{ src: string; largeur: number; hauteur: number } | null>(null);
+  const dimensions = valeur && lue?.src === apercu ? lue : null;
+  const nouvelle = valeur.startsWith(PREFIXE_FICHIER);
+  const ecart = nouvelle && dimensions && format ? ecartFormat(dimensions, format) : null;
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-2">
-      {valeur ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={apercu} alt="" className={cn("h-12 w-16 rounded", entiere ? "bg-white object-contain" : "object-cover")} />
-      ) : (
-        <span className="flex h-12 w-16 items-center justify-center rounded bg-neutral-200/70 text-neutral-400">
-          <IconeAdmin nom="image" className="size-4" />
-        </span>
-      )}
-      <p className="min-w-0 flex-1 truncate text-[12px] text-neutral-500">
-        {!valeur ? "Aucune image" : valeur.startsWith(PREFIXE_FICHIER) ? "Nouvelle image" : valeur.split("/").pop()}
-      </p>
-      {valeur && onRetirer ? (
-        <button type="button" onClick={onRetirer} className="rounded-md px-2 py-1.5 text-[13px] text-neutral-500 hover:bg-neutral-200/60 hover:text-neutral-800">
-          Retirer
+    <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-2">
+      <div className="flex items-center gap-3">
+        {valeur ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={apercu}
+            alt=""
+            onLoad={(e) => setLue({ src: apercu, largeur: e.currentTarget.naturalWidth, hauteur: e.currentTarget.naturalHeight })}
+            className={cn("h-12 w-16 rounded", entiere ? "bg-white object-contain" : "object-cover")}
+          />
+        ) : (
+          <span className="flex h-12 w-16 items-center justify-center rounded bg-neutral-200/70 text-neutral-400">
+            <IconeAdmin nom="image" className="size-4" />
+          </span>
+        )}
+        <div className="min-w-0 flex-1 text-[12px] text-neutral-500">
+          <p className="truncate">{!valeur ? "Aucune image" : nouvelle ? "Nouvelle image" : valeur.split("/").pop()}</p>
+          {dimensions ? <p>{dimensions.largeur} × {dimensions.hauteur} px</p> : null}
+        </div>
+        {valeur && onRetirer ? (
+          <button type="button" onClick={onRetirer} className="rounded-md px-2 py-1.5 text-[13px] text-neutral-500 hover:bg-neutral-200/60 hover:text-neutral-800">
+            Retirer
+          </button>
+        ) : null}
+        <input
+          ref={champ}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="sr-only"
+          aria-label="Choisir une image"
+          onChange={(e) => {
+            const fichier = e.target.files?.[0];
+            if (fichier) onChoisir(fichier);
+            e.target.value = "";
+          }}
+        />
+        <button type="button" onClick={() => champ.current?.click()} className="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-200/60">
+          {valeur ? "Remplacer" : "Ajouter"}
         </button>
-      ) : null}
-      <input
-        ref={champ}
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        className="sr-only"
-        aria-label="Choisir une image"
-        onChange={(e) => {
-          const fichier = e.target.files?.[0];
-          if (fichier) onChoisir(fichier);
-          e.target.value = "";
-        }}
-      />
-      <button type="button" onClick={() => champ.current?.click()} className="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-200/60">
-        {valeur ? "Remplacer" : "Ajouter"}
-      </button>
+      </div>
+      <BoutonMediatheque onChoisir={onChoisir} className="mt-1 text-[12px]" />
+      <div className="mt-2 space-y-0.5 border-t border-neutral-200 px-1 pt-2 text-[12px] leading-relaxed text-neutral-600">
+        {format ? <p>Format conseillé : <span className="font-medium text-neutral-800">{texteFormat(format)}</span></p> : null}
+        {format?.conseil ? <p>{format.conseil}</p> : null}
+        <p className="text-neutral-500">{FORMATS_FICHIER_IMAGE}</p>
+        {ecart ? <p role="status" className="font-medium text-amber-800">{ecart}</p> : null}
+      </div>
     </div>
   );
 }
 
-function ChampTexte({
+/** Vidéo YouTube : un lien collé devient aussitôt son identifiant, la vignette confirme la vidéo. */
+function ChampLienVideo({
   id,
   valeur,
   actif,
@@ -104,7 +139,61 @@ function ChampTexte({
   onChange: (v: string) => void;
   onFocus: () => void;
 }) {
-  const long = valeur.length > 70 || valeur.includes("\n");
+  const identifiant = identifiantYoutube(valeur);
+  return (
+    <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-2">
+      <div className="flex items-center gap-3">
+        {identifiant ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`https://i.ytimg.com/vi/${identifiant}/mqdefault.jpg`} alt="" className="h-12 w-[85px] shrink-0 rounded object-cover" />
+        ) : (
+          <span className="h-12 w-[85px] shrink-0 rounded bg-neutral-200/70" />
+        )}
+        <input
+          id={id}
+          value={valeur}
+          onFocus={onFocus}
+          onChange={(e) => onChange(identifiantYoutube(e.target.value) ?? e.target.value)}
+          placeholder="Lien YouTube"
+          aria-describedby={`${id}-aide`}
+          aria-invalid={!identifiant}
+          className={cn(classeChamp, actif && "border-or-500 ring-2 ring-or-500/20")}
+        />
+      </div>
+      <div id={`${id}-aide`} className="mt-2 space-y-0.5 border-t border-neutral-200 px-1 pt-2 text-[12px] leading-relaxed text-neutral-600">
+        <p>Collez le lien YouTube de la vidéo.</p>
+        <p>{FORMAT_VIDEO}</p>
+        {identifiant ? (
+          <a href={`https://www.youtube.com/watch?v=${identifiant}`} target="_blank" rel="noopener" className="inline-block font-medium text-neutral-800 underline underline-offset-2">
+            Voir la vidéo sur YouTube
+          </a>
+        ) : (
+          <p role="status" className="font-medium text-red-700">Lien YouTube non reconnu.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ChampTexte({
+  id,
+  valeur,
+  actif,
+  multiligne,
+  onChange,
+  onFocus,
+}: {
+  id: string;
+  valeur: string;
+  actif: boolean;
+  /** Texte de plusieurs phrases, même vide au départ. */
+  multiligne?: boolean;
+  onChange: (v: string) => void;
+  onFocus: () => void;
+}) {
+  // Fixé à l'ouverture : changer de champ en cours de frappe ferait perdre le curseur.
+  const [longAuDepart] = useState(multiligne || valeur.length > 70);
+  const long = longAuDepart || valeur.includes("\n");
   const commun = cn(classeChamp, actif && "border-or-500 ring-2 ring-or-500/20");
   return long ? (
     <textarea id={id} value={valeur} onFocus={onFocus} onChange={(e) => onChange(e.target.value)} rows={Math.min(8, Math.ceil(valeur.length / 45) + 1)} className={cn(commun, "resize-y leading-relaxed")} />
@@ -144,6 +233,8 @@ export function EditeurVisuel({ page, sections }: { page: PageCms; sections: Sec
   const [provenances, setProvenances] = useState<Record<string, (number | null)[]>>({});
   const [presents, setPresents] = useState<string[] | null>(null);
   const [actif, setActif] = useState<string | null>(null);
+  // Listes repliables (les 18 trous) : l'élément ouvert, « NOM.rang ».
+  const [deplie, setDeplie] = useState<string | null>(null);
   const [appareil, setAppareil] = useState<"ordinateur" | "mobile">("ordinateur");
   const [message, setMessage] = useState<{ ok: boolean; texte: string } | null>(null);
   const [enCours, demarrer] = useTransition();
@@ -203,6 +294,8 @@ export function EditeurVisuel({ page, sections }: { page: PageCms; sections: Sec
       }
       if (e.data?.type === "cms:field-click") {
         setActif(e.data.path);
+        const { nom, index } = decouper(e.data.path);
+        if (index !== null && listesRepliables[nom]) setDeplie(`${nom}.${index}`);
         envoyer({ type: "cms:focus", path: e.data.path });
         window.setTimeout(() => {
           const el = panneau.current?.querySelector<HTMLElement>(`[data-champ="${CSS.escape(e.data.path)}"]`);
@@ -333,7 +426,10 @@ export function EditeurVisuel({ page, sections }: { page: PageCms; sections: Sec
               valeur={texte}
               apercu={apercuImage(texte)}
               onChoisir={(f) => remplacerImage(f, champ.nom, (m) => modifier(champ.nom, m))}
+              format={formatImage(champ.nom)}
             />
+          ) : estChampVideo(champ.nom) ? (
+            <ChampLienVideo id={chemin} valeur={texte} actif={actif === chemin} onFocus={() => focaliser(chemin)} onChange={(v) => modifier(champ.nom, v)} />
           ) : (
             <ChampTexte id={chemin} valeur={texte} actif={actif === chemin} onFocus={() => focaliser(chemin)} onChange={(v) => modifier(champ.nom, v)} />
           )}
@@ -353,6 +449,7 @@ export function EditeurVisuel({ page, sections }: { page: PageCms; sections: Sec
                   <ChampImage
                     valeur={element}
                     apercu={apercuImage(element)}
+                    format={formatImage(champ.nom, i)}
                     onChoisir={(f) =>
                       remplacerImage(f, `${champ.nom}-${i}`, (m) => modifier(champ.nom, liste.map((x, j) => (j === i ? m : x))))
                     }
@@ -377,6 +474,9 @@ export function EditeurVisuel({ page, sections }: { page: PageCms; sections: Sec
 
     const objets = valeur as Record<string, string>[];
     const extensible = listesExtensibles[champ.nom];
+    const repliable = listesRepliables[champ.nom];
+    const libelles = extensible?.libelles ?? repliable?.libelles;
+    const bilan = repliable?.bilan(objets);
     const provenance = provenances[champ.nom] ?? objets.map((_, i) => i);
     const ajouter = () => {
       if (!extensible) return;
@@ -391,50 +491,107 @@ export function EditeurVisuel({ page, sections }: { page: PageCms; sections: Sec
     };
     return (
       <div data-champ={chemin} key={champ.nom}>
-        <p className="mb-1.5 text-[13px] font-medium text-neutral-700">{champ.libelle}</p>
-        <div className="space-y-3">
-          {objets.map((objet, i) => (
-            <div key={i} className="space-y-2 rounded-lg border border-neutral-200 p-3">
-              <div className="flex items-center justify-between gap-2">
-                <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
-                  {extensible ? `${extensible.element} ${i + 1}${objet.nom?.trim() ? ` · ${objet.nom}` : ""}` : `Élément ${i + 1}`}
-                </p>
-                {extensible && objets.length > extensible.min ? (
+        <p className="mb-1.5 text-[13px] font-medium text-neutral-700">{repliable?.titre ?? champ.libelle}</p>
+        {bilan ? (
+          <div className="mb-3 rounded-lg bg-neutral-50 px-3 py-2 text-[12px] leading-relaxed text-neutral-600">
+            <p><span className="font-medium text-neutral-800">Totaux :</span> {bilan.totaux}</p>
+            <p>Si un total change, corrigez-le aussi dans « Repères de départ » et dans les textes du site.</p>
+            {bilan.alerte ? <p role="status" className="font-medium text-amber-800">{bilan.alerte}</p> : null}
+          </div>
+        ) : null}
+        <div className={repliable ? "space-y-1.5" : "space-y-3"}>
+          {objets.map((objet, i) => {
+            const ouvert = !repliable || deplie === `${champ.nom}.${i}`;
+            return (
+              <div key={i} className="space-y-2 rounded-lg border border-neutral-200 p-3">
+                {repliable ? (
                   <button
                     type="button"
-                    onClick={() => retirer(i)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[12px] text-red-700 hover:bg-red-50"
+                    aria-expanded={ouvert}
+                    onClick={() => {
+                      setDeplie(ouvert ? null : `${champ.nom}.${i}`);
+                      // L'aperçu montre l'élément qu'on ouvre.
+                      if (!ouvert) focaliser(`${chemin}.${i}.${champ.cles[0]}`);
+                    }}
+                    className="-m-3 flex w-[calc(100%+1.5rem)] items-center justify-between gap-2 rounded-lg p-3 text-left text-[13px] hover:bg-neutral-50"
                   >
-                    <IconeAdmin nom="corbeille" className="size-3.5" />
-                    Retirer
+                    <span className="font-medium text-neutral-800">{repliable.element} {i + 1}</span>
+                    <span className="flex items-center gap-2 text-[12px] text-neutral-500">
+                      {repliable.mention(objet)}
+                      <span aria-hidden="true" className={cn("transition-transform", ouvert && "rotate-90")}>›</span>
+                    </span>
                   </button>
+                ) : (
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-neutral-400">
+                      {extensible ? `${extensible.element} ${i + 1}${objet.nom?.trim() ? ` · ${objet.nom}` : ""}` : `Élément ${i + 1}`}
+                    </p>
+                    {extensible && objets.length > extensible.min ? (
+                      <button
+                        type="button"
+                        onClick={() => retirer(i)}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[12px] text-red-700 hover:bg-red-50"
+                      >
+                        <IconeAdmin nom="corbeille" className="size-3.5" />
+                        Retirer
+                      </button>
+                    ) : null}
+                  </div>
+                )}
+                {ouvert ? (
+                  <div className={repliable ? "grid grid-cols-6 gap-x-2 gap-y-3 pt-3" : "space-y-2"}>
+                    {champ.cles.map((cle) => {
+                      const sousChemin = `${chemin}.${i}.${cle}`;
+                      const v = objet[cle] ?? "";
+                      const maj = (nouvelle: string) =>
+                        modifier(champ.nom, objets.map((o, j) => (j === i ? { ...o, [cle]: nouvelle } : o)));
+                      const nombre = repliable?.nombres[cle];
+                      const erreur = nombre ? erreurNombre(champ.nom, cle, v) : null;
+                      const image = clesImage.includes(cle) || estImage(champ.valeur[i]?.[cle] ?? "");
+                      return (
+                        <div
+                          key={cle}
+                          data-champ={sousChemin}
+                          className={repliable ? (nombre ? (nombre.facultatif ? "col-span-2" : "col-span-3") : "col-span-6") : undefined}
+                        >
+                          <label htmlFor={sousChemin} className="mb-1 block text-[12px] text-neutral-500">{libelles?.[cle] ?? libelleCle(cle)}</label>
+                          {image ? (
+                            <ChampImage
+                              valeur={v}
+                              apercu={apercuImage(v)}
+                              onChoisir={(f) => remplacerImage(f, `${champ.nom}-${i}-${cle}-${Date.now()}`, maj)}
+                              onRetirer={extensible ? () => maj("") : undefined}
+                              entiere={cle === "logo"}
+                              format={formatImage(champ.nom, i)}
+                            />
+                          ) : estChampVideo(champ.nom, cle) ? (
+                            <ChampLienVideo id={sousChemin} valeur={v} actif={actif === sousChemin} onFocus={() => focaliser(sousChemin)} onChange={maj} />
+                          ) : nombre ? (
+                            <>
+                              <input
+                                id={sousChemin}
+                                value={v}
+                                inputMode="numeric"
+                                maxLength={String(nombre.max).length}
+                                placeholder={nombre.facultatif ? "Aucun" : undefined}
+                                aria-invalid={Boolean(erreur)}
+                                onFocus={() => focaliser(sousChemin)}
+                                onChange={(e) => maj(e.target.value.replace(/\D/g, "").replace(/^0+/, ""))}
+                                className={cn(classeChamp, actif === sousChemin && "border-or-500 ring-2 ring-or-500/20", erreur && "border-red-600")}
+                              />
+                              {erreur ? <p role="status" className="mt-1 text-[12px] text-red-700">{erreur}</p> : null}
+                            </>
+                          ) : (
+                            <ChampTexte id={sousChemin} valeur={v} multiligne={Boolean(repliable)} actif={actif === sousChemin} onFocus={() => focaliser(sousChemin)} onChange={maj} />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 ) : null}
               </div>
-              {champ.cles.map((cle) => {
-                const sousChemin = `${chemin}.${i}.${cle}`;
-                const v = objet[cle] ?? "";
-                const maj = (nouvelle: string) =>
-                  modifier(champ.nom, objets.map((o, j) => (j === i ? { ...o, [cle]: nouvelle } : o)));
-                const image = clesImage.includes(cle) || estImage(champ.valeur[i]?.[cle] ?? "");
-                return (
-                  <div key={cle} data-champ={sousChemin}>
-                    <label htmlFor={sousChemin} className="mb-1 block text-[12px] text-neutral-500">{extensible?.libelles?.[cle] ?? libelleCle(cle)}</label>
-                    {image ? (
-                      <ChampImage
-                        valeur={v}
-                        apercu={apercuImage(v)}
-                        onChoisir={(f) => remplacerImage(f, `${champ.nom}-${i}-${cle}-${Date.now()}`, maj)}
-                        onRetirer={extensible ? () => maj("") : undefined}
-                        entiere={cle === "logo"}
-                      />
-                    ) : (
-                      <ChampTexte id={sousChemin} valeur={v} actif={actif === sousChemin} onFocus={() => focaliser(sousChemin)} onChange={maj} />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
+            );
+          })}
           {extensible ? (
             <>
               {objets.length < extensible.max ? (

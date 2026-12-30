@@ -1,13 +1,9 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { EditeurVisuel } from "@/components/admin/pages/editeur";
 import { pagesCms } from "@/config/pages-cms";
-import { analyser, CHEMIN_CONSTANTES } from "@/lib/cms/constantes";
-import { depotConfigure, lireTexte } from "@/lib/contenu/depot";
+import { lireConstantes } from "@/lib/contenu/stockage";
 
 export const instant = false;
 
@@ -23,9 +19,5 @@ export default async function Page({ params }: PageProps<"/admin/pages/[page]">)
   const fiche = pagesCms.find((p) => p.cle === page);
   if (!fiche) notFound();
 
-  const contenu =
-    (depotConfigure() ? await lireTexte(CHEMIN_CONSTANTES) : null) ??
-    (await readFile(path.join(/* turbopackIgnore: true */ process.cwd(), CHEMIN_CONSTANTES), "utf8").catch(() => ""));
-
-  return <EditeurVisuel page={fiche} sections={analyser(contenu)} />;
+  return <EditeurVisuel page={fiche} sections={await lireConstantes()} />;
 }

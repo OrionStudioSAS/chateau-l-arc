@@ -67,7 +67,7 @@ export const adminNav: AdminNavGroupe[] = groupes.map((groupe) => ({
 }));
 
 export const adminNavPied: AdminNavItem[] = [
-  { label: "Aide & support", href: "/admin/aide", icone: "bouee" },
+  { label: "Aide & contact", href: "/admin/aide", icone: "bouee" },
 ];
 
 /** Rubriques sans écran pour l'instant : servies par admin/[rubrique]. */
@@ -106,13 +106,18 @@ export function filAriane(chemin: string): string[] {
 export const equipeOrion: {
   initiales: string;
   nom: string;
+  nomComplet: string;
+  /** Portrait dans public/equipe. */
+  photo: string;
   visio: string;
   ecrire: string;
 }[] = [
-  { initiales: "JB", nom: "Julien", visio: "https://orion-studio.io", ecrire: "https://orion-studio.io" },
+  { initiales: "JB", nom: "Julien", nomComplet: "Julien Bourlieu", photo: "/equipe/julien.png", visio: "https://orion-studio.io", ecrire: "https://orion-studio.io" },
   {
     initiales: "TM",
     nom: "Théophile",
+    nomComplet: "Théophile Mazaud",
+    photo: "/equipe/theophile.png",
     visio: "https://orion-studio.io",
     ecrire: "https://orion-studio.io",
   },

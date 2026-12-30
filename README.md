@@ -145,6 +145,9 @@ et `build` par `scripts/index-medias.mjs`) et les vidéos YouTube des pages. Seu
 ajouts se modifient ou se suppriment, et jamais tant que leur adresse est citée sur le
 site. Le bouton « Médiathèque » des champs image et PDF y reprend une **copie** du fichier.
 
+**Aide & contact** : les guides et les réponses sont dans `src/config/aide.ts`. À relire quand
+un écran du back-office change.
+
 ### Accès et authentification
 
 Les comptes sont déclarés dans la variable d'environnement `ADMIN_COMPTES` : une
@@ -174,6 +177,7 @@ changer `ADMIN_SECRET_SESSION` déconnecte tout le monde.
 | `GITHUB_DEPOT`, `GITHUB_BRANCHE` | Facultatives : `OrionStudioSAS/chateau-l-arc` et `main` par défaut |
 | `RESEND_API_KEY`, `ALERTE_DEMANDES_EXPEDITEUR` | Alerte e-mail des demandes (cf. ci-dessous) ; sans elles, aucun e-mail ne part |
 | `ALERTE_DEMANDES_DESTINATAIRES` | Facultative : qui reçoit l'alerte, `golf@chateaularcgolfclub.com` par défaut |
+| `ORION_CONTACT` | Facultative : adresse e-mail d'Orion Studio pour le bouton « Nous contacter » d'« Aide & contact ». Sans elle, il ouvre le formulaire d'orion-studio.io |
 
 En local, sans `GITHUB_TOKEN`, le jeton de la GitHub CLI (`gh auth token`) est utilisé,
 et une clé de session de développement remplace `ADMIN_SECRET_SESSION`. Attention :

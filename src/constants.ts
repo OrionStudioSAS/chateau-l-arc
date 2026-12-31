@@ -124,7 +124,7 @@ export const ART_DE_VIVRE_DESCRIPTION = "Restaurant, Académie, proshop et salon
 
 /** Cartes */
 export const ART_DE_VIVRE_CARTES = [
-  { label: "Le Solaia ", titre: "Bistrot ensoleillé au cœur du golf", image: "/images/cms-img-0848-1795647705045-0.jpg" },
+  { label: "Le Solaia", titre: "Bistrot ensoleillé au cœur du golf", image: "/images/cms-visuel-restaurant-1798726772102-0.jpg" },
   { label: "Practice & Académie", titre: "Travailler le swing et le reste", image: "/images/cms-1934-091-1794838444985-1.jpg" },
   { label: "Grandir au cœur du domaine", titre: "SVIS - École internationale", image: "/images/cms-2917-0146-1794838444985-2.jpg" },
   { label: "Proshop", titre: "S'équiper au club", image: "/images/cms-1934-094-1794838444984-0.jpg" },
